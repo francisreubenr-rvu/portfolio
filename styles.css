@@ -367,6 +367,12 @@ img, svg, canvas {
   display: none;
 }
 
+@media (min-width: 821px) {
+  .mobile-drawer {
+    display: none !important;
+  }
+}
+
 .mobile-drawer a {
   text-decoration: none;
   font-size: 1rem;
@@ -443,8 +449,8 @@ img, svg, canvas {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg var(--in-oklab), rgba(9, 5, 3, 0.72) 0%, rgba(9, 5, 3, 0.22) 34%, transparent 56%, rgba(9, 5, 3, 0.34) 100%),
-    linear-gradient(180deg var(--in-oklab), rgba(9, 5, 3, 0.62) 0%, transparent 26%, transparent 72%, rgba(9, 5, 3, 0.82) 100%);
+    linear-gradient(90deg var(--in-oklab), rgba(9, 5, 3, 0.76) 0%, rgba(9, 5, 3, 0.28) 36%, transparent 56%, rgba(9, 5, 3, 0.44) 100%),
+    linear-gradient(180deg var(--in-oklab), rgba(9, 5, 3, 0.68) 0%, transparent 26%, transparent 62%, rgba(9, 5, 3, 0.72) 82%, rgba(9, 5, 3, 0.94) 100%);
 }
 
 .grain-layer {
@@ -596,7 +602,8 @@ img, svg, canvas {
 
 .pillar-sub {
   font-size: 0.82rem;
-  color: rgba(245, 241, 235, 0.72);
+  color: rgba(245, 241, 235, 0.84);
+  text-shadow: 0 1px 10px rgba(9, 5, 3, 0.7);
 }
 
 /* Affiliation Bar Directly Below Curved Hero (Ref 2 Strip) */
@@ -1797,6 +1804,20 @@ img, svg, canvas {
     border-bottom-right-radius: 22px;
   }
 
+  .hero-vignette {
+    background:
+      linear-gradient(180deg var(--in-oklab), rgba(9, 5, 3, 0.68) 0%, rgba(9, 5, 3, 0.24) 28%, rgba(9, 5, 3, 0.52) 54%, rgba(9, 5, 3, 0.88) 74%, rgba(9, 5, 3, 0.96) 100%);
+  }
+
+  .hero-pillars {
+    padding: var(--sp-05);
+    border-radius: 16px;
+    background: rgba(11, 8, 6, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 233, 190, 0.16);
+  }
+
   .hero-inner {
     padding-top: 6.25rem;
     padding-bottom: var(--sp-07);
@@ -1873,13 +1894,18 @@ img, svg, canvas {
   }
 
   .bench-bar-row {
-    grid-template-columns: 92px minmax(0, 1fr) 44px;
+    grid-template-columns: 110px minmax(0, 1fr) 42px;
+    gap: var(--sp-02);
+  }
+
+  .bench-name {
+    font-size: 0.76rem;
   }
 
   .ledger-row {
     grid-template-columns: 1fr;
     gap: var(--sp-03);
-    padding-inline: 0;
+    padding-inline: var(--sp-04);
   }
 
   .ledger-num {

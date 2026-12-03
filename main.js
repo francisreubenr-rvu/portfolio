@@ -15,10 +15,12 @@
   window.addEventListener('scroll', syncTopbar, { passive: true });
 
   if (menuToggle && mobileDrawer) {
-    const closeDrawer = () => {
+    const closeDrawer = (restoreFocus) => {
+      if (mobileDrawer.hidden) return;
       mobileDrawer.hidden = true;
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      if (restoreFocus) menuToggle.focus();
     };
 
     menuToggle.addEventListener('click', () => {
@@ -29,12 +31,22 @@
     });
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeDrawer);
+      link.addEventListener('click', () => closeDrawer(false));
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileDrawer.hidden) closeDrawer();
+      if (e.key === 'Escape' && !mobileDrawer.hidden) closeDrawer(true);
     });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileDrawer.hidden && topbar && !topbar.contains(e.target)) {
+        closeDrawer(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820 && !mobileDrawer.hidden) closeDrawer(false);
+    }, { passive: true });
   }
 
   // 2. Native Scroll Progress Fallback (Only if CSS scroll() is unsupported)
@@ -66,22 +78,43 @@
     document.querySelectorAll('.scroll-reveal').forEach((el) => revealObs.observe(el));
   }
 
-  // 4. Active Nav Section Highlight
+  // 4. Active Nav Section Highlight (Clears cleanly at Hero, pins Contact at page bottom)
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const observedSections = navLinks
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
 
   if (observedSections.length) {
-    const navSpy = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const targetHash = '#' + entry.target.id;
-          navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === targetHash));
+    let navRaf = 0;
+    const syncNavActive = () => {
+      navRaf = 0;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      let activeHash = null;
+
+      if (scrollY + vh >= docHeight - 36) {
+        activeHash = '#' + observedSections[observedSections.length - 1].id;
+      } else {
+        const triggerY = vh * 0.36;
+        for (const sec of observedSections) {
+          const top = sec.getBoundingClientRect().top;
+          if (top <= triggerY) {
+            activeHash = '#' + sec.id;
+          }
         }
       }
-    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-    observedSections.forEach((sec) => navSpy.observe(sec));
+
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeHash));
+    };
+
+    const scheduleNavSync = () => {
+      if (!navRaf) navRaf = requestAnimationFrame(syncNavActive);
+    };
+
+    syncNavActive();
+    window.addEventListener('scroll', scheduleNavSync, { passive: true });
+    window.addEventListener('resize', scheduleNavSync, { passive: true });
   }
 
   // 5. Orbital Project Gallery (Reference 3 Interactive Arc + Carbon Ledger Sync)
@@ -165,6 +198,7 @@
   const orbitPrev = document.getElementById('orbitPrev');
   const orbitNext = document.getElementById('orbitNext');
   const ledgerRows = Array.from(document.querySelectorAll('.ledger-row'));
+  const orbitalSpotlight = document.getElementById('orbitalSpotlight');
   const spotCounter = document.getElementById('spotCounter');
   const spotBadge = document.getElementById('spotBadge');
   const spotTitle = document.getElementById('spotTitle');
@@ -183,20 +217,29 @@
     const isDesktopArc = window.innerWidth > 820;
     const total = orbitTiles.length;
     const arcWidth = orbitalArc.clientWidth || 1000;
-    const radiusX = Math.min(470, Math.max(290, arcWidth * 0.41));
-    const radiusY = Math.min(205, Math.max(150, arcWidth * 0.175));
+
+    // Show 5 symmetric tiles on intermediate widths (821-1159px) and 7 on wide screens
+    // so circular prev/next arrows always have clear horizontal separation from outer tiles.
+    const compactArc = arcWidth < 1140;
+    const maxVisibleDiff = compactArc ? 2 : 3;
+    const angleStep = compactArc ? 28 : 26;
+    const maxSin = Math.sin((maxVisibleDiff * angleStep * Math.PI) / 180);
+    const edgeReserve = compactArc ? 168 : 176;
+    const maxSafeRadiusX = Math.max(210, ((arcWidth / 2) - edgeReserve) / maxSin);
+    const radiusX = Math.min(compactArc ? 390 : 470, maxSafeRadiusX);
+    const radiusY = Math.min(205, Math.max(145, radiusX * 0.44));
 
     orbitTiles.forEach((tile, idx) => {
       const active = idx === activeProjectIndex;
       tile.classList.toggle('is-active', active);
       tile.setAttribute('aria-selected', String(active));
+      tile.tabIndex = active ? 0 : -1;
 
       if (!isDesktopArc) {
         tile.style.transform = '';
         tile.style.opacity = '';
         tile.style.pointerEvents = '';
         tile.style.zIndex = '';
-        tile.tabIndex = 0;
         return;
       }
 
@@ -206,31 +249,31 @@
       if (diff < -total / 2) diff += total;
 
       const absDiff = Math.abs(diff);
-      const isHiddenBack = absDiff >= 4;
-      const angleDeg = diff * 26;
+      const isHiddenBack = absDiff > maxVisibleDiff;
+      const angleDeg = diff * angleStep;
       const angleRad = (angleDeg * Math.PI) / 180;
 
       const x = Math.sin(angleRad) * radiusX;
       const y = (1 - Math.cos(angleRad)) * radiusY - 82;
-      const scale = active ? 1.15 : Math.max(0.76, 1.0 - absDiff * 0.08);
-      const opacity = isHiddenBack ? 0 : Math.max(0.42, 1 - absDiff * 0.18);
-      const tilt = angleDeg * 0.56;
+      const scale = active ? 1.14 : Math.max(0.76, 1.0 - absDiff * 0.085);
+      const opacity = isHiddenBack ? 0 : Math.max(0.45, 1 - absDiff * 0.18);
+      const tilt = angleDeg * 0.54;
 
       tile.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       tile.style.opacity = opacity.toFixed(2);
       tile.style.pointerEvents = isHiddenBack ? 'none' : '';
-      tile.tabIndex = isHiddenBack ? -1 : 0;
       tile.style.zIndex = String(20 - absDiff);
     });
   }
 
-  function selectProject(index, scrollTileOnMobile) {
+  function selectProject(index, scrollTileOnMobile, moveFocus) {
     const total = PROJECTS.length;
     activeProjectIndex = ((index % total) + total) % total;
     const proj = PROJECTS[activeProjectIndex];
 
     renderOrbitalPositions();
 
+    if (orbitalSpotlight) orbitalSpotlight.setAttribute('aria-labelledby', `tab-${proj.id}`);
     if (spotCounter) spotCounter.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     if (spotBadge) spotBadge.textContent = proj.badge;
     if (spotTitle) spotTitle.textContent = proj.title;
@@ -273,6 +316,10 @@
       row.classList.toggle('is-focused', Number(row.dataset.index) === activeProjectIndex);
     });
 
+    if (moveFocus && orbitTiles[activeProjectIndex]) {
+      orbitTiles[activeProjectIndex].focus({ preventScroll: true });
+    }
+
     if (scrollTileOnMobile && window.innerWidth <= 820) {
       const tile = orbitTiles[activeProjectIndex];
       if (tile) tile.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
@@ -281,22 +328,29 @@
 
   orbitTiles.forEach((tile) => {
     tile.addEventListener('click', () => {
-      selectProject(Number(tile.dataset.index), true);
+      selectProject(Number(tile.dataset.index), true, false);
     });
   });
 
-  if (orbitPrev) orbitPrev.addEventListener('click', () => selectProject(activeProjectIndex - 1, true));
-  if (orbitNext) orbitNext.addEventListener('click', () => selectProject(activeProjectIndex + 1, true));
+  if (orbitPrev) orbitPrev.addEventListener('click', () => selectProject(activeProjectIndex - 1, true, false));
+  if (orbitNext) orbitNext.addEventListener('click', () => selectProject(activeProjectIndex + 1, true, false));
 
   const orbitalTheatre = document.querySelector('.orbital-theatre');
   if (orbitalTheatre) {
     orbitalTheatre.addEventListener('keydown', (e) => {
+      const focusInTablist = orbitalArc && orbitalArc.contains(document.activeElement);
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        selectProject(activeProjectIndex + 1, true);
+        selectProject(activeProjectIndex + 1, true, focusInTablist);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        selectProject(activeProjectIndex - 1, true);
+        selectProject(activeProjectIndex - 1, true, focusInTablist);
+      } else if (e.key === 'Home' && focusInTablist) {
+        e.preventDefault();
+        selectProject(0, true, true);
+      } else if (e.key === 'End' && focusInTablist) {
+        e.preventDefault();
+        selectProject(PROJECTS.length - 1, true, true);
       }
     });
   }
@@ -304,14 +358,14 @@
   document.querySelectorAll('.focus-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.focus);
-      selectProject(idx, true);
+      selectProject(idx, true, false);
       if (orbitalTheatre) {
         orbitalTheatre.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       }
     });
   });
 
-  selectProject(0, false);
+  selectProject(0, false, false);
   window.addEventListener('resize', renderOrbitalPositions, { passive: true });
 
   // 6. Carbon Archive Domain Filter
@@ -327,7 +381,7 @@
     });
   });
 
-  // 7. One-Click Email Copy
+  // 7. One-Click Email Copy with Resilient Fallback
   const copyBtn = document.getElementById('copyEmail');
   const copyStatus = document.getElementById('copyStatus');
   if (copyBtn) {
@@ -335,21 +389,48 @@
     const label = copyBtn.querySelector('.copy-label');
     let resetTimer = null;
 
+    const legacyCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    };
+
     copyBtn.addEventListener('click', async () => {
       let copied = false;
       try {
-        await navigator.clipboard.writeText(email);
-        copied = true;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
       } catch (_) {
         copied = false;
       }
-      if (label) label.textContent = copied ? 'Copied email to clipboard' : email;
-      if (copyStatus) copyStatus.textContent = copied ? 'Email copied to clipboard.' : '';
+      if (!copied) copied = legacyCopy(email);
+
+      if (label) label.textContent = copied ? 'Copied email to clipboard' : `Copy unavailable: ${email}`;
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? 'Email copied to clipboard.'
+          : `Clipboard access blocked. Email address is ${email}.`;
+      }
       clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
         if (label) label.textContent = email;
         if (copyStatus) copyStatus.textContent = '';
-      }, 2400);
+      }, 2800);
     });
   }
 
@@ -359,6 +440,10 @@
   if (!canvas || !heroStage) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  // Offscreen layer for mathematically smooth (zero-banding) masked vertical column
+  const colCanvas = document.createElement('canvas');
+  const colCtx = colCanvas.getContext('2d');
 
   let w = 0;
   let h = 0;
@@ -375,6 +460,9 @@
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    colCanvas.width = Math.max(1, Math.floor(w));
+    colCanvas.height = Math.max(1, Math.floor(h));
   }
 
   function paintSolarFrame(now) {
@@ -385,89 +473,120 @@
     ctx.fillStyle = '#080402';
     ctx.fillRect(0, 0, w, h);
 
-    const drift = reducedMotion ? 0 : Math.sin(t * 0.42) * 0.02;
-    const beamX = w * (0.53 + (pointerX - 0.5) * 0.08 + drift);
-    const horizonY = h * (0.74 + (reducedMotion ? 0 : Math.cos(t * 0.34) * 0.012));
-    const colHalfW = Math.min(w * 0.21, 275);
+    const isMobile = w <= 820;
+    const drift = reducedMotion ? 0 : Math.sin(t * 0.42) * 0.018;
+    const beamX = w * ((isMobile ? 0.54 : 0.53) + (pointerX - 0.5) * 0.07 + drift);
+    const horizonRatio = isMobile ? 0.44 : 0.67;
+    const horizonY = h * (horizonRatio + (reducedMotion ? 0 : Math.cos(t * 0.34) * 0.01));
+    const colHalfW = isMobile ? Math.min(w * 0.31, 140) : Math.min(w * 0.20, 268);
 
     // Layer A: Broad radiant solar-vermilion ambient field (Ref 1 + Ref 2 warmth)
-    const wash = ctx.createRadialGradient(beamX, horizonY * 0.85, 16, beamX, horizonY * 0.78, Math.max(w * 0.72, h * 0.88));
-    wash.addColorStop(0, 'rgba(255, 148, 38, 0.62)');
-    wash.addColorStop(0.28, 'rgba(232, 74, 14, 0.40)');
-    wash.addColorStop(0.58, 'rgba(104, 24, 4, 0.18)');
+    const wash = ctx.createRadialGradient(
+      beamX, horizonY * 0.88, 12,
+      beamX, horizonY * 0.82, Math.max(w * 0.72, h * 0.78)
+    );
+    wash.addColorStop(0, 'rgba(255, 146, 38, 0.58)');
+    wash.addColorStop(0.28, 'rgba(226, 72, 12, 0.36)');
+    wash.addColorStop(0.58, 'rgba(98, 22, 4, 0.16)');
     wash.addColorStop(1, 'rgba(8, 4, 2, 0)');
     ctx.fillStyle = wash;
     ctx.fillRect(0, 0, w, h);
 
-    // Layer B: Lower solar eclipse bloom radiating beneath the horizon curve
-    const flare = ctx.createRadialGradient(beamX, horizonY, 8, beamX, horizonY, Math.min(w * 0.46, 520));
-    flare.addColorStop(0, 'rgba(255, 246, 206, 0.96)');
-    flare.addColorStop(0.18, 'rgba(255, 184, 62, 0.78)');
-    flare.addColorStop(0.45, 'rgba(235, 84, 12, 0.42)');
-    flare.addColorStop(0.75, 'rgba(92, 20, 4, 0.14)');
+    // Layer B: Lower solar eclipse bloom centered at horizon rim
+    const flareRadius = isMobile ? Math.min(w * 0.62, 260) : Math.min(w * 0.42, 470);
+    const flare = ctx.createRadialGradient(beamX, horizonY, 6, beamX, horizonY, flareRadius);
+    flare.addColorStop(0, isMobile ? 'rgba(255, 242, 198, 0.86)' : 'rgba(255, 246, 208, 0.94)');
+    flare.addColorStop(0.18, 'rgba(255, 178, 58, 0.72)');
+    flare.addColorStop(0.46, 'rgba(230, 82, 12, 0.36)');
+    flare.addColorStop(0.76, 'rgba(86, 18, 4, 0.12)');
     flare.addColorStop(1, 'rgba(8, 4, 2, 0)');
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     ctx.fillStyle = flare;
     ctx.fillRect(0, 0, w, h);
 
-    // Layer C: Soft-feathered vertical molten-amber light column (Ref 1 signature silhouette)
-    const slices = 36;
-    const totalColW = colHalfW * 2.15;
-    const sliceW = totalColW / slices;
-    for (let i = 0; i < slices; i++) {
-      const u = (i + 0.5) / slices; // 0..1 across column
-      const edgeDist = Math.abs(u - 0.5) * 2; // 0 at center, 1 at edge
-      const envelope = Math.pow(Math.max(0, 1 - Math.pow(edgeDist, 3.2)), 1.35);
-      const sx = beamX - totalColW / 2 + i * sliceW;
+    // Layer C: Continuous velvety vertical molten-amber column (Ref 1 silhouette, 0 slice seams)
+    if (colCtx) {
+      const colLeft = beamX - colHalfW * 1.18;
+      const colTotalW = colHalfW * 2.36;
+      colCtx.clearRect(0, 0, colCanvas.width, colCanvas.height);
+      colCtx.globalCompositeOperation = 'source-over';
 
-      const vGrad = ctx.createLinearGradient(0, 0, 0, h);
-      vGrad.addColorStop(0, 'rgba(255, 110, 20, 0)');
-      vGrad.addColorStop(0.22, `rgba(186, 54, 8, ${(0.22 * envelope).toFixed(3)})`);
-      vGrad.addColorStop(0.56, `rgba(255, 124, 22, ${(0.56 * envelope).toFixed(3)})`);
-      vGrad.addColorStop(0.74, `rgba(255, 236, 168, ${(0.84 * envelope).toFixed(3)})`);
-      vGrad.addColorStop(0.81, `rgba(164, 48, 8, ${(0.26 * envelope).toFixed(3)})`);
-      vGrad.addColorStop(1, 'rgba(14, 6, 2, 0)');
+      const vGrad = colCtx.createLinearGradient(0, 0, 0, h);
+      const hStop = Math.max(0.25, Math.min(0.84, horizonRatio));
+      vGrad.addColorStop(0, 'rgba(255, 108, 20, 0)');
+      vGrad.addColorStop(Math.max(0.08, hStop * 0.32), 'rgba(182, 52, 8, 0.24)');
+      vGrad.addColorStop(Math.max(0.16, hStop * 0.76), 'rgba(255, 126, 24, 0.62)');
+      vGrad.addColorStop(hStop, 'rgba(255, 238, 176, 0.86)');
+      vGrad.addColorStop(Math.min(0.95, hStop + 0.08), 'rgba(138, 38, 6, 0.22)');
+      vGrad.addColorStop(1, 'rgba(12, 5, 2, 0)');
+      colCtx.fillStyle = vGrad;
+      colCtx.fillRect(colLeft, 0, colTotalW, h);
 
-      ctx.fillStyle = vGrad;
-      ctx.fillRect(sx, 0, sliceW + 0.8, h);
+      // Mask horizontally with one continuous smooth envelope (eliminates all vertical stripe artifacts)
+      colCtx.globalCompositeOperation = 'destination-in';
+      const hMask = colCtx.createLinearGradient(colLeft, 0, colLeft + colTotalW, 0);
+      hMask.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      hMask.addColorStop(0.14, 'rgba(0, 0, 0, 0.42)');
+      hMask.addColorStop(0.28, 'rgba(0, 0, 0, 0.92)');
+      hMask.addColorStop(0.5, 'rgba(0, 0, 0, 1)');
+      hMask.addColorStop(0.72, 'rgba(0, 0, 0, 0.92)');
+      hMask.addColorStop(0.86, 'rgba(0, 0, 0, 0.42)');
+      hMask.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      colCtx.fillStyle = hMask;
+      colCtx.fillRect(colLeft, 0, colTotalW, h);
+      colCtx.globalCompositeOperation = 'source-over';
+
+      ctx.drawImage(colCanvas, 0, 0, w, h);
     }
 
-    // Layer D: Incandescent curved eclipse horizon arc (Ref 1 luminous rim)
-    const arcRadius = Math.min(w * 0.46, 500);
+    // Layer D: Smoothly tapered incandescent curved eclipse horizon rim (no abrupt stroke joint)
+    const arcRadius = isMobile ? Math.min(w * 0.56, 250) : Math.min(w * 0.44, 480);
     const arcCenterY = horizonY - arcRadius * 0.86;
+    const arcSpanHalf = arcRadius * Math.sin(Math.PI * 0.31);
+
+    const rimOuterGrad = ctx.createLinearGradient(beamX - arcSpanHalf, 0, beamX + arcSpanHalf, 0);
+    rimOuterGrad.addColorStop(0, 'rgba(255, 130, 32, 0)');
+    rimOuterGrad.addColorStop(0.16, 'rgba(255, 152, 46, 0.52)');
+    rimOuterGrad.addColorStop(0.36, 'rgba(255, 206, 112, 0.86)');
+    rimOuterGrad.addColorStop(0.5, 'rgba(255, 250, 224, 0.98)');
+    rimOuterGrad.addColorStop(0.64, 'rgba(255, 206, 112, 0.86)');
+    rimOuterGrad.addColorStop(0.84, 'rgba(255, 152, 46, 0.52)');
+    rimOuterGrad.addColorStop(1, 'rgba(255, 130, 32, 0)');
 
     ctx.beginPath();
     ctx.arc(beamX, arcCenterY, arcRadius, Math.PI * 0.19, Math.PI * 0.81);
-    ctx.strokeStyle = 'rgba(255, 178, 72, 0.72)';
-    ctx.lineWidth = 3.5;
-    ctx.shadowColor = '#ff7b1c';
-    ctx.shadowBlur = 34;
+    ctx.strokeStyle = rimOuterGrad;
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = '#ff8426';
+    ctx.shadowBlur = 32;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(beamX, arcCenterY, arcRadius, Math.PI * 0.34, Math.PI * 0.66);
-    ctx.strokeStyle = 'rgba(255, 250, 226, 0.98)';
-    ctx.lineWidth = 5;
-    ctx.shadowColor = '#ffb347';
-    ctx.shadowBlur = 42;
+    ctx.arc(beamX, arcCenterY, arcRadius, Math.PI * 0.24, Math.PI * 0.76);
+    ctx.strokeStyle = rimOuterGrad;
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = '#ffd58a';
+    ctx.shadowBlur = 16;
     ctx.stroke();
 
-    // Layer E: Vertical optical prism refraction filaments (Ref 1 center & column boundary seams)
+    // Layer E: Three deliberate optical prism glass seams (Ref 1 center & column edges)
     const seams = [
-      { x: beamX, alpha: 0.88, width: 1.8 },
-      { x: beamX - colHalfW, alpha: 0.62, width: 1.4 },
-      { x: beamX + colHalfW, alpha: 0.62, width: 1.4 }
+      { x: beamX, alpha: 0.86, width: 1.6 },
+      { x: beamX - colHalfW, alpha: 0.56, width: 1.3 },
+      { x: beamX + colHalfW, alpha: 0.56, width: 1.3 }
     ];
 
-    ctx.shadowBlur = 14;
+    ctx.shadowBlur = 12;
     ctx.shadowColor = '#ff9c33';
     seams.forEach((seam) => {
       const lineGrad = ctx.createLinearGradient(0, h * 0.04, 0, h);
+      const hStop = Math.max(0.25, Math.min(0.84, horizonRatio));
       lineGrad.addColorStop(0, 'rgba(255, 180, 90, 0)');
-      lineGrad.addColorStop(0.36, `rgba(255, 194, 110, ${(seam.alpha * 0.6).toFixed(3)})`);
-      lineGrad.addColorStop(0.74, `rgba(255, 248, 220, ${seam.alpha})`);
-      lineGrad.addColorStop(0.95, `rgba(255, 128, 32, ${(seam.alpha * 0.25).toFixed(3)})`);
+      lineGrad.addColorStop(Math.max(0.12, hStop * 0.52), `rgba(255, 194, 110, ${(seam.alpha * 0.55).toFixed(3)})`);
+      lineGrad.addColorStop(hStop, `rgba(255, 248, 222, ${seam.alpha})`);
+      lineGrad.addColorStop(Math.min(0.96, hStop + 0.2), `rgba(255, 128, 32, ${(seam.alpha * 0.22).toFixed(3)})`);
       lineGrad.addColorStop(1, 'rgba(255, 128, 32, 0)');
       ctx.fillStyle = lineGrad;
       ctx.fillRect(seam.x - seam.width / 2, h * 0.04, seam.width, h * 0.96);

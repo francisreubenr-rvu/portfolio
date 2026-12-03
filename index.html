@@ -6,6 +6,7 @@
   <title>Francis Reuben R | Researcher &amp; Systems Builder</title>
   <meta name="description" content="Francis Reuben R: Undergraduate researcher in learned communication, edge ML, IoT digital twins, and tabular generative models at RV University, Bengaluru." />
   <meta name="theme-color" content="#090807" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090807'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23ff7e29' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23f5f1eb'%3EFR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -103,17 +104,17 @@
 
       <!-- Bottom 4-Pillar Architectural Rail -->
       <div class="hero-pillars" aria-label="Core research domains">
-        <a class="pillar-item" href="#research">
+        <a class="pillar-item" href="#research-rpast">
           <span class="pillar-num">#01</span>
           <span class="pillar-title">Deep JSCC &amp; Comms</span>
           <span class="pillar-sub">R-PAST over routed UDP</span>
         </a>
-        <a class="pillar-item" href="#research">
+        <a class="pillar-item" href="#research-diffusion">
           <span class="pillar-num">#02</span>
           <span class="pillar-title">Tabular Diffusion</span>
           <span class="pillar-sub">Leak-free synthesis benchmarks</span>
         </a>
-        <a class="pillar-item" href="#research">
+        <a class="pillar-item" href="#research-battery">
           <span class="pillar-num">#03</span>
           <span class="pillar-title">Physics Digital Twins</span>
           <span class="pillar-sub">ESP32 Li-ion &amp; GraphSAGE</span>
@@ -221,7 +222,7 @@
         </div>
 
         <!-- Monograph 1: R-PAST -->
-        <article class="monograph scroll-reveal">
+        <article id="research-rpast" class="monograph scroll-reveal">
           <div class="monograph-body">
             <div class="meta-row">
               <span class="meta-tag meta-tag-amber">Computer Networks Research</span>
@@ -296,7 +297,7 @@
         </article>
 
         <!-- Monograph 2: Latent Diffusion -->
-        <article class="monograph scroll-reveal">
+        <article id="research-diffusion" class="monograph scroll-reveal">
           <div class="monograph-body">
             <div class="meta-row">
               <span class="meta-tag meta-tag-light">IEEE-Format Paper</span>
@@ -363,7 +364,7 @@
 
         <!-- Ongoing Investigations: Hairline Split -->
         <div class="investigations-split scroll-reveal">
-          <article class="investigation-col">
+          <article id="research-battery" class="investigation-col">
             <div class="meta-row">
               <span class="meta-tag meta-tag-amber">IoT Research / Paper in Prep</span>
               <span>2026 - present</span>
@@ -415,7 +416,7 @@
 
           <div class="orbital-arc" id="orbitalArc" role="tablist" aria-label="Featured projects">
             <!-- Tiles populated cleanly in HTML for progressive enhancement & accessibility, positioned along arc via CSS/JS -->
-            <button class="orbit-tile is-active" type="button" role="tab" aria-selected="true" data-index="0" data-project="emet" aria-label="EMET: CyberShield 2026 1st Place">
+            <button id="tab-emet" class="orbit-tile is-active" type="button" role="tab" aria-selected="true" aria-controls="orbitalSpotlight" tabindex="0" data-index="0" data-project="emet" aria-label="EMET: CyberShield 2026 1st Place">
               <div class="tile-art tile-art-emet" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -437,7 +438,7 @@
               <span class="tile-caption">EMET</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="1" data-project="shocktwin" aria-label="ShockTwin: SAP HackFest 2026">
+            <button id="tab-shocktwin" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="1" data-project="shocktwin" aria-label="ShockTwin: SAP HackFest 2026">
               <div class="tile-art tile-art-shocktwin" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -459,7 +460,7 @@
               <span class="tile-caption">ShockTwin</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="2" data-project="signbridge" aria-label="SignBridge: 94.8% ASL under 50ms">
+            <button id="tab-signbridge" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="2" data-project="signbridge" aria-label="SignBridge: 94.8% ASL under 50ms">
               <div class="tile-art tile-art-signbridge" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -482,7 +483,7 @@
               <span class="tile-caption">SignBridge</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="3" data-project="strings" aria-label="Strings: Audio and Vision Guitar Tutor">
+            <button id="tab-strings" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="3" data-project="strings" aria-label="Strings: Audio and Vision Guitar Tutor">
               <div class="tile-art tile-art-strings" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -501,7 +502,7 @@
               <span class="tile-caption">Strings</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="4" data-project="verdict" aria-label="The Verdict Room: Live Sourced Agent">
+            <button id="tab-verdict" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="4" data-project="verdict" aria-label="The Verdict Room: Live Sourced Agent">
               <div class="tile-art tile-art-verdict" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -519,7 +520,7 @@
               <span class="tile-caption">Verdict Room</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="5" data-project="quorum" aria-label="Quorum: Multi-Agent LLM Boardroom">
+            <button id="tab-quorum" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="5" data-project="quorum" aria-label="Quorum: Multi-Agent LLM Boardroom">
               <div class="tile-art tile-art-quorum" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -540,7 +541,7 @@
               <span class="tile-caption">Quorum</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="6" data-project="suzune" aria-label="suzune: Local-First macOS Dictation">
+            <button id="tab-suzune" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="6" data-project="suzune" aria-label="suzune: Local-First macOS Dictation">
               <div class="tile-art tile-art-suzune" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -558,7 +559,7 @@
               <span class="tile-caption">suzune</span>
             </button>
 
-            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="7" data-project="pumps" aria-label="PUMPS: Offline-First Strength Training">
+            <button id="tab-pumps" class="orbit-tile" type="button" role="tab" aria-selected="false" aria-controls="orbitalSpotlight" tabindex="-1" data-index="7" data-project="pumps" aria-label="PUMPS: Offline-First Strength Training">
               <div class="tile-art tile-art-pumps" aria-hidden="true">
                 <svg viewBox="0 0 160 160" fill="none">
                   <defs>
@@ -587,7 +588,7 @@
         </div>
 
         <!-- Centered Spotlight Readout beneath Orbital Arc -->
-        <div class="orbital-spotlight" id="orbitalSpotlight" aria-live="polite">
+        <div class="orbital-spotlight" id="orbitalSpotlight" role="tabpanel" aria-labelledby="tab-emet" aria-live="polite">
           <div class="spotlight-kicker">
             <span id="spotCounter">01 / 08</span>
             <span class="spot-dot" aria-hidden="true"></span>
