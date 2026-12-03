@@ -1,160 +1,239 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Francis Reuben R | Undergraduate Researcher &amp; Systems Builder</title>
+  <title>Francis Reuben R | Researcher &amp; Systems Builder</title>
   <meta name="description" content="Francis Reuben R: Undergraduate researcher in learned communication, edge ML, IoT digital twins, and tabular generative models at RV University, Bengaluru." />
+  <meta name="theme-color" content="#090807" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Surreal Ethereal Atmospheric Stage -->
-  <div class="ethereal-stage" aria-hidden="true">
-    <div class="aurora-layer">
-      <div class="aurora-veil veil-1"></div>
-      <div class="aurora-veil veil-2"></div>
-      <div class="aurora-veil veil-3"></div>
-      <div class="gradient-sheen"></div>
-    </div>
-    <canvas id="signalCanvas"></canvas>
-    <div class="grain-overlay"></div>
-  </div>
-
-  <div class="shell">
-    <!-- Floating Frosted Glass Navigation -->
-    <nav class="nav-dock" aria-label="Primary">
-      <a class="nav-brand" href="#top">
-        <span class="brand-orb" aria-hidden="true"></span>
-        <span>Francis Reuben R</span>
+  <!-- Minimal Floating Navigation -->
+  <nav class="topbar" aria-label="Primary">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-monogram" aria-hidden="true">FR</span>
+        <span class="brand-name">Francis Reuben R</span>
       </a>
 
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
         <a href="#research">Research</a>
         <a href="#projects">Projects</a>
-        <a href="#credentials">Skills &amp; Honors</a>
+        <a href="#credentials">Credentials</a>
         <a href="#contact">Contact</a>
       </div>
 
-      <div class="nav-actions">
-        <a class="btn btn-glass" style="padding: 7px 13px; font-size: 0.78rem; border-radius: 999px;" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <button id="themeToggle" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to light frosted mode">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
+      <div class="nav-right">
+        <a class="cta-pill cta-pill-light nav-cta" href="#contact">
+          <span>Get in touch</span>
+          <span class="cta-circle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
         </button>
       </div>
-    </nav>
+    </div>
 
-    <!-- Hero -->
-    <header id="top" class="hero glass">
-      <div class="hero-border-sheen" aria-hidden="true"></div>
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </nav>
 
-      <div>
-        <div class="eyebrow-row">
-          <span class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>BENGALURU, IN / OPEN TO RESEARCH &amp; INTERNSHIPS</span>
-          </span>
-        </div>
-
-        <h1><span class="hero-gradient-text">Francis Reuben R</span></h1>
-
-        <p class="hero-lead">
-          An undergraduate researcher building models that hold up when the world gets noisy: over weak channels, on small devices, with sensitive data.
-        </p>
-
-        <p class="hero-sub">
-          B.Tech CSE (Data Science) at RV University (2025-2029). Focused on learned communication, edge machine learning, physics-based digital twins, and honest evaluation of generative models.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#research">Explore Research</a>
-          <a class="btn btn-glass" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn btn-glass" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="btn btn-glass" href="mailto:francisreubenrbtech25@rvu.edu.in">Email</a>
-        </div>
+  <!-- 00: Full-Bleed Solar Light-Column & Fluted-Glass Hero -->
+  <header id="top" class="hero-stage">
+    <div class="hero-canvas-wrap" aria-hidden="true">
+      <canvas id="solarStage"></canvas>
+      <div class="fluted-glass-overlay">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
+      <div class="hero-vignette"></div>
+      <div class="grain-layer"></div>
+    </div>
 
-      <!-- Frosted Academic & Impact Telemetry -->
-      <aside class="hero-aside" aria-label="Key academic and research metrics">
-        <div class="stat-slab">
-          <div class="stat-grid">
-            <div>
-              <div class="stat-value t1">9.38</div>
-              <div class="stat-label">CGPA / 10</div>
-            </div>
-            <div>
-              <div class="stat-value t2">+2.3 dB</div>
-              <div class="stat-label">R-PAST ROI Gain</div>
-            </div>
-            <div>
-              <div class="stat-value t4">94.8%</div>
-              <div class="stat-label">ASL &lt;50 ms</div>
-            </div>
-            <div>
-              <div class="stat-value t3">1st</div>
-              <div class="stat-label">CyberShield 2026</div>
+    <div class="hero-inner container">
+      <div class="hero-main-grid">
+        <div class="hero-left">
+          <p class="hero-kicker">Undergraduate Researcher &amp; Systems Builder</p>
+          <h1 class="hero-title">
+            Francis<br />Reuben <span class="serif-accent">R</span>
+          </h1>
+          <div class="hero-actions">
+            <a class="cta-pill cta-pill-light" href="#research">
+              <span>Explore Research</span>
+              <span class="cta-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <div class="hero-secondary-links">
+              <a class="hero-link" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
+              <a class="hero-link" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="hero-link" href="mailto:francisreubenrbtech25@rvu.edu.in">Email</a>
             </div>
           </div>
         </div>
 
-        <div class="stat-slab edu-mini">
-          <strong>RV University, Bengaluru</strong>
-          B.Tech CSE (Data Science), Semester 3 (Sem 1: 9.70, Sem 2: 9.06). ISC XII 97.0%, ICSE X 96.4%.
+        <div class="hero-right">
+          <p class="hero-thesis">
+            Models that hold up when the world gets noisy.
+          </p>
+          <p class="hero-sub">
+            Over weak channels, on small devices, with sensitive data. B.Tech CSE (Data Science) at RV University, Bengaluru (2025-2029).
+          </p>
         </div>
-      </aside>
-    </header>
+      </div>
 
-    <!-- Research Interests Strip -->
-    <section class="interest-strip glass scroll-reveal" aria-label="Research interests">
-      <span class="interest-label">Research Interests</span>
-      <div class="chip-row">
-        <span class="chip">Deep JSCC &amp; Semantic Communication</span>
-        <span class="chip">Robust ML Under Noise &amp; Loss</span>
-        <span class="chip">IoT Physics-Based Digital Twins</span>
-        <span class="chip">Tabular Diffusion Models</span>
-        <span class="chip">Edge &amp; On-Device ML</span>
+      <!-- Bottom 4-Pillar Architectural Rail -->
+      <div class="hero-pillars" aria-label="Core research domains">
+        <a class="pillar-item" href="#research">
+          <span class="pillar-num">#01</span>
+          <span class="pillar-title">Deep JSCC &amp; Comms</span>
+          <span class="pillar-sub">R-PAST over routed UDP</span>
+        </a>
+        <a class="pillar-item" href="#research">
+          <span class="pillar-num">#02</span>
+          <span class="pillar-title">Tabular Diffusion</span>
+          <span class="pillar-sub">Leak-free synthesis benchmarks</span>
+        </a>
+        <a class="pillar-item" href="#research">
+          <span class="pillar-num">#03</span>
+          <span class="pillar-title">Physics Digital Twins</span>
+          <span class="pillar-sub">ESP32 Li-ion &amp; GraphSAGE</span>
+        </a>
+        <a class="pillar-item" href="#projects">
+          <span class="pillar-num">#04</span>
+          <span class="pillar-title">Edge &amp; On-Device ML</span>
+          <span class="pillar-sub">DRISHTI, SignBridge, suzune</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Affiliation & Recognition Band -->
+  <div class="affiliation-band" aria-label="Academic and engineering milestones">
+    <div class="container affiliation-inner">
+      <span class="affiliation-label">Institutional &amp; Competition Record</span>
+      <ul class="affiliation-list">
+        <li>RV University</li>
+        <li>ISRO SIH26171</li>
+        <li>CyberShield 2026 (1st)</li>
+        <li>SAP HackFest 2026</li>
+        <li>ChipTech Technical Lead</li>
+        <li>ASISC National Winner</li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Editorial Thesis & Telemetry Spread -->
+    <section class="section overview-section" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="overview-spread scroll-reveal">
+          <div class="overview-left">
+            <span class="eyebrow">Signal Over Noise</span>
+            <h2 id="overview-heading" class="display-h2">
+              Engineering Systems Built to <span class="serif-italic">Survive</span> Real Constraints
+            </h2>
+          </div>
+
+          <div class="overview-right">
+            <p class="lead-copy">
+              I focus on learned communication, edge machine learning, physics-based digital twins, and honest evaluation of generative models. Every project starts with a measurable failure mode and ends with a benchmarked system.
+            </p>
+            <div class="overview-action-row">
+              <span class="micro-caption">RV University, Bengaluru / Semester 3 / CGPA 9.38</span>
+              <a class="cta-pill cta-pill-amber" href="#projects">
+                <span>Browse 28 Repos</span>
+                <span class="cta-circle" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carbon Hairline Telemetry Matrix (Zero Nested Card Clutter) -->
+        <dl class="telemetry-strip scroll-reveal" aria-label="Key academic and research metrics">
+          <div class="telemetry-cell">
+            <dt>Cumulative GPA</dt>
+            <dd class="metric-num">9.38<span class="metric-unit">/10</span></dd>
+            <p class="metric-note">Sem 1: 9.70, Sem 2: 9.06</p>
+          </div>
+          <div class="telemetry-cell">
+            <dt>R-PAST ROI Gain</dt>
+            <dd class="metric-num metric-amber">+2.3<span class="metric-unit">dB</span></dd>
+            <p class="metric-note">25.37 to 27.66 dB equal BW</p>
+          </div>
+          <div class="telemetry-cell">
+            <dt>SignBridge Edge</dt>
+            <dd class="metric-num">94.8<span class="metric-unit">%</span></dd>
+            <p class="metric-note">31 ASL classes under 50 ms</p>
+          </div>
+          <div class="telemetry-cell">
+            <dt>CyberShield 2026</dt>
+            <dd class="metric-num metric-amber">1st<span class="metric-unit">Place</span></dd>
+            <p class="metric-note">EMET v2.0 vulnerability RAG</p>
+          </div>
+        </dl>
+
+        <div class="interests-rail scroll-reveal" aria-label="Research interests">
+          <span class="rail-label">Research Interests</span>
+          <ul class="rail-items">
+            <li>Deep JSCC &amp; Semantic Communication</li>
+            <li>Robust ML Under Noise &amp; Loss</li>
+            <li>IoT Physics-Based Digital Twins</li>
+            <li>Tabular Diffusion Models</li>
+            <li>Edge &amp; On-Device ML</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- 01 Research Experience -->
-    <section id="research" class="chapter">
-      <div class="chapter-head scroll-reveal">
-        <div class="chapter-title-wrap">
-          <span class="chapter-index">01</span>
-          <h2>Research Experience</h2>
-        </div>
-        <span class="chapter-note">Signals, Noise &amp; Honest Benchmarks</span>
-      </div>
-
-      <div class="research-stack">
-        <!-- R-PAST -->
-        <article class="research-card glass glass-interactive scroll-reveal">
+    <!-- Research Experience Monographs -->
+    <section id="research" class="section research-section" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-head scroll-reveal">
           <div>
-            <div class="meta-line">
-              <span class="pill-tag pill-t1">Computer Networks Research</span>
+            <span class="eyebrow">Research Experience</span>
+            <h2 id="research-heading" class="display-h2">Monographs &amp; <span class="serif-italic">Honest</span> Benchmarks</h2>
+          </div>
+          <p class="section-meta">4 Active &amp; Completed Investigations / 2026</p>
+        </div>
+
+        <!-- Monograph 1: R-PAST -->
+        <article class="monograph scroll-reveal">
+          <div class="monograph-body">
+            <div class="meta-row">
+              <span class="meta-tag meta-tag-amber">Computer Networks Research</span>
               <span>2026</span>
               <span>Advisor: Prof. Lokesh J K</span>
               <span>Team of 4</span>
             </div>
-            <h3>R-PAST: Region-Priority Adaptive Semantic Transmission for Images</h3>
-            <p class="research-summary">
+            <h3 class="monograph-title">R-PAST: Region-Priority Adaptive Semantic Transmission for Images</h3>
+            <p class="monograph-summary">
               Designed a region-priority channel-symbol allocator inside a fully convolutional Deep JSCC codec (1,024 symbols per image) deployed over a routed two-subnet UDP network.
             </p>
-            <ul class="research-points">
+            <ul class="finding-list">
               <li>Improved region-of-interest quality by <strong>+2.3 dB PSNR (25.37 to 27.66 dB)</strong> at equal bandwidth by concentrating a fixed symbol budget on user-selected regions.</li>
               <li>Retained <strong>24.53 dB with 50% of symbols dropped</strong> (where the MSE baseline collapsed to 15.06 dB) by training on CIFAR-10 with random budgets, allocation modes, and AWGN SNR (0 to 20 dB).</li>
               <li>Eliminated the digital cliff effect: outperformed JPEG with an ideal channel code at <strong>-5 dB SNR (19.33 vs 14.36 dB)</strong> and at <strong>20% UDP packet loss (25.96 vs 14.20 dB)</strong> with zero-fill loss recovery.</li>
@@ -162,127 +241,148 @@
             </ul>
           </div>
 
-          <div class="metric-panel" aria-label="R-PAST benchmark comparison">
-            <div class="metric-panel-title">Channel Stress Benchmarks</div>
-
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>50% Symbols Dropped (R-PAST)</span>
-                <strong>24.53 dB</strong>
-              </div>
-              <div class="bench-track"><div class="bench-fill" style="width: 82%;"></div></div>
+          <aside class="benchmark-instrument" aria-label="R-PAST channel stress benchmarks">
+            <div class="instrument-header">
+              <span class="instrument-title">Channel Stress Benchmarks</span>
+              <span class="instrument-unit">PSNR (dB)</span>
             </div>
 
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>50% Symbols Dropped (MSE Baseline)</span>
-                <strong>15.06 dB</strong>
+            <div class="bench-group">
+              <div class="bench-caption">50% Symbols Dropped</div>
+              <div class="bench-bar-row">
+                <span class="bench-name">R-PAST</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-amber" style="--w: 82%;"></div></div>
+                <strong class="bench-val">24.53</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill secondary" style="width: 50%;"></div></div>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">MSE Baseline</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-muted" style="--w: 50%;"></div></div>
+                <strong class="bench-val is-muted">15.06</strong>
+              </div>
             </div>
 
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>20% UDP Loss (R-PAST)</span>
-                <strong>25.96 dB</strong>
+            <div class="bench-group">
+              <div class="bench-caption">20% UDP Packet Loss</div>
+              <div class="bench-bar-row">
+                <span class="bench-name">R-PAST</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-amber" style="--w: 87%;"></div></div>
+                <strong class="bench-val">25.96</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill" style="width: 87%;"></div></div>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">JPEG + Ideal</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-muted" style="--w: 47%;"></div></div>
+                <strong class="bench-val is-muted">14.20</strong>
+              </div>
             </div>
 
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>20% UDP Loss (JPEG + Ideal Code)</span>
-                <strong>14.20 dB</strong>
+            <div class="bench-group">
+              <div class="bench-caption">-5 dB AWGN SNR</div>
+              <div class="bench-bar-row">
+                <span class="bench-name">R-PAST</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-light" style="--w: 65%;"></div></div>
+                <strong class="bench-val">19.33</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill secondary" style="width: 47%;"></div></div>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">JPEG + Ideal</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-muted" style="--w: 48%;"></div></div>
+                <strong class="bench-val is-muted">14.36</strong>
+              </div>
             </div>
 
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>-5 dB SNR (R-PAST vs JPEG)</span>
-                <strong>19.33 vs 14.36 dB</strong>
-              </div>
-              <div class="bench-track"><div class="bench-fill accent-3" style="width: 65%;"></div></div>
+            <div class="instrument-footnote">
+              Zero-shot Kodak generalization: 26.95 to 32.79 dB across 0 to 20 dB SNR without retraining.
             </div>
-          </div>
+          </aside>
         </article>
 
-        <!-- Latent Diffusion -->
-        <article class="research-card glass glass-interactive scroll-reveal">
-          <div>
-            <div class="meta-line">
-              <span class="pill-tag pill-t2">IEEE-Format Paper</span>
+        <!-- Monograph 2: Latent Diffusion -->
+        <article class="monograph scroll-reveal">
+          <div class="monograph-body">
+            <div class="meta-row">
+              <span class="meta-tag meta-tag-light">IEEE-Format Paper</span>
               <span>Data Science Research</span>
               <span>2026</span>
               <span>Advisor: Dr. Karthikeyan Periyasami</span>
               <span>Team of 4</span>
             </div>
-            <h3>Latent Diffusion for Synthetic Credit-Card Client Data</h3>
-            <p class="research-summary">
+            <h3 class="monograph-title">Latent Diffusion for Synthetic Credit-Card Client Data</h3>
+            <p class="monograph-summary">
               Evaluated fidelity, downstream utility, and memorisation for privacy-preserving tabular generation on 29,965 deduplicated UCI credit-card records under a leak-free, frozen test protocol.
             </p>
-            <ul class="research-points">
+            <ul class="finding-list">
               <li>Raised train-on-synthetic, test-on-real Average Precision by <strong>20.7% (0.356 to 0.430)</strong> over direct VAE sampling by adding a 60-step cosine-schedule denoiser in a 12-D mixed-type VAE latent space.</li>
               <li>Achieved the <strong>lowest correlation error across four generators</strong> (Spearman MAE <strong>0.032</strong> vs 0.042 for a Gaussian copula).</li>
               <li>Reported trade-offs plainly: documented that the Gaussian copula still wins on downstream AP (<strong>0.491</strong>).</li>
             </ul>
           </div>
 
-          <div class="metric-panel" aria-label="Tabular synthesis benchmarks">
-            <div class="metric-panel-title">Frozen Leak-Free Protocol</div>
+          <aside class="benchmark-instrument" aria-label="Latent diffusion tabular synthesis benchmarks">
+            <div class="instrument-header">
+              <span class="instrument-title">Frozen Leak-Free Protocol</span>
+              <span class="instrument-unit">29,965 Records</span>
+            </div>
 
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>Latent Diffusion (TSTR AP)</span>
-                <strong>0.430 (+20.7%)</strong>
+            <div class="bench-group">
+              <div class="bench-caption">Downstream Utility (TSTR AP)</div>
+              <div class="bench-bar-row">
+                <span class="bench-name">Latent Diffusion</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-amber" style="--w: 86%;"></div></div>
+                <strong class="bench-val">0.430</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill" style="width: 86%;"></div></div>
-            </div>
-
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>Direct VAE Sampling (TSTR AP)</span>
-                <strong>0.356</strong>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">Direct VAE</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-muted" style="--w: 71%;"></div></div>
+                <strong class="bench-val is-muted">0.356</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill secondary" style="width: 71%;"></div></div>
-            </div>
-
-            <div class="bench-row">
-              <div class="bench-head">
-                <span>Spearman Correlation Error (MAE)</span>
-                <strong>0.032 (Best)</strong>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">Gaussian Copula</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-light" style="--w: 98%;"></div></div>
+                <strong class="bench-val">0.491</strong>
               </div>
-              <div class="bench-track"><div class="bench-fill accent-3" style="width: 92%;"></div></div>
             </div>
 
-            <div class="honesty-note">
-              Honest baseline comparison: Gaussian copula achieves 0.491 AP with 0.042 Spearman MAE, reported directly alongside latent diffusion results.
+            <div class="bench-group">
+              <div class="bench-caption">Correlation Fidelity (Lower MAE is Better)</div>
+              <div class="bench-bar-row">
+                <span class="bench-name">Latent Diffusion</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-amber" style="--w: 32%;"></div></div>
+                <strong class="bench-val">0.032</strong>
+              </div>
+              <div class="bench-bar-row">
+                <span class="bench-name is-muted">Gaussian Copula</span>
+                <div class="bench-track" aria-hidden="true"><div class="bench-fill bench-fill-muted" style="--w: 42%;"></div></div>
+                <strong class="bench-val is-muted">0.042</strong>
+              </div>
             </div>
-          </div>
+
+            <div class="instrument-footnote">
+              Honest reporting: +20.7% TSTR AP lift over VAE and lowest Spearman MAE (0.032), while explicitly reporting Gaussian copula's 0.491 AP advantage.
+            </div>
+          </aside>
         </article>
 
-        <!-- Battery Anomaly Simulator & DRISHTI -->
-        <div class="research-split">
-          <article class="research-card compact glass glass-interactive scroll-reveal">
-            <div class="meta-line">
-              <span class="pill-tag pill-t4">IoT Research / Paper in Prep</span>
+        <!-- Ongoing Investigations: Hairline Split -->
+        <div class="investigations-split scroll-reveal">
+          <article class="investigation-col">
+            <div class="meta-row">
+              <span class="meta-tag meta-tag-amber">IoT Research / Paper in Prep</span>
               <span>2026 - present</span>
               <span>Advisor: Dr. Sheela S</span>
             </div>
-            <h3>Battery Anomaly Simulator: IoT Environmental Test Chamber</h3>
-            <p class="research-summary" style="margin-bottom: 0;">
+            <h3 class="investigation-title">Battery Anomaly Simulator: IoT Environmental Test Chamber</h3>
+            <p class="investigation-copy">
               Building a low-cost chamber that stresses Li-ion cells under adjustable temperature, humidity, and gas exposure with ESP32 control and live cell telemetry over MQTT. A temperature-dependent Thevenin (RC) digital twin flags anomalies through the gap between predicted and measured voltage.
             </p>
           </article>
 
-          <article class="research-card compact glass glass-interactive scroll-reveal">
-            <div class="meta-line">
-              <span class="pill-tag pill-t3">Smart India Hackathon 2026</span>
+          <article class="investigation-col">
+            <div class="meta-row">
+              <span class="meta-tag meta-tag-light">Smart India Hackathon 2026</span>
               <span>ISRO SIH26171</span>
               <span>Team of 6</span>
             </div>
-            <h3>DRISHTI: On-Device Perception for Browser Agents</h3>
-            <p class="research-summary" style="margin-bottom: 0;">
+            <h3 class="investigation-title">DRISHTI: On-Device Perception for Browser Agents</h3>
+            <p class="investigation-copy">
               Building on-device visual perception that lets lightweight browser agents read and act on a web page locally without page contents ever leaving the user's machine.
             </p>
           </article>
@@ -290,307 +390,512 @@
       </div>
     </section>
 
-    <!-- 02 Selected Projects -->
-    <section id="projects" class="chapter">
-      <div class="chapter-head scroll-reveal">
-        <div class="chapter-title-wrap">
-          <span class="chapter-index">02</span>
-          <h2>Selected Projects</h2>
-        </div>
-        <span class="chapter-note">8 Featured of 28 Public Repos</span>
-      </div>
-
-      <div class="filter-bar scroll-reveal" role="group" aria-label="Filter projects by domain">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (8)</button>
-        <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
-        <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Systems &amp; Embedded</button>
-        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web &amp; Products</button>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml systems">
+    <!-- Selected Projects: Interactive Orbital Arc Stage + Carbon Ledger -->
+    <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head scroll-reveal">
           <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">EMET</a>
-              <span class="pill-tag pill-t3">CyberShield 2026 / 1st</span>
-            </div>
-            <p class="project-desc">
-              Vulnerability intelligence platform merging Nmap, Nuclei, and Nikto findings into one model, ranked by EPSS and CISA KEV risk with evidence-grounded fixes via a LangChain RAG pipeline.
-            </p>
+            <span class="eyebrow">Selected Projects</span>
+            <h2 id="projects-heading" class="display-h2">Featured Systems &amp; <span class="serif-italic">Shipped</span> Builds</h2>
           </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">Python</span>
-              <span class="stack-tag">LangChain</span>
-              <span class="stack-tag">RAG</span>
+          <p class="section-meta">8 Featured of 28 Public Repositories</p>
+        </div>
+      </div>
+
+      <!-- Orbital Arc Showcase (Directly Inspired by Reference 3) -->
+      <div class="orbital-theatre" aria-label="Interactive project showcase">
+        <div class="orbital-glow" aria-hidden="true"></div>
+
+        <div class="orbital-viewport">
+          <button id="orbitPrev" class="orbit-nav orbit-prev" type="button" aria-label="Previous project">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="orbital-arc" id="orbitalArc" role="tablist" aria-label="Featured projects">
+            <!-- Tiles populated cleanly in HTML for progressive enhancement & accessibility, positioned along arc via CSS/JS -->
+            <button class="orbit-tile is-active" type="button" role="tab" aria-selected="true" data-index="0" data-project="emet" aria-label="EMET: CyberShield 2026 1st Place">
+              <div class="tile-art tile-art-emet" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <radialGradient id="g-emet" cx="50%" cy="40%" r="65%">
+                      <stop offset="0%" stop-color="#ff6b2b"/>
+                      <stop offset="55%" stop-color="#7c1d0c"/>
+                      <stop offset="100%" stop-color="#130705"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-emet)"/>
+                  <circle cx="80" cy="80" r="52" stroke="#ffd8b5" stroke-opacity="0.35" stroke-width="1"/>
+                  <circle cx="80" cy="80" r="34" stroke="#ffd8b5" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 4"/>
+                  <circle cx="80" cy="80" r="14" fill="#fff0dc" fill-opacity="0.9"/>
+                  <path d="M80 18v124M18 80h124" stroke="#ffd8b5" stroke-opacity="0.25" stroke-width="1"/>
+                  <path d="M80 80l36-32" stroke="#fff3e0" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="116" cy="48" r="4.5" fill="#ff9d47"/>
+                </svg>
+              </div>
+              <span class="tile-caption">EMET</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="1" data-project="shocktwin" aria-label="ShockTwin: SAP HackFest 2026">
+              <div class="tile-art tile-art-shocktwin" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <radialGradient id="g-shock" cx="35%" cy="35%" r="75%">
+                      <stop offset="0%" stop-color="#e37222"/>
+                      <stop offset="50%" stop-color="#3c2618"/>
+                      <stop offset="100%" stop-color="#0e0c0b"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-shock)"/>
+                  <path d="M36 112L66 64L118 44M66 64L122 106M36 112L122 106M66 64L42 42" stroke="#ffd4ad" stroke-opacity="0.55" stroke-width="1.4"/>
+                  <circle cx="66" cy="64" r="10" fill="#ff8438" stroke="#fff2e3" stroke-width="1.5"/>
+                  <circle cx="118" cy="44" r="7" fill="#fff2e3"/>
+                  <circle cx="122" cy="106" r="7" fill="#ffb169"/>
+                  <circle cx="36" cy="112" r="6" fill="#e6c8ab"/>
+                  <circle cx="42" cy="42" r="5" fill="#e6c8ab"/>
+                </svg>
+              </div>
+              <span class="tile-caption">ShockTwin</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="2" data-project="signbridge" aria-label="SignBridge: 94.8% ASL under 50ms">
+              <div class="tile-art tile-art-signbridge" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <linearGradient id="g-sign" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#194a48"/>
+                      <stop offset="55%" stop-color="#0d2629"/>
+                      <stop offset="100%" stop-color="#091112"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-sign)"/>
+                  <path d="M52 126V76m18 50V50m18 76V44m18 82V58m-54 38c0 16 14 28 32 28s34-12 34-28" stroke="#8ff0df" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="52" cy="76" r="4" fill="#d9fff8"/>
+                  <circle cx="70" cy="50" r="4.5" fill="#d9fff8"/>
+                  <circle cx="88" cy="44" r="4.5" fill="#d9fff8"/>
+                  <circle cx="106" cy="58" r="4" fill="#d9fff8"/>
+                  <rect x="34" y="114" width="92" height="22" rx="4" fill="#091718" stroke="#6ddbc8" stroke-opacity="0.5"/>
+                  <path d="M46 125h36" stroke="#8ff0df" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="tile-caption">SignBridge</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="3" data-project="strings" aria-label="Strings: Audio and Vision Guitar Tutor">
+              <div class="tile-art tile-art-strings" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <linearGradient id="g-strings" x1="20" y1="0" x2="140" y2="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#c94b1e"/>
+                      <stop offset="55%" stop-color="#4e1a12"/>
+                      <stop offset="100%" stop-color="#120807"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-strings)"/>
+                  <path d="M18 46c24-12 46 14 70 0s42 12 54-2M18 70c24 14 48-16 70 2s42-14 54 0M18 94c24-10 46 12 70-2s42 16 54 2M18 118c24 10 46-12 70 0s42-10 54 2" stroke="#ffe1bf" stroke-opacity="0.72" stroke-width="1.5"/>
+                  <circle cx="88" cy="72" r="24" stroke="#fff3e0" stroke-opacity="0.35" stroke-width="1"/>
+                  <circle cx="88" cy="72" r="6" fill="#fff3e0"/>
+                </svg>
+              </div>
+              <span class="tile-caption">Strings</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="4" data-project="verdict" aria-label="The Verdict Room: Live Sourced Agent">
+              <div class="tile-art tile-art-verdict" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <radialGradient id="g-verdict" cx="50%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#e8c382"/>
+                      <stop offset="48%" stop-color="#4d3b22"/>
+                      <stop offset="100%" stop-color="#110e0a"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-verdict)"/>
+                  <path d="M80 34v92M44 58h72M52 126h56" stroke="#fff4de" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M44 58l-14 30h28L44 58zm72 0l-14 30h28l-14-30z" stroke="#ffe8bf" stroke-opacity="0.8" stroke-width="1.4" fill="#fff4de" fill-opacity="0.14"/>
+                </svg>
+              </div>
+              <span class="tile-caption">Verdict Room</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="5" data-project="quorum" aria-label="Quorum: Multi-Agent LLM Boardroom">
+              <div class="tile-art tile-art-quorum" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <radialGradient id="g-quorum" cx="50%" cy="50%" r="65%">
+                      <stop offset="0%" stop-color="#29598a"/>
+                      <stop offset="55%" stop-color="#142338"/>
+                      <stop offset="100%" stop-color="#090d14"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-quorum)"/>
+                  <circle cx="80" cy="80" r="42" stroke="#b9d8ff" stroke-opacity="0.45" stroke-width="1.2"/>
+                  <circle cx="80" cy="38" r="8" fill="#e2efff"/>
+                  <circle cx="116" cy="100" r="8" fill="#89b8f5"/>
+                  <circle cx="44" cy="100" r="8" fill="#89b8f5"/>
+                  <path d="M80 46l30 48H50l30-48z" stroke="#e2efff" stroke-opacity="0.7" stroke-width="1.3"/>
+                </svg>
+              </div>
+              <span class="tile-caption">Quorum</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="6" data-project="suzune" aria-label="suzune: Local-First macOS Dictation">
+              <div class="tile-art tile-art-suzune" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <linearGradient id="g-suzune" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#3c3733"/>
+                      <stop offset="55%" stop-color="#1d1a18"/>
+                      <stop offset="100%" stop-color="#0c0b0a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-suzune)"/>
+                  <rect x="30" y="34" width="100" height="92" rx="18" fill="#151311" stroke="#f0e6d8" stroke-opacity="0.28"/>
+                  <path d="M54 80v0m13-14v28m13-24v48m13-34v20m13-10v0" stroke="#ff8d3b" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="tile-caption">suzune</span>
+            </button>
+
+            <button class="orbit-tile" type="button" role="tab" aria-selected="false" data-index="7" data-project="pumps" aria-label="PUMPS: Offline-First Strength Training">
+              <div class="tile-art tile-art-pumps" aria-hidden="true">
+                <svg viewBox="0 0 160 160" fill="none">
+                  <defs>
+                    <linearGradient id="g-pumps" x1="0" y1="160" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#141110"/>
+                      <stop offset="55%" stop-color="#5a1e0e"/>
+                      <stop offset="100%" stop-color="#df531a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="160" height="160" fill="url(#g-pumps)"/>
+                  <path d="M26 118L56 96L82 104L114 60L136 42" stroke="#fff2e2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="114" cy="60" r="5" fill="#ff9e42"/>
+                  <circle cx="136" cy="42" r="5" fill="#fff2e2"/>
+                  <path d="M26 126h108" stroke="#fff2e2" stroke-opacity="0.3" stroke-width="1"/>
+                </svg>
+              </div>
+              <span class="tile-caption">PUMPS</span>
+            </button>
+          </div>
+
+          <button id="orbitNext" class="orbit-nav orbit-next" type="button" aria-label="Next project">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Centered Spotlight Readout beneath Orbital Arc -->
+        <div class="orbital-spotlight" id="orbitalSpotlight" aria-live="polite">
+          <div class="spotlight-kicker">
+            <span id="spotCounter">01 / 08</span>
+            <span class="spot-dot" aria-hidden="true"></span>
+            <span id="spotBadge">CyberShield 2026 / 1st Place</span>
+          </div>
+          <h3 id="spotTitle" class="spotlight-title">EMET</h3>
+          <p id="spotDesc" class="spotlight-desc">
+            Vulnerability intelligence platform merging Nmap, Nuclei, and Nikto findings into one model, ranked by EPSS and CISA KEV risk with evidence-grounded fixes via a LangChain RAG pipeline.
+          </p>
+          <div id="spotStack" class="spotlight-stack">
+            <span>Python</span>
+            <span>LangChain</span>
+            <span>RAG</span>
+          </div>
+          <div id="spotLinks" class="spotlight-actions">
+            <a class="cta-pill cta-pill-light" href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">
+              <span>Inspect Code</span>
+              <span class="cta-circle" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carbon Hairline Project Index & Domain Filter -->
+      <div class="container archive-wrap">
+        <div class="archive-bar scroll-reveal">
+          <span class="archive-heading">Complete Featured Index</span>
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (8)</button>
+            <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML &amp; AI</button>
+            <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Systems &amp; Embedded</button>
+            <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web &amp; Products</button>
+          </div>
+        </div>
+
+        <div class="project-ledger" id="projectLedger">
+          <article class="ledger-row is-focused" data-index="0" data-category="ml systems">
+            <span class="ledger-num">01</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">EMET</a>
+                <span class="ledger-badge ledger-badge-amber">CyberShield 2026 / 1st</span>
+              </div>
+              <p class="ledger-desc">Vulnerability intelligence platform merging Nmap, Nuclei, and Nikto findings, ranked by EPSS and CISA KEV risk with evidence-grounded fixes via LangChain RAG.</p>
             </div>
-            <div class="proj-links">
+            <div class="ledger-stack">Python, LangChain, RAG</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="0">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/ShockTwin" target="_blank" rel="noreferrer">ShockTwin</a>
-              <span class="pill-tag pill-t2">SAP HackFest 2026</span>
+          <article class="ledger-row" data-index="1" data-category="ml">
+            <span class="ledger-num">02</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/ShockTwin" target="_blank" rel="noreferrer">ShockTwin</a>
+                <span class="ledger-badge">SAP HackFest 2026</span>
+              </div>
+              <p class="ledger-desc">Supply-chain digital twin: GraphSAGE link predictor uncovers hidden tier-2 suppliers, simulates cascading disruption shocks, and ranks spare capacity.</p>
             </div>
-            <p class="project-desc">
-              Supply-chain digital twin: a GraphSAGE link predictor uncovers hidden tier-2 suppliers, simulates cascading disruption shocks, and ranks spare capacity.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">GraphSAGE</span>
-              <span class="stack-tag">PyTorch</span>
-              <span class="stack-tag">Python</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">GraphSAGE, PyTorch, Python</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="1">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/ShockTwin" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml systems">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/SignBridge" target="_blank" rel="noreferrer">SignBridge</a>
-              <span class="pill-tag pill-t4">94.8% / &lt;50 ms</span>
+          <article class="ledger-row" data-index="2" data-category="ml systems">
+            <span class="ledger-num">03</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/SignBridge" target="_blank" rel="noreferrer">SignBridge</a>
+                <span class="ledger-badge ledger-badge-amber">94.8% / &lt;50 ms</span>
+              </div>
+              <p class="ledger-desc">Real-time ASL sign-language recognition across 31 classes from MediaPipe hand landmarks with sliding-window voting outputting to a Raspberry Pi Pico and OLED display.</p>
             </div>
-            <p class="project-desc">
-              Real-time ASL sign-language recognition across 31 classes from MediaPipe hand landmarks with sliding-window voting, outputting directly to a Raspberry Pi Pico and OLED display.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">MediaPipe</span>
-              <span class="stack-tag">RPi Pico</span>
-              <span class="stack-tag">OLED</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">MediaPipe, RPi Pico, OLED</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="2">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/SignBridge" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml web">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/strings-guitar" target="_blank" rel="noreferrer">Strings</a>
-              <span class="pill-tag pill-t1">Audio + Vision</span>
+          <article class="ledger-row" data-index="3" data-category="ml web">
+            <span class="ledger-num">04</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/strings-guitar" target="_blank" rel="noreferrer">Strings</a>
+                <span class="ledger-badge">Audio + Vision</span>
+              </div>
+              <p class="ledger-desc">Webcam guitar tutor combining live finger tracking with FFT-chromagram chord recognition, running fully client-side in the browser.</p>
             </div>
-            <p class="project-desc">
-              Webcam guitar tutor combining live finger tracking with FFT-chromagram chord recognition, running fully client-side in the browser.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">Next.js</span>
-              <span class="stack-tag">MediaPipe</span>
-              <span class="stack-tag">FFT</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">Next.js, MediaPipe, FFT</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="3">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/strings-guitar" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml web">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/verdict-room" target="_blank" rel="noreferrer">The Verdict Room</a>
-              <span class="pill-tag pill-t1">Live Agent</span>
+          <article class="ledger-row" data-index="4" data-category="ml web">
+            <span class="ledger-num">05</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/verdict-room" target="_blank" rel="noreferrer">The Verdict Room</a>
+                <span class="ledger-badge ledger-badge-amber">Live Agent</span>
+              </div>
+              <p class="ledger-desc">Turns one purchase query into a sourced verdict: ranked options, evidence links, and a clear sponsored-versus-organic split.</p>
             </div>
-            <p class="project-desc">
-              Turns one purchase query into a sourced verdict: ranked options, evidence links, and a clear sponsored-versus-organic split.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">Next.js</span>
-              <span class="stack-tag">Prisma</span>
-              <span class="stack-tag">Groq</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">Next.js, Prisma, Groq</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="4">Preview</button>
               <a href="https://verdict-room.vercel.app" target="_blank" rel="noreferrer">Live</a>
               <a href="https://github.com/francisreubenr-rvu/verdict-room" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="ml web">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/quorum" target="_blank" rel="noreferrer">Quorum</a>
-              <span class="pill-tag pill-t2">Multi-Agent LLM</span>
+          <article class="ledger-row" data-index="5" data-category="ml web">
+            <span class="ledger-num">06</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/quorum" target="_blank" rel="noreferrer">Quorum</a>
+                <span class="ledger-badge">Multi-Agent LLM</span>
+              </div>
+              <p class="ledger-desc">An advisory boardroom of AI agents that argue a decision from opposing angles and surface what you actually need to hear.</p>
             </div>
-            <p class="project-desc">
-              An advisory boardroom of AI agents that argue a decision from opposing angles and surface what you actually need to hear.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">TypeScript</span>
-              <span class="stack-tag">Agents</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">TypeScript, Agents</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="5">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/quorum" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="systems">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/suzune" target="_blank" rel="noreferrer">suzune</a>
-              <span class="pill-tag pill-t4">Local-First / macOS</span>
+          <article class="ledger-row" data-index="6" data-category="systems">
+            <span class="ledger-num">07</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/suzune" target="_blank" rel="noreferrer">suzune</a>
+                <span class="ledger-badge">Local-First / macOS</span>
+              </div>
+              <p class="ledger-desc">Press a key, speak, get clean text in any app. Fast local-first voice dictation that never leaves the machine.</p>
             </div>
-            <p class="project-desc">
-              Press a key, speak, get clean text in any app. Fast local-first voice dictation that never leaves the machine.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">Rust</span>
-              <span class="stack-tag">Tauri</span>
-              <span class="stack-tag">macOS</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">Rust, Tauri, macOS</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="6">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/suzune" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card glass glass-interactive scroll-reveal" data-category="web">
-          <div>
-            <div class="project-top">
-              <a class="project-title" href="https://github.com/francisreubenr-rvu/pumps" target="_blank" rel="noreferrer">PUMPS</a>
-              <span class="pill-tag pill-t1">Full-Stack / Live</span>
+          <article class="ledger-row" data-index="7" data-category="web">
+            <span class="ledger-num">08</span>
+            <div class="ledger-main">
+              <div class="ledger-title-line">
+                <a class="ledger-title" href="https://github.com/francisreubenr-rvu/pumps" target="_blank" rel="noreferrer">PUMPS</a>
+                <span class="ledger-badge">Full-Stack / Live</span>
+              </div>
+              <p class="ledger-desc">Offline-first strength-training app featuring crash-safe workout logging, progress tracking, and a schema-validated AI coaching layer.</p>
             </div>
-            <p class="project-desc">
-              Offline-first strength-training app featuring crash-safe workout logging, progress tracking, and a schema-validated AI coaching layer.
-            </p>
-          </div>
-          <div class="project-foot">
-            <div class="stack-tags">
-              <span class="stack-tag">Next.js</span>
-              <span class="stack-tag">Supabase</span>
-            </div>
-            <div class="proj-links">
+            <div class="ledger-stack">Next.js, Supabase</div>
+            <div class="ledger-links">
+              <button class="focus-btn" type="button" data-focus="7">Preview</button>
               <a href="https://github.com/francisreubenr-rvu/pumps" target="_blank" rel="noreferrer">Code</a>
             </div>
-          </div>
-        </article>
-      </div>
+          </article>
+        </div>
 
-      <div class="more-repos glass scroll-reveal">
-        <strong>Also on GitHub:</strong> Resonance (pgvector retrieve-and-rerank recommender), MoodSense (ESP32-CAM, FreeRTOS), Handshakes (consent-based intros), Ledger (personal finance), GrowIt (AI campaigns), Bridge Needs (GDG Solutions Challenge), marque (SGPA calculator), stonks (NSE/BSE screener), and the ChipTech site. Browse all 28 public repositories on <a href="https://github.com/francisreubenr-rvu?tab=repositories" target="_blank" rel="noreferrer">github.com/francisreubenr-rvu</a>.
+        <p class="more-repos-note scroll-reveal">
+          <strong>Also on GitHub:</strong> Resonance (pgvector retrieve-and-rerank recommender), MoodSense (ESP32-CAM, FreeRTOS), Handshakes (consent-based intros), Ledger (personal finance), GrowIt (AI campaigns), Bridge Needs (GDG Solutions Challenge), marque (SGPA calculator), stonks (NSE/BSE screener), and the ChipTech site. Browse all 28 public repositories at <a href="https://github.com/francisreubenr-rvu?tab=repositories" target="_blank" rel="noreferrer">github.com/francisreubenr-rvu</a>.
+        </p>
       </div>
     </section>
 
-    <!-- 03 Skills, Coursework & Leadership -->
-    <section id="credentials" class="chapter">
-      <div class="chapter-head scroll-reveal">
-        <div class="chapter-title-wrap">
-          <span class="chapter-index">03</span>
-          <h2>Toolkit, Leadership &amp; Honors</h2>
-        </div>
-        <span class="chapter-note">Systems to Podium</span>
-      </div>
-
-      <div class="two-col">
-        <div class="panel-card glass scroll-reveal">
-          <h3>Technical Stack</h3>
-          <div class="skill-group">
-            <span class="skill-cat">Languages</span>
-            <span class="skill-list">Python, C, C++, TypeScript, SQL, Rust</span>
+    <!-- Toolkit, Coursework & Honors -->
+    <section id="credentials" class="section credentials-section" aria-labelledby="credentials-heading">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <div>
+            <span class="eyebrow">Credentials</span>
+            <h2 id="credentials-heading" class="display-h2">Stack, Coursework &amp; <span class="serif-italic">Honors</span></h2>
           </div>
-          <div class="skill-group">
-            <span class="skill-cat">ML &amp; Data</span>
-            <span class="skill-list">PyTorch, scikit-learn, pandas, NumPy, SciPy, MediaPipe, LangChain</span>
-          </div>
-          <div class="skill-group">
-            <span class="skill-cat">Systems</span>
-            <span class="skill-list">ESP32, RPi Pico, FreeRTOS, MQTT, UDP sockets, Packet Tracer</span>
-          </div>
-          <div class="skill-group">
-            <span class="skill-cat">Tools</span>
-            <span class="skill-list">Git, Docker, Linux, Colab, LaTeX, PostgreSQL, Streamlit</span>
-          </div>
-          <div class="coursework-line">
-            <strong>Core Coursework (RV University):</strong> Data Science, Computer Networks, Internet of Things, Linear Algebra, Calculus, Data Structures, DBMS, Operating Systems.
-          </div>
+          <p class="section-meta">Systems to Podium</p>
         </div>
 
-        <div class="panel-card glass scroll-reveal">
-          <h3>Leadership &amp; Awards</h3>
-          <div class="award-list">
-            <div class="award-item">
-              <div class="award-top">
-                <strong>Technical Lead, ChipTech</strong>
-                <span class="award-year">Aug 2026 - present</span>
+        <div class="credentials-grid">
+          <div class="credentials-col scroll-reveal">
+            <h3 class="col-title">Technical Stack</h3>
+            <dl class="stack-ledger">
+              <div class="stack-row">
+                <dt>Languages</dt>
+                <dd>Python, C, C++, TypeScript, SQL, Rust</dd>
               </div>
-              <div class="award-sub">RV University's electronics, embedded, and IoT community.</div>
-            </div>
+              <div class="stack-row">
+                <dt>ML &amp; Data</dt>
+                <dd>PyTorch, scikit-learn, pandas, NumPy, SciPy, MediaPipe, LangChain</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Systems</dt>
+                <dd>ESP32, RPi Pico, FreeRTOS, MQTT, UDP sockets, Packet Tracer</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Tools</dt>
+                <dd>Git, Docker, Linux, Colab, LaTeX, PostgreSQL, Streamlit</dd>
+              </div>
+            </dl>
 
-            <div class="award-item">
-              <div class="award-top">
-                <strong>1st Place, CyberShield Hackathon</strong>
-                <span class="award-year">2026</span>
-              </div>
-              <div class="award-sub">Won with EMET v2.0 vulnerability intelligence platform.</div>
+            <div class="academic-ledger">
+              <h4 class="sub-col-title">Education &amp; Coursework</h4>
+              <p class="academic-primary">
+                <strong>RV University, Bengaluru</strong> (2025-2029): B.Tech CSE (Data Science), Semester 3. CGPA 9.38 (Sem 1: 9.70, Sem 2: 9.06). Prior: ISC Class XII 97.0%, ICSE Class X 96.4%.
+              </p>
+              <p class="academic-courses">
+                Core Coursework: Data Science, Computer Networks, Internet of Things, Linear Algebra, Calculus, Data Structures, DBMS, Operating Systems.
+              </p>
             </div>
+          </div>
 
-            <div class="award-item">
-              <div class="award-top">
-                <strong>Trainer &amp; Executive Board, Diplomathon Global</strong>
-                <span class="award-year">2026</span>
-              </div>
-              <div class="award-sub">Debate training and executive moderation.</div>
-            </div>
-
-            <div class="award-item">
-              <div class="award-top">
-                <strong>ASISC National Debate Winner</strong>
-                <span class="award-year">2024</span>
-              </div>
-              <div class="award-sub">National first-place distinction in parliamentary and persuasive debate.</div>
-            </div>
-
-            <div class="award-item">
-              <div class="award-top">
-                <strong>2x Karnataka State KISA Debate Champion</strong>
-                <span class="award-year">2023, 2024</span>
-              </div>
-              <div class="award-sub">Consecutive state championships across two seasons.</div>
-            </div>
+          <div class="credentials-col scroll-reveal">
+            <h3 class="col-title">Leadership &amp; Awards</h3>
+            <ol class="honors-ledger">
+              <li class="honor-row">
+                <div class="honor-top">
+                  <strong>Technical Lead, ChipTech</strong>
+                  <span class="honor-year">Aug 2026 - present</span>
+                </div>
+                <p>RV University's electronics, embedded, and IoT community.</p>
+              </li>
+              <li class="honor-row">
+                <div class="honor-top">
+                  <strong>1st Place, CyberShield Hackathon</strong>
+                  <span class="honor-year">2026</span>
+                </div>
+                <p>Won with EMET v2.0 vulnerability intelligence platform.</p>
+              </li>
+              <li class="honor-row">
+                <div class="honor-top">
+                  <strong>Trainer &amp; Executive Board, Diplomathon Global</strong>
+                  <span class="honor-year">2026</span>
+                </div>
+                <p>Debate training and executive moderation.</p>
+              </li>
+              <li class="honor-row">
+                <div class="honor-top">
+                  <strong>ASISC National Debate Winner</strong>
+                  <span class="honor-year">2024</span>
+                </div>
+                <p>National first-place distinction in parliamentary and persuasive debate.</p>
+              </li>
+              <li class="honor-row">
+                <div class="honor-top">
+                  <strong>2x Karnataka State KISA Debate Champion</strong>
+                  <span class="honor-year">2023, 2024</span>
+                </div>
+                <p>Consecutive state championships across two seasons.</p>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- 04 Contact -->
-    <footer id="contact" class="contact-card glass scroll-reveal">
-      <div class="hero-border-sheen" aria-hidden="true"></div>
-      <h2>Let's build something that holds up.</h2>
-      <p>
+  <!-- Closing Solar Horizon Contact Stage -->
+  <footer id="contact" class="closing-stage">
+    <div class="horizon-backdrop" aria-hidden="true">
+      <div class="horizon-arc"></div>
+      <div class="horizon-column"></div>
+      <div class="fluted-glass-overlay muted">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="container closing-inner scroll-reveal">
+      <span class="eyebrow">Open to Research &amp; Internships</span>
+      <h2 class="closing-title">
+        Let's build something that <span class="serif-italic">holds up.</span>
+      </h2>
+      <p class="closing-copy">
         Open to research collaborations and internships in software engineering, security, machine learning, and embedded systems. If you need someone who ships early and defends the architecture afterwards, reach out.
       </p>
 
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">Message on LinkedIn</a>
-        <a class="btn btn-glass" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
-        <button id="copyEmail" class="copy-btn" type="button" data-email="francisreubenrbtech25@rvu.edu.in">
+      <div class="closing-actions">
+        <a class="cta-pill cta-pill-light" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">
+          <span>Message on LinkedIn</span>
+          <span class="cta-circle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <a class="ghost-pill" href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
+        <button id="copyEmail" class="ghost-pill copy-email-btn" type="button" data-email="francisreubenrbtech25@rvu.edu.in">
           <span class="copy-label">francisreubenrbtech25@rvu.edu.in</span>
         </button>
       </div>
+      <span id="copyStatus" class="sr-only" aria-live="polite"></span>
 
-      <div class="contact-meta">
-        +91 63637 75040 &middot; Bengaluru, India &middot; Francis Reuben R
+      <div class="footer-colophon">
+        <span>+91 63637 75040</span>
+        <span>Bengaluru, India</span>
+        <span>Francis Reuben R</span>
+        <a href="#top" class="back-top">Back to top</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script src="main.js"></script>
 </body>
