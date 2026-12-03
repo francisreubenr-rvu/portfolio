@@ -502,7 +502,7 @@
 
           <div class="hall-intro">
             <p>
-              Eight shipped systems selected from 28 public repositories. Click any card to inspect architecture, stack, and live links.
+              Eight shipped systems selected from <span id="repoCountLive">28</span> public repositories. Click any card to inspect architecture, stack, and live links.
             </p>
             <div class="filter-pills" role="group" aria-label="Filter projects by category">
               <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All (8)</button>
@@ -803,7 +803,7 @@
 
   <!-- SECTION 6: ICONIC LIME-FRAMED CHARCOAL FOOTER PANEL -->
   <footer id="contact" class="footer-outer" data-surface="dark">
-    <div class="footer-panel">
+    <div id="footerPanel" class="footer-panel">
       <div class="footer-headline-row">
         <h2 class="footer-headline">
           Always building<br />
@@ -853,9 +853,22 @@
         </div>
       </div>
 
+      <!-- Kinetic Editorial CTA Ribbon -->
+      <div class="footer-ribbon" aria-label="Start a conversation">
+        <div class="footer-ribbon-track">
+          <a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">Start a conversation<span class="sep" aria-hidden="true">/</span></a>
+          <a href="mailto:francisreubenrbtech25@rvu.edu.in">Research &amp; Internships<span class="sep" aria-hidden="true">/</span></a>
+          <a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">Explore GitHub<span class="sep" aria-hidden="true">/</span></a>
+          <a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer" aria-hidden="true">Start a conversation<span class="sep">/</span></a>
+          <a href="mailto:francisreubenrbtech25@rvu.edu.in" aria-hidden="true">Research &amp; Internships<span class="sep">/</span></a>
+          <a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer" aria-hidden="true">Explore GitHub<span class="sep">/</span></a>
+        </div>
+      </div>
+
       <div class="footer-bottom">
         <span>Francis Reuben R / RV University, Bengaluru</span>
-        <span>Signals + Noise / 2026</span>
+        <span id="blrClock">Bengaluru, IN</span>
+        <a class="back-top-btn" href="#top">Back to top ^</a>
       </div>
     </div>
   </footer>

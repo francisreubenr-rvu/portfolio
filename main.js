@@ -1,6 +1,7 @@
 (function () {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   // 1. Scroll progress fallback (only when native CSS scroll-timeline unsupported)
   const scrollRail = document.getElementById('scrollRail');
@@ -15,8 +16,10 @@
     syncRail();
   }
 
-  // 2. Scroll reveal fallback (only when native CSS view-timeline unsupported)
-  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !reducedMotion) {
+  // 2. Slow Flowy Staggered Scroll Reveals + Animated Benchmark Bars
+  if (reducedMotion) {
+    root.classList.add('no-js-bars');
+  } else {
     root.classList.add('js-reveal');
     const revObs = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -25,11 +28,58 @@
           revObs.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+
     document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
   }
 
-  // 3. Adaptive Topbar Light/Dark Inversion + Deterministic Scroll-Spy
+  // 3. Smooth Custom-Eased Anchor Glides (unhurried 920ms cubic-in-out flow)
+  if (!reducedMotion) {
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let glideRaf = null;
+
+    function glideToY(targetY, duration = 920) {
+      if (glideRaf) cancelAnimationFrame(glideRaf);
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 4) return;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        window.scrollTo(0, startY + delta * easeInOutCubic(progress));
+        if (progress < 1) {
+          glideRaf = requestAnimationFrame(step);
+        } else {
+          glideRaf = null;
+        }
+      }
+      glideRaf = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', () => {
+      if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = null; }
+    }, { passive: true });
+    window.addEventListener('touchstart', () => {
+      if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = null; }
+    }, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        const offset = href === '#top' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 82);
+        glideToY(offset);
+        if (history.pushState) history.pushState(null, '', href);
+      });
+    });
+  }
+
+  // 4. Adaptive Topbar Light/Dark Inversion + Compact State + Deterministic Scroll-Spy
   const topbar = document.getElementById('topbar');
   const surfaceBands = Array.from(document.querySelectorAll('[data-surface]'));
   const navLinks = Array.from(document.querySelectorAll('.topbar-nav a'));
@@ -45,9 +95,11 @@
         onDark = band.dataset.surface === 'dark';
       }
     }
-    if (topbar) topbar.classList.toggle('on-dark', onDark);
+    if (topbar) {
+      topbar.classList.toggle('on-dark', onDark);
+      topbar.classList.toggle('scrolled', window.scrollY > 40);
+    }
 
-    // Clear active nav when at top hero
     const firstTop = spyTargets.length ? spyTargets[0].el.offsetTop - 160 : 9999;
     let activeHref = null;
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
@@ -67,7 +119,7 @@
   window.addEventListener('resize', updateScrollState, { passive: true });
   updateScrollState();
 
-  // 4. Fullscreen Charcoal + Lime Menu Overlay
+  // 5. Fullscreen Charcoal + Lime Menu Overlay
   const menuOpen = document.getElementById('menuOpen');
   const menuClose = document.getElementById('menuClose');
   const menuOverlay = document.getElementById('menuOverlay');
@@ -93,7 +145,7 @@
     link.addEventListener('click', () => setMenu(false));
   });
 
-  // 5. Portrait-Centered Orbital Satellite Switch & Tether Linking
+  // 6. Portrait-Centered Orbital Satellite Switch (Velvety Crossfade) & Tether Linking
   const orbitButtons = Array.from(document.querySelectorAll('.mode-tab[data-orbit]'));
   const satNodes = Array.from(document.querySelectorAll('.orbit-node[data-sat]'));
   const tetherPaths = Array.from(document.querySelectorAll('#orbitTethers path[data-tether]'));
@@ -114,26 +166,44 @@
   };
 
   let activeOrbit = 'research';
+  let switchTimer = null;
 
   function applyOrbit(mode) {
     const items = ORBIT_DATA[mode];
-    if (!items) return;
+    if (!items || mode === activeOrbit) return;
     activeOrbit = mode;
     orbitButtons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.orbit === mode)));
-    satNodes.forEach((node, idx) => {
-      const item = items[idx];
-      if (!item) return;
-      node.href = item.href;
-      node.dataset.modalKey = item.modal || '';
-      const idxEl = node.querySelector('.node-idx');
-      const metEl = node.querySelector('.node-metric');
-      const titleEl = node.querySelector('.node-title');
-      const subEl = node.querySelector('.node-sub');
-      if (idxEl) idxEl.textContent = item.idx;
-      if (metEl) metEl.textContent = item.metric;
-      if (titleEl) titleEl.textContent = item.title;
-      if (subEl) subEl.textContent = item.sub;
-    });
+
+    const swapContent = () => {
+      satNodes.forEach((node, idx) => {
+        const item = items[idx];
+        if (!item) return;
+        node.href = item.href;
+        node.dataset.modalKey = item.modal || '';
+        const idxEl = node.querySelector('.node-idx');
+        const metEl = node.querySelector('.node-metric');
+        const titleEl = node.querySelector('.node-title');
+        const subEl = node.querySelector('.node-sub');
+        if (idxEl) idxEl.textContent = item.idx;
+        if (metEl) metEl.textContent = item.metric;
+        if (titleEl) titleEl.textContent = item.title;
+        if (subEl) subEl.textContent = item.sub;
+      });
+    };
+
+    if (reducedMotion) {
+      swapContent();
+      return;
+    }
+
+    clearTimeout(switchTimer);
+    satNodes.forEach((n) => n.classList.add('switching'));
+    switchTimer = setTimeout(() => {
+      swapContent();
+      satNodes.forEach((n, idx) => {
+        setTimeout(() => n.classList.remove('switching'), idx * 55);
+      });
+    }, 200);
   }
 
   orbitButtons.forEach((btn) => {
@@ -159,16 +229,18 @@
     });
   });
 
-  // 6. Dark-Stage Wind-Tunnel Contour Canvas + Subtle Portrait Parallax
+  // 7. Serene Wind-Tunnel Contour Canvas + Smooth Lerp Depth Parallax
   const topoCanvas = document.getElementById('topoCanvas');
   const topoCtx = topoCanvas ? topoCanvas.getContext('2d') : null;
   const portraitFrame = document.getElementById('heroPortraitFrame');
+  const watermark = document.querySelector('.hero-watermark');
   let topoW = 0;
   let topoH = 0;
   let mouseNX = 0.5;
   let mouseNY = 0.5;
   let smoothX = 0.5;
   let smoothY = 0.5;
+  let smoothScroll = 0;
   let animRaf = null;
 
   function resizeTopo() {
@@ -186,21 +258,21 @@
     if (!topoCtx || !topoW || !topoH) return;
     topoCtx.clearRect(0, 0, topoW, topoH);
     const lines = 7;
-    const t = now * 0.00024;
+    const t = now * 0.00013;
     for (let i = 0; i < lines; i++) {
       topoCtx.beginPath();
       const baseY = topoH * (0.14 + i * 0.125);
       for (let x = -20; x <= topoW + 20; x += 24) {
         const y =
           baseY +
-          Math.sin(x * 0.0022 + t + i * 0.85) * (26 + i * 5) +
-          Math.cos(x * 0.0012 - t * 0.8 + smoothX * 1.4) * 20 +
-          (smoothY - 0.5) * (14 + i * 4);
+          Math.sin(x * 0.002 + t + i * 0.85) * (24 + i * 5) +
+          Math.cos(x * 0.0011 - t * 0.75 + smoothX * 1.2) * 18 +
+          (smoothY - 0.5) * (12 + i * 3.5);
         if (x === -20) topoCtx.moveTo(x, y);
         else topoCtx.lineTo(x, y);
       }
       topoCtx.strokeStyle = i === 3 ? 'rgba(210, 255, 0, 0.13)' : 'rgba(245, 245, 240, 0.045)';
-      topoCtx.lineWidth = i === 3 ? 1.25 : 1;
+      topoCtx.lineWidth = i === 3 ? 1.2 : 1;
       topoCtx.stroke();
     }
   }
@@ -219,14 +291,21 @@
   }
 
   function loop(now) {
-    if (window.scrollY < window.innerHeight * 1.3) {
-      smoothX += (mouseNX - smoothX) * 0.05;
-      smoothY += (mouseNY - smoothY) * 0.05;
+    if (window.scrollY < window.innerHeight * 1.35) {
+      smoothX += (mouseNX - smoothX) * 0.032;
+      smoothY += (mouseNY - smoothY) * 0.032;
+      smoothScroll += (window.scrollY - smoothScroll) * 0.065;
       drawTopo(now);
-      if (portraitFrame && window.innerWidth > 980) {
-        const dx = (smoothX - 0.5) * -10;
-        const dy = (smoothY - 0.5) * -7;
-        portraitFrame.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      if (window.innerWidth > 980) {
+        if (portraitFrame) {
+          const dx = (smoothX - 0.5) * -9;
+          const dy = (smoothY - 0.5) * -6 + smoothScroll * 0.04;
+          portraitFrame.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        }
+        if (watermark) {
+          const wy = smoothScroll * -0.14;
+          watermark.style.transform = `translate3d(0, ${wy.toFixed(2)}px, 0)`;
+        }
       }
     }
     animRaf = requestAnimationFrame(loop);
@@ -244,7 +323,64 @@
     });
   }
 
-  // 7. Hall of Builds Filter & Interactive Project Detail Modal
+  // 8. Subtle Magnetic Hover on Primary Lime CTAs (desktop fine pointer only)
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll('.btn-lime').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * 4;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - 2).toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // 9. Interactive Footer Pointer Atmosphere + Live Bengaluru IST Clock
+  const footerPanel = document.getElementById('footerPanel');
+  if (footerPanel && finePointer && !reducedMotion) {
+    footerPanel.addEventListener('pointermove', (e) => {
+      const r = footerPanel.getBoundingClientRect();
+      footerPanel.style.setProperty('--fx', (e.clientX - r.left) + 'px');
+      footerPanel.style.setProperty('--fy', (e.clientY - r.top) + 'px');
+    });
+  }
+
+  const blrClock = document.getElementById('blrClock');
+  if (blrClock) {
+    const updateClock = () => {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        blrClock.textContent = `BLR ${fmt} IST`;
+      } catch (_) {
+        blrClock.textContent = 'Bengaluru, IN';
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
+
+  // 10. Silent Live GitHub Public Repo Sync (graceful fallback to static 28)
+  const repoCountLive = document.getElementById('repoCountLive');
+  if (repoCountLive && typeof fetch === 'function') {
+    fetch('https://api.github.com/users/francisreubenr-rvu')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.public_repos === 'number' && data.public_repos > 0) {
+          repoCountLive.textContent = String(data.public_repos);
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 11. Hall of Builds Filter & Interactive Project Detail Modal
   const PROJECTS = {
     emet: {
       kicker: '01 / CyberShield Hackathon 2026 / 1st Place',
@@ -404,7 +540,7 @@
     }
   });
 
-  // 8. One-click email copy with legacy fallback + SR announcement
+  // 12. One-click email copy with legacy fallback + SR announcement
   const copyBtn = document.getElementById('copyEmail');
   const copyLive = document.getElementById('copyLive');
   if (copyBtn) {
@@ -444,9 +580,9 @@
     });
   }
 
-  // 9. Custom Lime Cursor Follower (desktop fine pointer only)
+  // 13. Smooth Damped Lime Cursor Follower (desktop fine pointer only)
   const cursorDot = document.getElementById('cursorDot');
-  if (cursorDot && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+  if (cursorDot && finePointer && !reducedMotion) {
     let cx = -100;
     let cy = -100;
     let tx = -100;
@@ -474,10 +610,10 @@
     });
 
     function moveCursor() {
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
+      cx += (tx - cx) * 0.14;
+      cy += (ty - cy) * 0.14;
       const offset = cursorDot.classList.contains('expanded') ? 32 : 6;
-      cursorDot.style.transform = `translate(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px)`;
+      cursorDot.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
       requestAnimationFrame(moveCursor);
     }
     requestAnimationFrame(moveCursor);

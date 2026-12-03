@@ -23,9 +23,14 @@
   --font-sans: 'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Motion */
-  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Luxury Slow Flow Motion Tokens */
+  --ease-snap: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-flow: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-silk: cubic-bezier(0.37, 0, 0.63, 1);
+  --t-micro: 420ms var(--ease-flow);
+  --t-flow: 680ms var(--ease-flow);
+  --t-reveal: 1080ms var(--ease-flow);
 
   /* Radii & Spacing */
   --r-btn: 0.75rem;
@@ -172,15 +177,20 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+  transition: background-color 540ms var(--ease-flow), color 540ms var(--ease-flow), border-color 540ms var(--ease-flow), padding 540ms var(--ease-flow);
   background: rgba(245, 245, 240, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
   border-bottom: 1px solid rgba(17, 17, 18, 0.07);
 }
 
+.topbar.scrolled {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
 .topbar.on-dark {
-  background: rgba(17, 17, 18, 0.84);
+  background: rgba(17, 17, 18, 0.80);
   color: var(--dark-ink);
   border-bottom-color: rgba(245, 245, 240, 0.08);
 }
@@ -205,7 +215,7 @@ button {
   font-style: italic;
   font-size: 1.08rem;
   letter-spacing: -0.05em;
-  transition: transform 240ms var(--ease-snap), background-color 240ms ease, color 240ms ease;
+  transition: transform 520ms var(--ease-flow), background-color 520ms var(--ease-flow), color 520ms var(--ease-flow);
 }
 
 .topbar.on-dark .monogram {
@@ -252,6 +262,7 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 0;
+  transition: opacity 380ms var(--ease-flow);
 }
 
 .topbar-nav a::after {
@@ -264,7 +275,7 @@ button {
   background: var(--ink);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 260ms var(--ease-snap), background-color 260ms ease;
+  transition: transform 540ms var(--ease-flow), background-color 540ms var(--ease-flow);
 }
 
 .topbar.on-dark .topbar-nav a::after {
@@ -299,22 +310,23 @@ button {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 220ms var(--ease-snap), background-color 220ms ease, box-shadow 220ms ease;
+  will-change: transform;
+  transition: transform 460ms var(--ease-flow), background-color 420ms var(--ease-flow), box-shadow 460ms var(--ease-flow);
 }
 
 .btn-lime:hover {
   background: var(--lime-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(17, 17, 18, 0.35);
+  box-shadow: 0 14px 32px -12px rgba(210, 255, 0, 0.35);
 }
 
 .btn-lime .arrow {
   display: inline-block;
-  transition: transform 220ms var(--ease-snap);
+  transition: transform 460ms var(--ease-flow);
 }
 
 .btn-lime:hover .arrow {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .btn-outline {
@@ -333,7 +345,7 @@ button {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 220ms ease, color 220ms ease, transform 220ms var(--ease-snap);
+  transition: background-color 460ms var(--ease-flow), color 460ms var(--ease-flow), border-color 460ms var(--ease-flow), transform 460ms var(--ease-flow);
 }
 
 .btn-outline:hover {
@@ -367,7 +379,7 @@ button {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  transition: background-color 460ms var(--ease-flow), color 460ms var(--ease-flow), border-color 460ms var(--ease-flow);
 }
 
 .menu-btn:hover {
@@ -392,7 +404,7 @@ button {
   display: block;
   height: 1.6px;
   background: currentColor;
-  transition: transform 240ms var(--ease-snap);
+  transition: transform 420ms var(--ease-flow);
 }
 
 /* Fullscreen Takeover Menu Overlay (Lando-style charcoal + lime takeover) */
@@ -407,8 +419,8 @@ button {
   grid-template-rows: auto 1fr auto;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-16px);
-  transition: opacity 320ms var(--ease-editorial), transform 360ms var(--ease-editorial), visibility 320ms;
+  transform: translateY(-20px);
+  transition: opacity 560ms var(--ease-flow), transform 620ms var(--ease-flow), visibility 560ms;
 }
 
 .menu-overlay.open {
@@ -416,6 +428,24 @@ button {
   visibility: visible;
   transform: translateY(0);
 }
+
+.menu-overlay .overlay-links a {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 640ms var(--ease-flow), transform 640ms var(--ease-flow), color 360ms var(--ease-flow);
+}
+
+.menu-overlay.open .overlay-links a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-overlay.open .overlay-links a:nth-child(1) { transition-delay: 80ms; }
+.menu-overlay.open .overlay-links a:nth-child(2) { transition-delay: 130ms; }
+.menu-overlay.open .overlay-links a:nth-child(3) { transition-delay: 180ms; }
+.menu-overlay.open .overlay-links a:nth-child(4) { transition-delay: 230ms; }
+.menu-overlay.open .overlay-links a:nth-child(5) { transition-delay: 280ms; }
+.menu-overlay.open .overlay-links a:nth-child(6) { transition-delay: 330ms; }
 
 .menu-overlay-top {
   display: flex;
@@ -686,20 +716,20 @@ button {
 
 .orbit-beam-1 {
   stroke-dasharray: 220 1980;
-  animation: orbitDashA 11s linear infinite;
+  animation: orbitDashA 22s linear infinite;
 }
 
 .orbit-beam-2 {
   stroke-dasharray: 150 1850;
-  animation: orbitDashB 15s linear infinite;
+  animation: orbitDashB 28s linear infinite;
 }
 
 .orbit-ring-spin {
-  animation: orbitSpin 42s linear infinite;
+  animation: orbitSpin 78s linear infinite;
 }
 
 #orbitTethers path {
-  transition: stroke 240ms ease, stroke-width 240ms ease;
+  transition: stroke 480ms var(--ease-flow), stroke-width 480ms var(--ease-flow);
 }
 
 #orbitTethers path.lit {
@@ -717,7 +747,7 @@ button {
   display: grid;
   place-items: center;
   will-change: transform;
-  transition: transform 320ms var(--ease-editorial);
+  animation: heroPortraitIn 1300ms var(--ease-flow) both;
 }
 
 .hero-portrait-frame picture,
@@ -777,27 +807,39 @@ button {
   border-radius: var(--r-card);
   background: rgba(26, 26, 28, 0.84);
   border: 1px solid var(--dark-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   text-decoration: none;
   color: var(--dark-ink);
   display: grid;
   gap: 6px;
   pointer-events: auto;
-  transition: border-color 220ms ease, transform 280ms var(--ease-snap), background-color 220ms ease;
+  transition:
+    border-color 480ms var(--ease-flow),
+    transform 560ms var(--ease-flow),
+    background-color 480ms var(--ease-flow),
+    opacity 360ms var(--ease-flow),
+    box-shadow 520ms var(--ease-flow);
+  animation: heroNodeIn 1100ms var(--ease-flow) both;
+}
+
+.orbit-node.pos-tl { top: 24px; left: 0; animation-delay: 140ms; }
+.orbit-node.pos-tr { top: 24px; right: 0; animation-delay: 230ms; }
+.orbit-node.pos-bl { bottom: 24px; left: 0; animation-delay: 320ms; }
+.orbit-node.pos-br { bottom: 24px; right: 0; animation-delay: 410ms; }
+
+.orbit-node.switching {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
 }
 
 .orbit-node:hover,
 .orbit-node:focus-visible {
   border-color: var(--lime);
   background: rgba(34, 34, 38, 0.94);
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(210, 255, 0, 0.25);
 }
-
-.orbit-node.pos-tl { top: 24px; left: 0; }
-.orbit-node.pos-tr { top: 24px; right: 0; }
-.orbit-node.pos-bl { bottom: 24px; left: 0; }
-.orbit-node.pos-br { bottom: 24px; right: 0; }
 
 .node-head {
   display: flex;
@@ -1186,6 +1228,22 @@ button {
   height: 100%;
   border-radius: 4px;
   background: var(--lime);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1350ms var(--ease-flow);
+}
+
+.research-spread.in-view .bar-fill,
+.no-js-bars .bar-fill {
+  transform: scaleX(1);
+}
+
+.research-spread.in-view .bench-item:nth-of-type(2) .bar-fill {
+  transition-delay: 140ms;
+}
+
+.research-spread.in-view .bench-item:nth-of-type(3) .bar-fill {
+  transition-delay: 260ms;
 }
 
 .bar-fill.muted {
@@ -1426,7 +1484,7 @@ button {
   min-height: 310px;
   text-align: left;
   cursor: pointer;
-  transition: border-color 240ms ease, transform 280ms var(--ease-snap), background-color 240ms ease;
+  transition: border-color 480ms var(--ease-flow), transform 580ms var(--ease-flow), background-color 480ms var(--ease-flow), box-shadow 580ms var(--ease-flow);
 }
 
 .build-card[hidden] {
@@ -1436,7 +1494,8 @@ button {
 .build-card:hover {
   border-color: var(--lime);
   background: var(--dark-surface-2);
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  box-shadow: 0 26px 48px -28px rgba(0, 0, 0, 0.85);
 }
 
 .build-card-top {
@@ -1466,11 +1525,11 @@ button {
 .build-art svg {
   width: 112px;
   height: 112px;
-  transition: transform 340ms var(--ease-snap);
+  transition: transform 640ms var(--ease-flow);
 }
 
 .build-card:hover .build-art svg {
-  transform: scale(1.08);
+  transform: scale(1.1) rotate(-3deg);
 }
 
 .build-card-foot {
@@ -1528,14 +1587,14 @@ button {
   inset: 0;
   z-index: 160;
   background: rgba(10, 10, 11, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
   padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 240ms ease, visibility 240ms ease;
+  transition: opacity 460ms var(--ease-flow), visibility 460ms;
 }
 
 .build-modal.open {
@@ -1553,8 +1612,8 @@ button {
   padding: 32px;
   display: grid;
   gap: 20px;
-  transform: translateY(14px) scale(0.98);
-  transition: transform 280ms var(--ease-snap);
+  transform: translateY(24px) scale(0.975);
+  transition: transform 560ms var(--ease-flow);
 }
 
 .build-modal.open .build-modal-panel {
@@ -1770,7 +1829,7 @@ button {
   display: flex;
   gap: 48px;
   width: max-content;
-  animation: marqueeRoll 34s linear infinite;
+  animation: marqueeRoll 58s linear infinite;
 }
 
 .marquee-track:hover {
@@ -1797,7 +1856,7 @@ button {
 }
 
 /* ============================================================
-   SECTION 6: SIGNATURE LIME-FRAMED CHARCOAL FOOTER PANEL (Lando Hallmark)
+   SECTION 6: SIGNATURE LIME-FRAMED CHARCOAL FOOTER PANEL (Lando + iPOP Craft)
    ============================================================ */
 .footer-outer {
   background: var(--lime);
@@ -1805,6 +1864,8 @@ button {
 }
 
 .footer-panel {
+  position: relative;
+  overflow: hidden;
   max-width: var(--max-w);
   margin: 0 auto;
   background: var(--dark);
@@ -1812,7 +1873,26 @@ button {
   border-radius: var(--r-panel);
   padding: clamp(40px, 6vw, 76px) clamp(24px, 5vw, 64px) 32px;
   display: grid;
-  gap: 48px;
+  gap: 44px;
+}
+
+.footer-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--fx, 50%) var(--fy, 50%), rgba(210, 255, 0, 0.08), transparent 62%);
+  transition: opacity 640ms var(--ease-flow);
+}
+
+.footer-panel:hover::before {
+  opacity: 1;
+}
+
+.footer-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-headline-row {
@@ -1886,13 +1966,15 @@ button {
   text-transform: uppercase;
   color: var(--dark-ink);
   cursor: pointer;
-  transition: color 200ms ease, transform 200ms var(--ease-snap);
+  transition: color 360ms var(--ease-flow), transform 440ms var(--ease-flow);
 }
 
 .footer-link-stack a:hover,
-.footer-copy-btn:hover {
+.footer-link-stack a:focus-visible,
+.footer-copy-btn:hover,
+.footer-copy-btn:focus-visible {
   color: var(--lime);
-  transform: translateX(4px);
+  transform: translateX(6px);
 }
 
 .footer-copy-btn {
@@ -1901,11 +1983,53 @@ button {
   font-size: 0.82rem;
 }
 
-.footer-bottom {
-  padding-top: 22px;
+/* Kinetic Footer Callout Strip */
+.footer-ribbon {
+  overflow: hidden;
   border-top: 1px solid var(--dark-border);
+  border-bottom: 1px solid var(--dark-border);
+  padding: 16px 0;
+}
+
+.footer-ribbon-track {
+  display: flex;
+  gap: 44px;
+  width: max-content;
+  animation: marqueeRoll 46s linear infinite;
+}
+
+.footer-ribbon:hover .footer-ribbon-track {
+  animation-play-state: paused;
+}
+
+.footer-ribbon a {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  letter-spacing: -0.02em;
+  color: var(--dark-ink);
+  white-space: nowrap;
+  transition: color 360ms var(--ease-flow);
+}
+
+.footer-ribbon a:hover {
+  color: var(--lime);
+}
+
+.footer-ribbon .sep {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.9rem;
+  margin-left: 36px;
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   font-family: var(--font-mono);
@@ -1915,38 +2039,72 @@ button {
   color: var(--dark-muted);
 }
 
-/* ============================================================
-   SCROLL-DRIVEN ENTRY ANIMATIONS (Modern Web Guidance)
-   ============================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes editorial-rise {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .reveal {
-      animation: editorial-rise auto linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
-  }
+.back-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 420ms var(--ease-flow), color 420ms var(--ease-flow), transform 460ms var(--ease-flow);
 }
 
+.back-top-btn:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   SLOW FLOWY CHOREOGRAPHED REVEALS (Silky Expo-Out Glide)
+   ============================================================ */
 .js-reveal .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 640ms var(--ease-editorial), transform 640ms var(--ease-editorial);
+  transform: translateY(34px) scale(0.99);
+  transition:
+    opacity var(--t-reveal),
+    transform var(--t-reveal);
+  will-change: opacity, transform;
 }
 
 .js-reveal .reveal.in-view {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Gentle staggered cadence across the 4-column Hall of Builds gallery */
+.js-reveal .hall-grid .build-card:nth-child(4n + 2) { transition-delay: 85ms; }
+.js-reveal .hall-grid .build-card:nth-child(4n + 3) { transition-delay: 170ms; }
+.js-reveal .hall-grid .build-card:nth-child(4n + 4) { transition-delay: 255ms; }
+
+@keyframes heroPortraitIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroNodeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes marqueeRoll {
