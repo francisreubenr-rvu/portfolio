@@ -569,10 +569,10 @@ button {
    ============================================================ */
 .hero {
   position: relative;
-  padding: 96px 0 48px;
+  padding: 0 0 44px;
   background: var(--dark);
   color: var(--dark-ink);
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 1px solid var(--dark-border);
 }
 
@@ -606,11 +606,30 @@ button {
   border-right: 1px solid rgba(255, 255, 255, 0.035);
 }
 
+/* Scroll-scrubbed pin: the orbital stage holds while the work is released */
+.hero-scroll {
+  position: relative;
+  height: 190vh;
+}
+
+.hero-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  padding-top: 84px;
+  padding-bottom: 12px;
+}
+
 .hero-stage-wrap {
   position: relative;
   z-index: 2;
-  display: grid;
-  gap: 24px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .hero-top-rail {
@@ -619,8 +638,9 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--dark-border);
+  flex-shrink: 0;
 }
 
 .hero-kicker {
@@ -676,7 +696,8 @@ button {
 /* Central Orbital Stage: Francis at the axis, everything revolves around him */
 .hero-orbit-stage {
   position: relative;
-  min-height: 488px;
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -705,67 +726,279 @@ button {
   white-space: nowrap;
 }
 
-.hero-orbit-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.orbit-beam-1 {
-  stroke-dasharray: 220 1980;
-  animation: orbitDashA 22s linear infinite;
-}
-
-.orbit-beam-2 {
-  stroke-dasharray: 150 1850;
-  animation: orbitDashB 28s linear infinite;
-}
-
-.orbit-ring-spin {
-  animation: orbitSpin 78s linear infinite;
-}
-
-#orbitTethers path {
-  transition: stroke 480ms var(--ease-flow), stroke-width 480ms var(--ease-flow);
-}
-
-#orbitTethers path.lit {
-  stroke: var(--lime);
-  stroke-width: 1.8;
-}
-
-/* Central Upscaled Chiaroscuro Portrait */
-.hero-portrait-frame {
+/* The portrait system owns the orbital planes so they stay locked to the image */
+.portrait-system {
   position: relative;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 52%;
+  will-change: transform;
+}
+
+/* ---- Orbital planes: projected ellipses with a travelling light ---- */
+.orbit-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(210, 255, 0, 0.26);
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  box-shadow:
+    0 0 26px rgba(210, 255, 0, 0.09),
+    inset 0 0 46px rgba(210, 255, 0, 0.035);
+}
+
+.orbit-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 245, 240, 0.055);
+}
+
+.ring-a {
+  --tilt: -13deg;
+  width: 232%;
+  aspect-ratio: 2.02 / 1;
+}
+
+.ring-b {
+  --tilt: 8deg;
+  width: 188%;
+  aspect-ratio: 1.62 / 1;
+  border-color: rgba(245, 245, 240, 0.16);
+}
+
+.ring-c {
+  --tilt: -26deg;
+  width: 140%;
+  aspect-ratio: 1.45 / 1;
+  border-color: rgba(210, 255, 0, 0.15);
+}
+
+.ring-sweep {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(210, 255, 0, 0) 0deg,
+    rgba(210, 255, 0, 0) 226deg,
+    rgba(210, 255, 0, 0.18) 278deg,
+    rgba(210, 255, 0, 0.92) 332deg,
+    #f7ffd6 350deg,
+    rgba(210, 255, 0, 0.35) 356deg,
+    rgba(210, 255, 0, 0) 360deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 1.5px));
+  filter: drop-shadow(0 0 9px rgba(210, 255, 0, 0.65));
+  animation: ringSweep 17s linear infinite;
+}
+
+.ring-b .ring-sweep {
+  animation-duration: 24s;
+  animation-direction: reverse;
+  opacity: 0.8;
+}
+
+.ring-c .ring-sweep {
+  animation-duration: 33s;
+  opacity: 0.55;
+}
+
+.orbit-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: rgba(245, 245, 240, 0.5);
+  box-shadow: 0 0 6px rgba(245, 245, 240, 0.45);
+  animation: starTwinkle 7s ease-in-out infinite;
+}
+
+.star-a { left: 6%; top: 34%; animation-delay: 0s; }
+.star-b { left: 16%; top: 78%; animation-delay: 1.4s; }
+.star-c { left: 84%; top: 24%; animation-delay: 2.6s; }
+.star-d { left: 93%; top: 64%; animation-delay: 0.8s; }
+.star-e { left: 38%; top: 8%; animation-delay: 3.3s; }
+.star-f { left: 68%; top: 92%; animation-delay: 2s; }
+
+/* ---- Planets: shaded spheres that pass behind and in front of the photo ---- */
+.orbit-planet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: var(--size, 26px);
+  height: var(--size, 26px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fbffe0 0%,
+    #e8ff8a 9%,
+    #d2ff00 26%,
+    #93ab00 50%,
+    #343a0d 74%,
+    #111112 90%
+  );
+  box-shadow:
+    0 0 18px rgba(210, 255, 0, 0.55),
+    0 0 48px rgba(210, 255, 0, 0.2),
+    inset -5px -7px 12px rgba(0, 0, 0, 0.55);
+}
+
+.orbit-planet::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(210, 255, 0, 0.32);
+  box-shadow: inset 0 0 12px rgba(210, 255, 0, 0.22);
+}
+
+.planet-a {
+  --size: 34px;
+  animation: planetPulse 5.6s ease-in-out infinite;
+}
+
+.planet-b {
+  --size: 21px;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #ffffff 0%,
+    #eceae2 28%,
+    #9d9d94 60%,
+    #35353a 84%,
+    #111112 100%
+  );
+  box-shadow:
+    0 0 16px rgba(245, 245, 240, 0.35),
+    inset -4px -6px 10px rgba(0, 0, 0, 0.5);
+}
+
+.planet-b::after {
+  border-color: rgba(245, 245, 240, 0.18);
+}
+
+.planet-c {
+  --size: 15px;
+}
+
+.planet-d {
+  --size: 23px;
+  background: radial-gradient(
+    circle at 30% 26%,
+    #d8ff6a 0%,
+    #b7e000 22%,
+    #55660a 56%,
+    #1a1c10 82%,
+    #111112 100%
+  );
+}
+
+.planet-ring {
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  border: 1px solid rgba(210, 255, 0, 0.4);
+  border-top-color: rgba(210, 255, 0, 0.06);
+  border-bottom-color: rgba(210, 255, 0, 0.16);
+  transform: rotate(-28deg) scaleY(0.42);
+  box-shadow: 0 0 12px rgba(210, 255, 0, 0.18);
+}
+
+/* Soft thermal light behind the portrait so the image sits in the scene */
+.hero-portrait-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 152%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(210, 255, 0, 0.1) 0%,
+    rgba(210, 255, 0, 0.035) 32%,
+    rgba(17, 17, 18, 0) 66%
+  );
+  filter: blur(14px);
+}
+
+/* ---- Center Stage: large portrait, corners dissolving into #111112 ---- */
+.hero-portrait-frame {
+  position: relative;
+  z-index: 3;
   margin: 0;
-  width: min(380px, 38vw);
+  height: min(64vh, 620px);
+  max-height: 100%;
+  width: auto;
   aspect-ratio: 1572 / 1920;
   display: grid;
   place-items: center;
-  will-change: transform;
-  animation: heroPortraitIn 1300ms var(--ease-flow) both;
 }
 
-.hero-portrait-frame picture,
+.hero-portrait-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: heroPortraitIn 1400ms var(--ease-flow) both;
+}
+
 .hero-portrait-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  border-radius: var(--r-panel);
-  /* Subtle feathered vignette so portrait edges dissolve into #111112 */
-  mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
+  object-position: center 18%;
+  filter: contrast(1.05) saturate(0.94) brightness(0.99);
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 78% 76% at 50% 42%,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.84) 72%,
+      rgba(0, 0, 0, 0.34) 88%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.5) 88%, transparent 100%);
+  mask-image:
+    radial-gradient(
+      ellipse 78% 76% at 50% 42%,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.84) 72%,
+      rgba(0, 0, 0, 0.34) 88%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.5) 88%, transparent 100%);
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .portrait-caption {
   position: absolute;
-  bottom: 14px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
@@ -773,12 +1006,12 @@ button {
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(17, 17, 18, 0.84);
+  background: rgba(17, 17, 18, 0.72);
   border: 1px solid var(--dark-border);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--dark-muted);
@@ -792,41 +1025,44 @@ button {
   background: var(--lime);
 }
 
-/* 4 Carbon Orbital Satellite Nodes */
+/* ---- Work capsules: dormant inside planets, released by scroll ---- */
 .orbit-nodes {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 7;
   pointer-events: none;
 }
 
 .orbit-node {
   position: absolute;
-  width: 268px;
-  padding: 16px 18px;
+  left: 50%;
+  top: 50%;
+  width: 272px;
+  padding: 15px 17px;
   border-radius: var(--r-card);
-  background: rgba(26, 26, 28, 0.84);
+  background: linear-gradient(180deg, rgba(28, 28, 31, 0.92) 0%, rgba(17, 17, 18, 0.9) 100%);
   border: 1px solid var(--dark-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
   text-decoration: none;
   color: var(--dark-ink);
   display: grid;
   gap: 6px;
-  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.4);
+  pointer-events: none;
+  will-change: transform, opacity;
   transition:
-    border-color 480ms var(--ease-flow),
-    transform 560ms var(--ease-flow),
-    background-color 480ms var(--ease-flow),
-    opacity 360ms var(--ease-flow),
+    border-color 420ms var(--ease-flow),
+    background-color 420ms var(--ease-flow),
     box-shadow 520ms var(--ease-flow);
-  animation: heroNodeIn 1100ms var(--ease-flow) both;
 }
 
-.orbit-node.pos-tl { top: 24px; left: 0; animation-delay: 140ms; }
-.orbit-node.pos-tr { top: 24px; right: 0; animation-delay: 230ms; }
-.orbit-node.pos-bl { bottom: 24px; left: 0; animation-delay: 320ms; }
-.orbit-node.pos-br { bottom: 24px; right: 0; animation-delay: 410ms; }
+.hero-orbit-stage.cards-live .orbit-node {
+  visibility: visible;
+  pointer-events: auto;
+}
 
 .orbit-node.switching {
   opacity: 0;
@@ -836,9 +1072,8 @@ button {
 .orbit-node:hover,
 .orbit-node:focus-visible {
   border-color: var(--lime);
-  background: rgba(34, 34, 38, 0.94);
-  transform: translateY(-5px);
-  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(210, 255, 0, 0.25);
+  background: linear-gradient(180deg, rgba(38, 38, 43, 0.96) 0%, rgba(22, 22, 24, 0.94) 100%);
+  box-shadow: 0 26px 52px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(210, 255, 0, 0.24), 0 0 36px rgba(210, 255, 0, 0.08);
 }
 
 .node-head {
@@ -876,19 +1111,50 @@ button {
   color: var(--dark-muted);
 }
 
+.hero-scroll-note {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  z-index: 8;
+  transform: translateX(-50%);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dark-muted);
+  opacity: 0.8;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-flow);
+}
+
+.hero-orbit-stage.cards-live .hero-scroll-note {
+  opacity: 0;
+}
+
+.scroll-note-line {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(to right, rgba(210, 255, 0, 0), var(--lime));
+}
+
 /* Identity Lockup + Action Bar below portrait */
 .hero-identity-bar {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 28px;
+  gap: 26px;
   align-items: end;
-  padding-top: 22px;
+  padding-top: 16px;
   border-top: 1px solid var(--dark-border);
+  flex-shrink: 0;
 }
 
 .hero-identity-left {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -896,8 +1162,8 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
-  line-height: 0.94;
+  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  line-height: 0.96;
   letter-spacing: -0.035em;
   color: var(--dark-ink);
 }
@@ -911,7 +1177,7 @@ button {
 .hero-lead {
   margin: 0;
   max-width: 56ch;
-  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.04rem);
   font-weight: 300;
   line-height: 1.55;
   color: var(--dark-muted);
@@ -964,6 +1230,7 @@ button {
 .hero-bottom {
   position: relative;
   z-index: 2;
+  margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--dark-border);
@@ -996,19 +1263,73 @@ button {
   color: var(--dark-muted);
 }
 
-@keyframes orbitDashA {
-  0% { stroke-dashoffset: 2200; }
-  100% { stroke-dashoffset: 0; }
+/* Reduced-motion layout: no pin, no frozen planets, work shown as a clean grid */
+.hero-static .hero-scroll {
+  height: auto;
 }
 
-@keyframes orbitDashB {
-  0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 2000; }
+.hero-static .hero-stick {
+  position: static;
+  height: auto;
+  padding-top: 104px;
+  padding-bottom: 0;
 }
 
-@keyframes orbitSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.hero-static .hero-stage-wrap {
+  height: auto;
+}
+
+.hero-static .hero-orbit-stage {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 14px 0 0;
+}
+
+.hero-static .hero-portrait-frame {
+  height: min(52vh, 430px);
+}
+
+.hero-static .orbit-planet {
+  display: none;
+}
+
+.hero-static .orbit-nodes {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.hero-static .orbit-node {
+  position: static;
+  width: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto;
+  animation: heroNodeIn 900ms var(--ease-flow) both;
+}
+
+.hero-static .hero-scroll-note {
+  display: none;
+}
+
+@keyframes ringSweep {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes planetPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.22); }
 }
 
 /* ============================================================
@@ -2120,7 +2441,7 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .orbit-node {
-    width: 230px;
+    width: 240px;
     padding: 14px 15px;
   }
 }
@@ -2129,31 +2450,61 @@ button {
   .topbar-nav {
     display: none;
   }
+  .hero-scroll {
+    height: auto;
+  }
+  .hero-stick {
+    position: static;
+    height: auto;
+    padding-top: 104px;
+    padding-bottom: 0;
+  }
+  .hero-stage-wrap {
+    height: auto;
+  }
   .hero-orbit-stage {
     min-height: auto;
-    display: grid;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 14px 0 0;
   }
   .hero-watermark {
     justify-content: flex-start;
-    padding-top: 72px;
+    padding-top: 56px;
   }
   .hero-portrait-frame {
-    width: min(360px, 84vw);
+    height: min(54vh, 440px);
+    max-height: none;
   }
-  .hero-orbit-svg #orbitTethers {
+  .ring-a {
     display: none;
+  }
+  .planet-a,
+  .planet-c {
+    display: none;
+  }
+  .ring-b {
+    width: 148%;
   }
   .orbit-nodes {
     position: static;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    width: 100%;
     pointer-events: auto;
   }
   .orbit-node {
     position: static;
     width: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+  .hero-scroll-note {
+    display: none;
   }
   .hero-identity-bar {
     grid-template-columns: minmax(0, 1fr);
@@ -2206,7 +2557,7 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-portrait-frame {
-    width: min(320px, 90vw);
+    height: min(46vh, 360px);
   }
   .hero-quick-links {
     margin-left: 0;

@@ -10,6 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&family=JetBrains+Mono:wght@400;500;600;700&family=Mona+Sans:wght@200..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      .hero-scroll { height: auto !important; }
+      .hero-stick { position: static !important; height: auto !important; }
+      .hero-stage-wrap { height: auto !important; }
+      .hero-orbit-stage { min-height: 520px; }
+      .orbit-nodes { position: static !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; width: 100%; margin-top: 24px; }
+      .orbit-node { position: static !important; width: auto !important; opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; }
+      .hero-scroll-note { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <div id="scrollRail" class="scroll-rail" aria-hidden="true"></div>
@@ -102,163 +113,158 @@
   <main>
     <!-- SECTION 1: CARBON G100 PORTRAIT-CENTERED ORBITAL HERO -->
     <section id="top" class="hero" data-surface="dark">
-      <canvas id="topoCanvas" aria-hidden="true"></canvas>
+      <div id="heroScroll" class="hero-scroll">
+        <div id="heroStick" class="hero-stick">
+          <canvas id="topoCanvas" aria-hidden="true"></canvas>
 
-      <!-- Subtle Carbon 16-column architectural hairline grid -->
-      <div class="carbon-grid-lines" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+          <!-- Subtle Carbon architectural hairline grid -->
+          <div class="carbon-grid-lines" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="wrap hero-stage-wrap">
+            <!-- Top Carbon telemetry header strip -->
+            <div class="hero-top-rail">
+              <div class="hero-kicker">
+                <span class="kicker-dot" aria-hidden="true"></span>
+                <span>Undergraduate Researcher / B.Tech CSE (Data Science) / RV University, Bengaluru</span>
+              </div>
+
+              <div class="orbit-mode-bar" role="tablist" aria-label="Orbital telemetry mode">
+                <button id="orbitResearch" class="mode-tab" type="button" role="tab" aria-selected="true" data-orbit="research">Research Orbit</button>
+                <button id="orbitBuilds" class="mode-tab" type="button" role="tab" aria-selected="false" data-orbit="builds">Builds Orbit</button>
+              </div>
+            </div>
+
+            <!-- Central Orbital Composition: everything revolves around Francis -->
+            <div id="heroOrbitStage" class="hero-orbit-stage">
+              <!-- Monumental behind-portrait depth watermark -->
+              <div class="hero-watermark" aria-hidden="true">
+                <span>FRANCIS</span>
+                <span>REUBEN</span>
+              </div>
+
+              <div id="portraitSystem" class="portrait-system">
+                <!-- Tilted orbital planes drawn beneath the portrait -->
+                <div id="orbitLayer" class="orbit-layer" aria-hidden="true">
+                  <div class="orbit-ring ring-a"><span class="ring-sweep"></span></div>
+                  <div class="orbit-ring ring-b"><span class="ring-sweep"></span></div>
+                  <div class="orbit-ring ring-c"><span class="ring-sweep"></span></div>
+                  <span class="orbit-star star-a"></span>
+                  <span class="orbit-star star-b"></span>
+                  <span class="orbit-star star-c"></span>
+                  <span class="orbit-star star-d"></span>
+                  <span class="orbit-star star-e"></span>
+                  <span class="orbit-star star-f"></span>
+                </div>
+
+                <div class="hero-portrait-halo" aria-hidden="true"></div>
+
+                <!-- Planets are siblings of the portrait so depth ordering is real -->
+                <span class="orbit-planet planet-a" data-planet="0" aria-hidden="true"><span class="planet-ring"></span></span>
+                <span class="orbit-planet planet-b" data-planet="1" aria-hidden="true"></span>
+                <span class="orbit-planet planet-c" data-planet="2" aria-hidden="true"></span>
+                <span class="orbit-planet planet-d" data-planet="3" aria-hidden="true"></span>
+
+                <!-- Center Stage: large chiaroscuro portrait, corners dissolving into #111112 -->
+                <figure id="heroPortraitFrame" class="hero-portrait-frame">
+                  <picture>
+                    <source srcset="assets/francis-hero.webp" type="image/webp" />
+                    <img
+                      src="assets/francis-hero.jpg"
+                      alt="Francis Reuben R speaking at the podium at RV University"
+                      width="1572"
+                      height="1920"
+                      fetchpriority="high"
+                      decoding="async"
+                    />
+                  </picture>
+                  <figcaption class="portrait-caption">
+                    <span class="cap-dot" aria-hidden="true"></span>
+                    <span>PODIUM / RVU BENGALURU</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Work capsules: dormant inside the planets until scroll releases them -->
+              <div class="orbit-nodes" aria-label="Featured work orbiting Francis">
+                <a id="sat0" class="orbit-node" href="#research-rpast" data-sat="0" data-cursor="VIEW">
+                  <div class="node-head">
+                    <span class="node-idx">01 / COMMS</span>
+                    <span class="node-metric">+2.3 dB</span>
+                  </div>
+                  <div class="node-title">R-PAST Deep JSCC</div>
+                  <div class="node-sub">24.53 dB at 50% symbol loss over routed UDP</div>
+                </a>
+
+                <a id="sat1" class="orbit-node" href="#research-diffusion" data-sat="1" data-cursor="VIEW">
+                  <div class="node-head">
+                    <span class="node-idx">02 / IEEE PAPER</span>
+                    <span class="node-metric">0.032 MAE</span>
+                  </div>
+                  <div class="node-title">Tabular Diffusion</div>
+                  <div class="node-sub">+20.7% AP over VAE on 29,965 UCI records</div>
+                </a>
+
+                <a id="sat2" class="orbit-node" href="#research-battery" data-sat="2" data-cursor="VIEW">
+                  <div class="node-head">
+                    <span class="node-idx">03 / IOT TWIN</span>
+                    <span class="node-metric">ESP32 RC</span>
+                  </div>
+                  <div class="node-title">Battery Anomaly Chamber</div>
+                  <div class="node-sub">Thevenin digital twin + live MQTT telemetry</div>
+                </a>
+
+                <a id="sat3" class="orbit-node" href="#research-drishti" data-sat="3" data-cursor="VIEW">
+                  <div class="node-head">
+                    <span class="node-idx">04 / ISRO SIH</span>
+                    <span class="node-metric">SIH26171</span>
+                  </div>
+                  <div class="node-title">DRISHTI Browser Vision</div>
+                  <div class="node-sub">On-device local perception for browser agents</div>
+                </a>
+              </div>
+
+              <p class="hero-scroll-note" aria-hidden="true">
+                <span class="scroll-note-line"></span>
+                <span>Scroll / release the constellation</span>
+              </p>
+            </div>
+
+            <!-- Editorial Identity Lockup + Carbon Action Bar anchored beneath the portrait -->
+            <div class="hero-identity-bar">
+              <div class="hero-identity-left">
+                <h1 class="hero-title">
+                  Francis Reuben <em>R.</em>
+                </h1>
+                <p class="hero-lead">
+                  Building models that hold up when the world gets <strong>noisy</strong>: over weak channels, on small devices, with sensitive data.
+                </p>
+              </div>
+
+              <div class="hero-identity-right">
+                <div class="hero-cta-row">
+                  <a class="btn-lime" href="#research">
+                    <span>Explore Research</span>
+                    <span class="arrow" aria-hidden="true">-&gt;</span>
+                  </a>
+                  <a class="btn-outline btn-outline-dark" href="#builds">
+                    <span>Hall of Builds</span>
+                  </a>
+                </div>
+                <div class="hero-quick-links">
+                  <a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
+                  <a href="mailto:francisreubenrbtech25@rvu.edu.in">Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="wrap hero-stage-wrap">
-        <!-- Top Carbon telemetry header strip -->
-        <div class="hero-top-rail">
-          <div class="hero-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span>Undergraduate Researcher / B.Tech CSE (Data Science) / RV University, Bengaluru</span>
-          </div>
-
-          <div class="orbit-mode-bar" role="tablist" aria-label="Orbital telemetry mode">
-            <button id="orbitResearch" class="mode-tab" type="button" role="tab" aria-selected="true" data-orbit="research">Research Orbit</button>
-            <button id="orbitBuilds" class="mode-tab" type="button" role="tab" aria-selected="false" data-orbit="builds">Builds Orbit</button>
-          </div>
-        </div>
-
-        <!-- Central Orbital Composition: Everything Revolves Around Francis -->
-        <div id="heroOrbitStage" class="hero-orbit-stage">
-          <!-- Monumental behind-portrait depth watermark -->
-          <div class="hero-watermark" aria-hidden="true">
-            <span>FRANCIS</span>
-            <span>REUBEN</span>
-          </div>
-
-          <!-- Kinetic Orbital Rings & Tethers revolving around Francis -->
-          <svg class="hero-orbit-svg" viewBox="0 0 1120 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="limeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#D2FF00" stop-opacity="0" />
-                <stop offset="50%" stop-color="#D2FF00" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#D2FF00" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <!-- Carbon technical crosshair centered on portrait -->
-            <line x1="560" y1="24" x2="560" y2="596" stroke="#262628" stroke-width="1" />
-            <line x1="60" y1="310" x2="1060" y2="310" stroke="#262628" stroke-width="1" />
-
-            <!-- Tilted concentric orbits centered on Francis (560, 310) -->
-            <g transform="translate(560, 310)">
-              <g transform="rotate(-11)">
-                <ellipse cx="0" cy="0" rx="440" ry="198" fill="none" stroke="#2A2A2E" stroke-width="1" />
-                <ellipse class="orbit-beam-1" cx="0" cy="0" rx="440" ry="198" fill="none" stroke="url(#limeArcGrad)" stroke-width="2" stroke-linecap="round" />
-              </g>
-              <g transform="rotate(8)">
-                <ellipse cx="0" cy="0" rx="355" ry="236" fill="none" stroke="#26262A" stroke-width="1" stroke-dasharray="4 8" />
-                <ellipse class="orbit-beam-2" cx="0" cy="0" rx="355" ry="236" fill="none" stroke="#D2FF00" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" />
-              </g>
-              <g class="orbit-ring-spin">
-                <circle cx="0" cy="0" r="244" fill="none" stroke="#2E2E32" stroke-width="1" stroke-dasharray="2 10" />
-                <circle cx="244" cy="0" r="4.5" fill="#D2FF00" />
-                <circle cx="-244" cy="0" r="3.5" fill="#F5F5F0" />
-              </g>
-            </g>
-
-            <!-- Precision Carbon vector tethers from portrait axis to the 4 orbital satellites -->
-            <g id="orbitTethers" stroke="#303034" stroke-width="1" fill="none">
-              <path data-tether="0" d="M 412 238 L 282 146 L 240 146" />
-              <path data-tether="1" d="M 708 238 L 838 146 L 880 146" />
-              <path data-tether="2" d="M 404 398 L 282 478 L 240 478" />
-              <path data-tether="3" d="M 716 398 L 838 478 L 880 478" />
-            </g>
-          </svg>
-
-          <!-- Center Stage: Upscaled Chiaroscuro Portrait of Francis -->
-          <figure id="heroPortraitFrame" class="hero-portrait-frame">
-            <picture>
-              <source srcset="assets/francis-hero.webp" type="image/webp" />
-              <img
-                src="assets/francis-hero.jpg"
-                alt="Francis Reuben R speaking at the podium at RV University"
-                width="1572"
-                height="1920"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </picture>
-            <figcaption class="portrait-caption">
-              <span class="cap-dot" aria-hidden="true"></span>
-              <span>PODIUM / RVU BENGALURU</span>
-            </figcaption>
-          </figure>
-
-          <!-- 4 Carbon Orbital Satellite Nodes revolving around Francis -->
-          <div class="orbit-nodes" aria-label="Featured work orbiting Francis">
-            <a id="sat0" class="orbit-node pos-tl" href="#research-rpast" data-sat="0" data-cursor="VIEW">
-              <div class="node-head">
-                <span class="node-idx">01 / COMMS</span>
-                <span class="node-metric">+2.3 dB</span>
-              </div>
-              <div class="node-title">R-PAST Deep JSCC</div>
-              <div class="node-sub">24.53 dB at 50% symbol loss over routed UDP</div>
-            </a>
-
-            <a id="sat1" class="orbit-node pos-tr" href="#research-diffusion" data-sat="1" data-cursor="VIEW">
-              <div class="node-head">
-                <span class="node-idx">02 / IEEE PAPER</span>
-                <span class="node-metric">0.032 MAE</span>
-              </div>
-              <div class="node-title">Tabular Diffusion</div>
-              <div class="node-sub">+20.7% AP over VAE on 29,965 UCI records</div>
-            </a>
-
-            <a id="sat2" class="orbit-node pos-bl" href="#research-battery" data-sat="2" data-cursor="VIEW">
-              <div class="node-head">
-                <span class="node-idx">03 / IOT TWIN</span>
-                <span class="node-metric">ESP32 RC</span>
-              </div>
-              <div class="node-title">Battery Anomaly Chamber</div>
-              <div class="node-sub">Thevenin digital twin + live MQTT telemetry</div>
-            </a>
-
-            <a id="sat3" class="orbit-node pos-br" href="#research-drishti" data-sat="3" data-cursor="VIEW">
-              <div class="node-head">
-                <span class="node-idx">04 / ISRO SIH</span>
-                <span class="node-metric">SIH26171</span>
-              </div>
-              <div class="node-title">DRISHTI Browser Vision</div>
-              <div class="node-sub">On-device local perception for browser agents</div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Editorial Identity Lockup + Carbon Action Bar anchored beneath the portrait -->
-        <div class="hero-identity-bar">
-          <div class="hero-identity-left">
-            <h1 class="hero-title">
-              Francis Reuben <em>R.</em>
-            </h1>
-            <p class="hero-lead">
-              Building models that hold up when the world gets <strong>noisy</strong>: over weak channels, on small devices, with sensitive data.
-            </p>
-          </div>
-
-          <div class="hero-identity-right">
-            <div class="hero-cta-row">
-              <a class="btn-lime" href="#research">
-                <span>Explore Research</span>
-                <span class="arrow" aria-hidden="true">-&gt;</span>
-              </a>
-              <a class="btn-outline btn-outline-dark" href="#builds">
-                <span>Hall of Builds</span>
-              </a>
-            </div>
-            <div class="hero-quick-links">
-              <a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="mailto:francisreubenrbtech25@rvu.edu.in">Email</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Carbon g100 4-Column Quantitative Strip -->
+      <!-- Carbon g100 4-Column Quantitative Strip -->
+      <div class="wrap">
         <div class="hero-bottom">
           <div class="hero-stat">
             <span class="hero-stat-num">9.38 / 10</span>

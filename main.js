@@ -145,10 +145,19 @@
     link.addEventListener('click', () => setMenu(false));
   });
 
-  // 6. Portrait-Centered Orbital Satellite Switch (Velvety Crossfade) & Tether Linking
+  // 6. Orbital scene: planets carry the work capsules until scroll releases them
   const orbitButtons = Array.from(document.querySelectorAll('.mode-tab[data-orbit]'));
   const satNodes = Array.from(document.querySelectorAll('.orbit-node[data-sat]'));
-  const tetherPaths = Array.from(document.querySelectorAll('#orbitTethers path[data-tether]'));
+  const heroSection = document.getElementById('top');
+  const heroScroll = document.getElementById('heroScroll');
+  const orbitStage = document.getElementById('heroOrbitStage');
+  const portraitSystem = document.getElementById('portraitSystem');
+  const planetEls = Array.from(document.querySelectorAll('.orbit-planet[data-planet]'));
+  const planetRings = {
+    a: document.querySelector('.ring-a'),
+    b: document.querySelector('.ring-b'),
+    c: document.querySelector('.ring-c'),
+  };
 
   const ORBIT_DATA = {
     research: [
@@ -211,16 +220,6 @@
   });
 
   satNodes.forEach((node) => {
-    const id = node.dataset.sat;
-    const setLit = (lit) => {
-      tetherPaths.forEach((p) => {
-        if (p.dataset.tether === id) p.classList.toggle('lit', lit);
-      });
-    };
-    node.addEventListener('pointerenter', () => setLit(true));
-    node.addEventListener('pointerleave', () => setLit(false));
-    node.addEventListener('focus', () => setLit(true));
-    node.addEventListener('blur', () => setLit(false));
     node.addEventListener('click', (e) => {
       if (node.dataset.modalKey) {
         e.preventDefault();
@@ -228,6 +227,133 @@
       }
     });
   });
+
+  // 6b. Planet geometry: tilted ellipse projection with real depth ordering
+  const PLANETS = [
+    { el: planetEls[0], ring: 'a', speed: 0.155, phase: 0.55, rx: 0, ry: 0, tilt: 0, x: 0, y: 0 },
+    { el: planetEls[1], ring: 'b', speed: -0.205, phase: 2.35, rx: 0, ry: 0, tilt: 0, x: 0, y: 0 },
+    { el: planetEls[2], ring: 'a', speed: 0.195, phase: 3.55, rx: 0, ry: 0, tilt: 0, x: 0, y: 0 },
+    { el: planetEls[3], ring: 'c', speed: -0.115, phase: 1.1, rx: 0, ry: 0, tilt: 0, x: 0, y: 0 },
+  ];
+
+  const cardFade = [1, 1, 1, 1];
+  let slots = [];
+  let sceneP = 0;
+  let sceneReady = false;
+  const staticMQ = window.matchMedia('(max-width: 980px)');
+  let staticHero = reducedMotion || staticMQ.matches;
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smoothstep = (a, b, v) => {
+    const t = clamp01((v - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  };
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function measureOrbits() {
+    PLANETS.forEach((p) => {
+      const ring = planetRings[p.ring];
+      if (!ring) return;
+      p.rx = ring.offsetWidth / 2;
+      p.ry = ring.offsetHeight / 2;
+      const raw = getComputedStyle(ring).getPropertyValue('--tilt').trim();
+      p.tilt = ((parseFloat(raw) || 0) * Math.PI) / 180;
+    });
+  }
+
+  function measureSlots() {
+    if (!orbitStage) return;
+    const w = orbitStage.clientWidth;
+    const h = orbitStage.clientHeight;
+    const cardW = satNodes[0] ? satNodes[0].offsetWidth : 272;
+    const cardH = satNodes[0] ? satNodes[0].offsetHeight : 96;
+    const x = Math.max(0, w / 2 - cardW / 2 - 18);
+    const y = Math.max(0, h / 2 - cardH / 2 - 16);
+    slots = [
+      { x: -x, y: -y },
+      { x, y: -y },
+      { x: -x, y },
+      { x, y },
+    ];
+  }
+
+  function syncHeroMode() {
+    staticHero = reducedMotion || staticMQ.matches;
+    if (heroSection) heroSection.classList.toggle('hero-static', reducedMotion);
+    if (staticHero) {
+      satNodes.forEach((n) => {
+        n.style.transform = '';
+        n.style.opacity = '';
+        n.style.visibility = '';
+      });
+      if (portraitSystem) portraitSystem.style.transform = '';
+      if (orbitStage) orbitStage.classList.remove('cards-live');
+    }
+  }
+
+  function placePlanets(now) {
+    const t = now * 0.001;
+    for (let i = 0; i < PLANETS.length; i++) {
+      const p = PLANETS[i];
+      if (!p.el) continue;
+      const theta = p.phase + t * p.speed;
+      const lx = Math.cos(theta) * p.rx;
+      const ly = Math.sin(theta) * p.ry;
+      const cosT = Math.cos(p.tilt);
+      const sinT = Math.sin(p.tilt);
+      p.x = lx * cosT - ly * sinT;
+      p.y = lx * sinT + ly * cosT;
+      const depth = Math.sin(theta);
+      const near = (depth + 1) / 2;
+      const scale = 0.76 + 0.36 * near;
+      p.el.style.transform = `translate(-50%, -50%) translate3d(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+      p.el.style.opacity = (0.42 + 0.58 * near).toFixed(3);
+      const z = depth > 0 ? '4' : '1';
+      if (p.el.style.zIndex !== z) p.el.style.zIndex = z;
+    }
+  }
+
+  // 6c. Scroll scene: portrait contracts to the axis, capsules fly out of the planets
+  function updateScene() {
+    if (staticHero || !heroScroll || !orbitStage) return;
+
+    const total = Math.max(1, heroScroll.offsetHeight - window.innerHeight);
+    const raw = clamp01(-heroScroll.getBoundingClientRect().top / total);
+    if (!sceneReady) {
+      sceneP = raw;
+      sceneReady = true;
+    }
+    sceneP += (raw - sceneP) * 0.18;
+    if (Math.abs(raw - sceneP) < 0.0004) sceneP = raw;
+    const p = sceneP;
+
+    const shrink = smoothstep(0, 0.85, p);
+    const systemScale = 1 - 0.45 * shrink;
+    if (portraitSystem) {
+      portraitSystem.style.transform = `translate3d(0, ${(-12 * shrink).toFixed(2)}px, 0) scale(${systemScale.toFixed(4)})`;
+    }
+
+    for (let i = 0; i < satNodes.length; i++) {
+      const node = satNodes[i];
+      const start = 0.3 + i * 0.06;
+      const end = 0.82 + i * 0.035;
+      const flight = easeOutCubic(smoothstep(start, end, p));
+      const planet = PLANETS[i];
+      const ox = planet ? planet.x * systemScale : 0;
+      const oy = planet ? planet.y * systemScale - 12 * shrink : 0;
+      const slot = slots[i] || { x: 0, y: 0 };
+      const x = ox + (slot.x - ox) * flight;
+      const y = oy + (slot.y - oy) * flight;
+      const cardScale = 0.36 + 0.64 * flight;
+      cardFade[i] += ((node.classList.contains('switching') ? 0 : 1) - cardFade[i]) * 0.16;
+      const alpha = smoothstep(start, start + 0.2, p) * cardFade[i];
+      node.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${cardScale.toFixed(3)})`;
+      node.style.opacity = alpha.toFixed(3);
+      node.style.visibility = alpha > 0.012 ? 'visible' : 'hidden';
+    }
+
+    orbitStage.classList.toggle('cards-live', p > 0.62);
+  }
 
   // 7. Serene Wind-Tunnel Contour Canvas + Smooth Lerp Depth Parallax
   const topoCanvas = document.getElementById('topoCanvas');
@@ -282,6 +408,9 @@
     drawTopo(0);
     window.addEventListener('resize', () => {
       resizeTopo();
+      syncHeroMode();
+      measureOrbits();
+      measureSlots();
       if (reducedMotion) drawTopo(0);
     }, { passive: true });
     window.addEventListener('pointermove', (e) => {
@@ -290,20 +419,33 @@
     }, { passive: true });
   }
 
+  syncHeroMode();
+  measureOrbits();
+  measureSlots();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measureOrbits();
+      measureSlots();
+    });
+  }
+
   function loop(now) {
-    if (window.scrollY < window.innerHeight * 1.35) {
+    const heroLimit = heroScroll ? heroScroll.offsetHeight + window.innerHeight * 0.25 : window.innerHeight * 1.4;
+    if (window.scrollY < heroLimit) {
       smoothX += (mouseNX - smoothX) * 0.032;
       smoothY += (mouseNY - smoothY) * 0.032;
       smoothScroll += (window.scrollY - smoothScroll) * 0.065;
       drawTopo(now);
+      placePlanets(now);
+      updateScene();
       if (window.innerWidth > 980) {
         if (portraitFrame) {
           const dx = (smoothX - 0.5) * -9;
-          const dy = (smoothY - 0.5) * -6 + smoothScroll * 0.04;
+          const dy = (smoothY - 0.5) * -6 + smoothScroll * 0.02;
           portraitFrame.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
         }
         if (watermark) {
-          const wy = smoothScroll * -0.14;
+          const wy = smoothScroll * -0.05;
           watermark.style.transform = `translate3d(0, ${wy.toFixed(2)}px, 0)`;
         }
       }
