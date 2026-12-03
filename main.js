@@ -93,103 +93,82 @@
     link.addEventListener('click', () => setMenu(false));
   });
 
-  // 5. Interactive Hero Telemetry Mode Switch (On Research / In Systems)
-  const modeButtons = Array.from(document.querySelectorAll('.mode-tab'));
-  const telemetryTag = document.getElementById('telemetryTag');
-  const readoutVal1 = document.getElementById('readoutVal1');
-  const readoutLbl1 = document.getElementById('readoutLbl1');
-  const readoutVal2 = document.getElementById('readoutVal2');
-  const readoutLbl2 = document.getElementById('readoutLbl2');
-  const telemetryCaption = document.getElementById('telemetryCaption');
+  // 5. Portrait-Centered Orbital Satellite Switch & Tether Linking
+  const orbitButtons = Array.from(document.querySelectorAll('.mode-tab[data-orbit]'));
+  const satNodes = Array.from(document.querySelectorAll('.orbit-node[data-sat]'));
+  const tetherPaths = Array.from(document.querySelectorAll('#orbitTethers path[data-tether]'));
 
-  const MODES = {
-    research: {
-      tag: 'R-PAST / 2026',
-      v1: '+2.3 dB',
-      l1: 'ROI PSNR Gain',
-      v2: '0.032',
-      l2: 'Spearman MAE',
-      caption: 'Deep JSCC over routed UDP and 60-step latent diffusion benchmarked under a leak-free frozen protocol.',
-    },
-    systems: {
-      tag: 'CYBERSHIELD / EDGE',
-      v1: '94.8%',
-      l1: 'ASL (<50 ms)',
-      v2: '1st',
-      l2: 'CyberShield 2026',
-      caption: 'EMET RAG vulnerability engine, SignBridge on RPi Pico + OLED, suzune in Rust, and ESP32 digital twins.',
-    },
+  const ORBIT_DATA = {
+    research: [
+      { idx: '01 / COMMS', metric: '+2.3 dB', title: 'R-PAST Deep JSCC', sub: '24.53 dB at 50% symbol loss over routed UDP', href: '#research-rpast', modal: null },
+      { idx: '02 / IEEE PAPER', metric: '0.032 MAE', title: 'Tabular Diffusion', sub: '+20.7% AP over VAE on 29,965 UCI records', href: '#research-diffusion', modal: null },
+      { idx: '03 / IOT TWIN', metric: 'ESP32 RC', title: 'Battery Anomaly Chamber', sub: 'Thevenin digital twin + live MQTT telemetry', href: '#research-battery', modal: null },
+      { idx: '04 / ISRO SIH', metric: 'SIH26171', title: 'DRISHTI Browser Vision', sub: 'On-device local perception for browser agents', href: '#research-drishti', modal: null },
+    ],
+    builds: [
+      { idx: '01 / 1ST PLACE', metric: 'CYBERSHIELD', title: 'EMET Security RAG', sub: 'Nmap + Nuclei + Nikto ranked by EPSS & CISA KEV', href: '#builds', modal: 'emet' },
+      { idx: '02 / EDGE ML', metric: '94.8% <50ms', title: 'SignBridge ASL', sub: '31 classes on MediaPipe + RPi Pico & OLED', href: '#builds', modal: 'signbridge' },
+      { idx: '03 / GRAPHSAGE', metric: 'SAP HACKFEST', title: 'ShockTwin', sub: 'Tier-2 supply-chain link predictor & shock twin', href: '#builds', modal: 'shocktwin' },
+      { idx: '04 / RUST MACOS', metric: 'LOCAL-FIRST', title: 'suzune Dictation', sub: 'Instant private voice dictation in any macOS app', href: '#builds', modal: 'suzune' },
+    ],
   };
 
-  let activeHeroMode = 'research';
-  modeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.mode;
-      if (!MODES[m]) return;
-      activeHeroMode = m;
-      modeButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      const data = MODES[m];
-      if (telemetryTag) telemetryTag.textContent = data.tag;
-      if (readoutVal1) readoutVal1.textContent = data.v1;
-      if (readoutLbl1) readoutLbl1.textContent = data.l1;
-      if (readoutVal2) readoutVal2.textContent = data.v2;
-      if (readoutLbl2) readoutLbl2.textContent = data.l2;
-      if (telemetryCaption) telemetryCaption.textContent = data.caption;
-      renderHeroSignal(performance.now());
+  let activeOrbit = 'research';
+
+  function applyOrbit(mode) {
+    const items = ORBIT_DATA[mode];
+    if (!items) return;
+    activeOrbit = mode;
+    orbitButtons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.orbit === mode)));
+    satNodes.forEach((node, idx) => {
+      const item = items[idx];
+      if (!item) return;
+      node.href = item.href;
+      node.dataset.modalKey = item.modal || '';
+      const idxEl = node.querySelector('.node-idx');
+      const metEl = node.querySelector('.node-metric');
+      const titleEl = node.querySelector('.node-title');
+      const subEl = node.querySelector('.node-sub');
+      if (idxEl) idxEl.textContent = item.idx;
+      if (metEl) metEl.textContent = item.metric;
+      if (titleEl) titleEl.textContent = item.title;
+      if (subEl) subEl.textContent = item.sub;
+    });
+  }
+
+  orbitButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyOrbit(btn.dataset.orbit));
+  });
+
+  satNodes.forEach((node) => {
+    const id = node.dataset.sat;
+    const setLit = (lit) => {
+      tetherPaths.forEach((p) => {
+        if (p.dataset.tether === id) p.classList.toggle('lit', lit);
+      });
+    };
+    node.addEventListener('pointerenter', () => setLit(true));
+    node.addEventListener('pointerleave', () => setLit(false));
+    node.addEventListener('focus', () => setLit(true));
+    node.addEventListener('blur', () => setLit(false));
+    node.addEventListener('click', (e) => {
+      if (node.dataset.modalKey) {
+        e.preventDefault();
+        openProject(node.dataset.modalKey, node);
+      }
     });
   });
 
-  // Live SVG Telemetry Waveform inside Hero Card
-  const waveMain = document.getElementById('signalWaveMain');
-  const waveGhost = document.getElementById('signalWaveGhost');
-  const probe = document.getElementById('signalProbe');
-  const probeRing = document.getElementById('signalProbeRing');
-
-  function buildWavePath(t, mode, ghost) {
-    const pts = [];
-    const phase = t * (ghost ? 0.0012 : 0.0018);
-    for (let x = 0; x <= 360; x += 6) {
-      const env = Math.sin((x / 360) * Math.PI);
-      let y;
-      if (mode === 'research') {
-        const carrier = Math.sin(x * 0.042 + phase) * 44;
-        const mod = Math.cos(x * 0.018 - phase * 0.7) * 20;
-        const offset = ghost ? 12 : 0;
-        y = 114 + (carrier + mod) * (0.35 + 0.65 * env) + offset;
-      } else {
-        const step = Math.round(Math.sin(x * 0.032 + phase) * 3) * 14;
-        const ripple = Math.sin(x * 0.09 - phase * 1.4) * (ghost ? 12 : 6);
-        y = 114 + (step + ripple) * (0.4 + 0.6 * env);
-      }
-      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
-    }
-    return pts.join(' ');
-  }
-
-  function renderHeroSignal(now) {
-    if (!waveMain || !waveGhost) return;
-    waveMain.setAttribute('d', buildWavePath(now, activeHeroMode, false));
-    waveGhost.setAttribute('d', buildWavePath(now, activeHeroMode, true));
-    if (probe && probeRing) {
-      const px = 180;
-      const phase = now * 0.0018;
-      const py = activeHeroMode === 'research'
-        ? 114 + (Math.sin(px * 0.042 + phase) * 44 + Math.cos(px * 0.018 - phase * 0.7) * 20)
-        : 114 + Math.round(Math.sin(px * 0.032 + phase) * 3) * 14 + Math.sin(px * 0.09 - phase * 1.4) * 6;
-      probe.setAttribute('cy', py.toFixed(1));
-      probeRing.setAttribute('cy', py.toFixed(1));
-    }
-  }
-
-  renderHeroSignal(0);
-
-  // 6. Organic Wind-Tunnel / Topographic Contour Canvas (Lando off-white line art)
+  // 6. Dark-Stage Wind-Tunnel Contour Canvas + Subtle Portrait Parallax
   const topoCanvas = document.getElementById('topoCanvas');
   const topoCtx = topoCanvas ? topoCanvas.getContext('2d') : null;
+  const portraitFrame = document.getElementById('heroPortraitFrame');
   let topoW = 0;
   let topoH = 0;
   let mouseNX = 0.5;
   let mouseNY = 0.5;
+  let smoothX = 0.5;
+  let smoothY = 0.5;
   let animRaf = null;
 
   function resizeTopo() {
@@ -207,21 +186,21 @@
     if (!topoCtx || !topoW || !topoH) return;
     topoCtx.clearRect(0, 0, topoW, topoH);
     const lines = 7;
-    const t = now * 0.00022;
+    const t = now * 0.00024;
     for (let i = 0; i < lines; i++) {
       topoCtx.beginPath();
-      const baseY = topoH * (0.14 + i * 0.13);
+      const baseY = topoH * (0.14 + i * 0.125);
       for (let x = -20; x <= topoW + 20; x += 24) {
         const y =
           baseY +
-          Math.sin(x * 0.0022 + t + i * 0.85) * (28 + i * 5) +
-          Math.cos(x * 0.0011 - t * 0.8 + mouseNX * 1.4) * 22 +
-          (mouseNY - 0.5) * (16 + i * 4);
+          Math.sin(x * 0.0022 + t + i * 0.85) * (26 + i * 5) +
+          Math.cos(x * 0.0012 - t * 0.8 + smoothX * 1.4) * 20 +
+          (smoothY - 0.5) * (14 + i * 4);
         if (x === -20) topoCtx.moveTo(x, y);
         else topoCtx.lineTo(x, y);
       }
-      topoCtx.strokeStyle = i === 3 ? 'rgba(17, 17, 18, 0.12)' : 'rgba(17, 17, 18, 0.065)';
-      topoCtx.lineWidth = i === 3 ? 1.3 : 1;
+      topoCtx.strokeStyle = i === 3 ? 'rgba(210, 255, 0, 0.13)' : 'rgba(245, 245, 240, 0.045)';
+      topoCtx.lineWidth = i === 3 ? 1.25 : 1;
       topoCtx.stroke();
     }
   }
@@ -240,9 +219,15 @@
   }
 
   function loop(now) {
-    if (window.scrollY < window.innerHeight * 1.2) {
+    if (window.scrollY < window.innerHeight * 1.3) {
+      smoothX += (mouseNX - smoothX) * 0.05;
+      smoothY += (mouseNY - smoothY) * 0.05;
       drawTopo(now);
-      renderHeroSignal(now);
+      if (portraitFrame && window.innerWidth > 980) {
+        const dx = (smoothX - 0.5) * -10;
+        const dy = (smoothY - 0.5) * -7;
+        portraitFrame.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      }
     }
     animRaf = requestAnimationFrame(loop);
   }
