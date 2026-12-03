@@ -2,637 +2,499 @@
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Sticky Topbar Scrolled State & Mobile Drawer
-  const topbar = document.querySelector('.topbar');
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-
-  function syncTopbar() {
-    if (!topbar) return;
-    topbar.classList.toggle('is-scrolled', window.scrollY > 28);
-  }
-  syncTopbar();
-  window.addEventListener('scroll', syncTopbar, { passive: true });
-
-  if (menuToggle && mobileDrawer) {
-    const closeDrawer = (restoreFocus) => {
-      if (mobileDrawer.hidden) return;
-      mobileDrawer.hidden = true;
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-      if (restoreFocus) menuToggle.focus();
+  // 1. Scroll progress fallback (only when native CSS scroll-timeline unsupported)
+  const scrollRail = document.getElementById('scrollRail');
+  if (scrollRail && !CSS.supports('animation-timeline', 'scroll()') && !reducedMotion) {
+    const syncRail = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      scrollRail.style.transform = `scaleX(${ratio})`;
     };
-
-    menuToggle.addEventListener('click', () => {
-      const opening = mobileDrawer.hidden;
-      mobileDrawer.hidden = !opening;
-      menuToggle.setAttribute('aria-expanded', String(opening));
-      menuToggle.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu');
-    });
-
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => closeDrawer(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileDrawer.hidden) closeDrawer(true);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!mobileDrawer.hidden && topbar && !topbar.contains(e.target)) {
-        closeDrawer(false);
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 820 && !mobileDrawer.hidden) closeDrawer(false);
-    }, { passive: true });
+    window.addEventListener('scroll', syncRail, { passive: true });
+    window.addEventListener('resize', syncRail, { passive: true });
+    syncRail();
   }
 
-  // 2. Native Scroll Progress Fallback (Only if CSS scroll() is unsupported)
-  const progressBar = document.getElementById('scrollProgress');
-  if (progressBar && !CSS.supports('animation-timeline', 'scroll()') && !reducedMotion) {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    updateProgress();
-  }
-
-  // 3. Native View-Timeline Reveal Fallback (Only if CSS view() is unsupported)
-  const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-  if (!supportsViewTimeline && !reducedMotion) {
-    root.classList.add('js-reveal-ready');
-    const revealObs = new IntersectionObserver((entries) => {
+  // 2. Scroll reveal fallback (only when native CSS view-timeline unsupported)
+  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !reducedMotion) {
+    root.classList.add('js-reveal');
+    const revObs = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObs.unobserve(entry.target);
+          entry.target.classList.add('in-view');
+          revObs.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
-
-    document.querySelectorAll('.scroll-reveal').forEach((el) => revealObs.observe(el));
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
   }
 
-  // 4. Active Nav Section Highlight (Clears cleanly at Hero, pins Contact at page bottom)
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const observedSections = navLinks
-    .map((a) => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
+  // 3. Adaptive Topbar Light/Dark Inversion + Deterministic Scroll-Spy
+  const topbar = document.getElementById('topbar');
+  const surfaceBands = Array.from(document.querySelectorAll('[data-surface]'));
+  const navLinks = Array.from(document.querySelectorAll('.topbar-nav a'));
+  const spyTargets = navLinks
+    .map((a) => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
+    .filter((item) => item.el);
 
-  if (observedSections.length) {
-    let navRaf = 0;
-    const syncNavActive = () => {
-      navRaf = 0;
-      const scrollY = window.scrollY;
-      const vh = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      let activeHash = null;
+  function updateScrollState() {
+    let onDark = false;
+    for (const band of surfaceBands) {
+      const rect = band.getBoundingClientRect();
+      if (rect.top <= 104 && rect.bottom > 44) {
+        onDark = band.dataset.surface === 'dark';
+      }
+    }
+    if (topbar) topbar.classList.toggle('on-dark', onDark);
 
-      if (scrollY + vh >= docHeight - 36) {
-        activeHash = '#' + observedSections[observedSections.length - 1].id;
+    // Clear active nav when at top hero
+    const firstTop = spyTargets.length ? spyTargets[0].el.offsetTop - 160 : 9999;
+    let activeHref = null;
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+      activeHref = '#contact';
+    } else if (window.scrollY >= firstTop) {
+      const cursorY = window.scrollY + 180;
+      for (const item of spyTargets) {
+        if (cursorY >= item.el.offsetTop) activeHref = item.link.getAttribute('href');
+      }
+    }
+    for (const item of spyTargets) {
+      item.link.classList.toggle('active', item.link.getAttribute('href') === activeHref);
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('resize', updateScrollState, { passive: true });
+  updateScrollState();
+
+  // 4. Fullscreen Charcoal + Lime Menu Overlay
+  const menuOpen = document.getElementById('menuOpen');
+  const menuClose = document.getElementById('menuClose');
+  const menuOverlay = document.getElementById('menuOverlay');
+  let lastFocusBeforeMenu = null;
+
+  function setMenu(open) {
+    if (!menuOverlay || !menuOpen) return;
+    menuOverlay.classList.toggle('open', open);
+    menuOverlay.setAttribute('aria-hidden', String(!open));
+    menuOpen.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('drawer-open', open);
+    if (open) {
+      lastFocusBeforeMenu = document.activeElement;
+      if (menuClose) menuClose.focus();
+    } else if (lastFocusBeforeMenu && typeof lastFocusBeforeMenu.focus === 'function') {
+      lastFocusBeforeMenu.focus();
+    }
+  }
+
+  if (menuOpen) menuOpen.addEventListener('click', () => setMenu(true));
+  if (menuClose) menuClose.addEventListener('click', () => setMenu(false));
+  document.querySelectorAll('[data-close-menu]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // 5. Interactive Hero Telemetry Mode Switch (On Research / In Systems)
+  const modeButtons = Array.from(document.querySelectorAll('.mode-tab'));
+  const telemetryTag = document.getElementById('telemetryTag');
+  const readoutVal1 = document.getElementById('readoutVal1');
+  const readoutLbl1 = document.getElementById('readoutLbl1');
+  const readoutVal2 = document.getElementById('readoutVal2');
+  const readoutLbl2 = document.getElementById('readoutLbl2');
+  const telemetryCaption = document.getElementById('telemetryCaption');
+
+  const MODES = {
+    research: {
+      tag: 'R-PAST / 2026',
+      v1: '+2.3 dB',
+      l1: 'ROI PSNR Gain',
+      v2: '0.032',
+      l2: 'Spearman MAE',
+      caption: 'Deep JSCC over routed UDP and 60-step latent diffusion benchmarked under a leak-free frozen protocol.',
+    },
+    systems: {
+      tag: 'CYBERSHIELD / EDGE',
+      v1: '94.8%',
+      l1: 'ASL (<50 ms)',
+      v2: '1st',
+      l2: 'CyberShield 2026',
+      caption: 'EMET RAG vulnerability engine, SignBridge on RPi Pico + OLED, suzune in Rust, and ESP32 digital twins.',
+    },
+  };
+
+  let activeHeroMode = 'research';
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      if (!MODES[m]) return;
+      activeHeroMode = m;
+      modeButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      const data = MODES[m];
+      if (telemetryTag) telemetryTag.textContent = data.tag;
+      if (readoutVal1) readoutVal1.textContent = data.v1;
+      if (readoutLbl1) readoutLbl1.textContent = data.l1;
+      if (readoutVal2) readoutVal2.textContent = data.v2;
+      if (readoutLbl2) readoutLbl2.textContent = data.l2;
+      if (telemetryCaption) telemetryCaption.textContent = data.caption;
+      renderHeroSignal(performance.now());
+    });
+  });
+
+  // Live SVG Telemetry Waveform inside Hero Card
+  const waveMain = document.getElementById('signalWaveMain');
+  const waveGhost = document.getElementById('signalWaveGhost');
+  const probe = document.getElementById('signalProbe');
+  const probeRing = document.getElementById('signalProbeRing');
+
+  function buildWavePath(t, mode, ghost) {
+    const pts = [];
+    const phase = t * (ghost ? 0.0012 : 0.0018);
+    for (let x = 0; x <= 360; x += 6) {
+      const env = Math.sin((x / 360) * Math.PI);
+      let y;
+      if (mode === 'research') {
+        const carrier = Math.sin(x * 0.042 + phase) * 44;
+        const mod = Math.cos(x * 0.018 - phase * 0.7) * 20;
+        const offset = ghost ? 12 : 0;
+        y = 114 + (carrier + mod) * (0.35 + 0.65 * env) + offset;
       } else {
-        const triggerY = vh * 0.36;
-        for (const sec of observedSections) {
-          const top = sec.getBoundingClientRect().top;
-          if (top <= triggerY) {
-            activeHash = '#' + sec.id;
-          }
-        }
+        const step = Math.round(Math.sin(x * 0.032 + phase) * 3) * 14;
+        const ripple = Math.sin(x * 0.09 - phase * 1.4) * (ghost ? 12 : 6);
+        y = 114 + (step + ripple) * (0.4 + 0.6 * env);
       }
-
-      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeHash));
-    };
-
-    const scheduleNavSync = () => {
-      if (!navRaf) navRaf = requestAnimationFrame(syncNavActive);
-    };
-
-    syncNavActive();
-    window.addEventListener('scroll', scheduleNavSync, { passive: true });
-    window.addEventListener('resize', scheduleNavSync, { passive: true });
+      pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
+    }
+    return pts.join(' ');
   }
 
-  // 5. Orbital Project Gallery (Reference 3 Interactive Arc + Carbon Ledger Sync)
-  const PROJECTS = [
-    {
-      id: 'emet',
-      title: 'EMET',
-      badge: 'CyberShield 2026 / 1st Place',
-      desc: 'Vulnerability intelligence platform merging Nmap, Nuclei, and Nikto findings into one model, ranked by EPSS and CISA KEV risk with evidence-grounded fixes via a LangChain RAG pipeline.',
-      stack: ['Python', 'LangChain', 'RAG'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/Emet',
-      liveUrl: null
-    },
-    {
-      id: 'shocktwin',
-      title: 'ShockTwin',
-      badge: 'SAP HackFest 2026',
-      desc: 'Supply-chain digital twin: a GraphSAGE link predictor uncovers hidden tier-2 suppliers, simulates cascading disruption shocks, and ranks spare capacity.',
-      stack: ['GraphSAGE', 'PyTorch', 'Python'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/ShockTwin',
-      liveUrl: null
-    },
-    {
-      id: 'signbridge',
-      title: 'SignBridge',
-      badge: '94.8% Accuracy / <50 ms',
-      desc: 'Real-time ASL sign-language recognition across 31 classes from MediaPipe hand landmarks with sliding-window voting, outputting directly to a Raspberry Pi Pico and OLED display.',
-      stack: ['MediaPipe', 'RPi Pico', 'OLED'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/SignBridge',
-      liveUrl: null
-    },
-    {
-      id: 'strings',
-      title: 'Strings',
-      badge: 'Audio + Vision',
-      desc: 'Webcam guitar tutor combining live finger tracking with FFT-chromagram chord recognition, running fully client-side in the browser.',
-      stack: ['Next.js', 'MediaPipe', 'FFT'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/strings-guitar',
-      liveUrl: null
-    },
-    {
-      id: 'verdict',
-      title: 'The Verdict Room',
-      badge: 'Live Agent',
-      desc: 'Turns one purchase query into a sourced verdict: ranked options, evidence links, and a clear sponsored-versus-organic split.',
-      stack: ['Next.js', 'Prisma', 'Groq'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/verdict-room',
-      liveUrl: 'https://verdict-room.vercel.app'
-    },
-    {
-      id: 'quorum',
-      title: 'Quorum',
-      badge: 'Multi-Agent LLM',
-      desc: 'An advisory boardroom of AI agents that argue a decision from opposing angles and surface what you actually need to hear.',
-      stack: ['TypeScript', 'Agents'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/quorum',
-      liveUrl: null
-    },
-    {
-      id: 'suzune',
-      title: 'suzune',
-      badge: 'Local-First / macOS',
-      desc: 'Press a key, speak, get clean text in any app. Fast local-first voice dictation that never leaves the machine.',
-      stack: ['Rust', 'Tauri', 'macOS'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/suzune',
-      liveUrl: null
-    },
-    {
-      id: 'pumps',
-      title: 'PUMPS',
-      badge: 'Full-Stack / Live',
-      desc: 'Offline-first strength-training app featuring crash-safe workout logging, progress tracking, and a schema-validated AI coaching layer.',
-      stack: ['Next.js', 'Supabase'],
-      codeUrl: 'https://github.com/francisreubenr-rvu/pumps',
-      liveUrl: null
-    }
-  ];
-
-  const orbitalArc = document.getElementById('orbitalArc');
-  const orbitTiles = Array.from(document.querySelectorAll('.orbit-tile'));
-  const orbitPrev = document.getElementById('orbitPrev');
-  const orbitNext = document.getElementById('orbitNext');
-  const ledgerRows = Array.from(document.querySelectorAll('.ledger-row'));
-  const orbitalSpotlight = document.getElementById('orbitalSpotlight');
-  const spotCounter = document.getElementById('spotCounter');
-  const spotBadge = document.getElementById('spotBadge');
-  const spotTitle = document.getElementById('spotTitle');
-  const spotDesc = document.getElementById('spotDesc');
-  const spotStack = document.getElementById('spotStack');
-  const spotLinks = document.getElementById('spotLinks');
-
-  let activeProjectIndex = 0;
-
-  function arrowSvg() {
-    return '<svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9m0 0L8.5 4m4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  }
-
-  function renderOrbitalPositions() {
-    if (!orbitalArc || !orbitTiles.length) return;
-    const isDesktopArc = window.innerWidth > 820;
-    const total = orbitTiles.length;
-    const arcWidth = orbitalArc.clientWidth || 1000;
-
-    // Show 5 symmetric tiles on intermediate widths (821-1159px) and 7 on wide screens
-    // so circular prev/next arrows always have clear horizontal separation from outer tiles.
-    const compactArc = arcWidth < 1140;
-    const maxVisibleDiff = compactArc ? 2 : 3;
-    const angleStep = compactArc ? 28 : 26;
-    const maxSin = Math.sin((maxVisibleDiff * angleStep * Math.PI) / 180);
-    const edgeReserve = compactArc ? 168 : 176;
-    const maxSafeRadiusX = Math.max(210, ((arcWidth / 2) - edgeReserve) / maxSin);
-    const radiusX = Math.min(compactArc ? 390 : 470, maxSafeRadiusX);
-    const radiusY = Math.min(205, Math.max(145, radiusX * 0.44));
-
-    orbitTiles.forEach((tile, idx) => {
-      const active = idx === activeProjectIndex;
-      tile.classList.toggle('is-active', active);
-      tile.setAttribute('aria-selected', String(active));
-      tile.tabIndex = active ? 0 : -1;
-
-      if (!isDesktopArc) {
-        tile.style.transform = '';
-        tile.style.opacity = '';
-        tile.style.pointerEvents = '';
-        tile.style.zIndex = '';
-        return;
-      }
-
-      // Shortest signed offset around the ring [-3, +4]
-      let diff = idx - activeProjectIndex;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-
-      const absDiff = Math.abs(diff);
-      const isHiddenBack = absDiff > maxVisibleDiff;
-      const angleDeg = diff * angleStep;
-      const angleRad = (angleDeg * Math.PI) / 180;
-
-      const x = Math.sin(angleRad) * radiusX;
-      const y = (1 - Math.cos(angleRad)) * radiusY - 82;
-      const scale = active ? 1.14 : Math.max(0.76, 1.0 - absDiff * 0.085);
-      const opacity = isHiddenBack ? 0 : Math.max(0.45, 1 - absDiff * 0.18);
-      const tilt = angleDeg * 0.54;
-
-      tile.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-      tile.style.opacity = opacity.toFixed(2);
-      tile.style.pointerEvents = isHiddenBack ? 'none' : '';
-      tile.style.zIndex = String(20 - absDiff);
-    });
-  }
-
-  function selectProject(index, scrollTileOnMobile, moveFocus) {
-    const total = PROJECTS.length;
-    activeProjectIndex = ((index % total) + total) % total;
-    const proj = PROJECTS[activeProjectIndex];
-
-    renderOrbitalPositions();
-
-    if (orbitalSpotlight) orbitalSpotlight.setAttribute('aria-labelledby', `tab-${proj.id}`);
-    if (spotCounter) spotCounter.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-    if (spotBadge) spotBadge.textContent = proj.badge;
-    if (spotTitle) spotTitle.textContent = proj.title;
-    if (spotDesc) spotDesc.textContent = proj.desc;
-
-    if (spotStack) {
-      spotStack.innerHTML = '';
-      proj.stack.forEach((item) => {
-        const tag = document.createElement('span');
-        tag.textContent = item;
-        spotStack.appendChild(tag);
-      });
-    }
-
-    if (spotLinks) {
-      spotLinks.innerHTML = '';
-
-      if (proj.liveUrl) {
-        const liveAnchor = document.createElement('a');
-        liveAnchor.className = 'cta-pill cta-pill-amber';
-        liveAnchor.href = proj.liveUrl;
-        liveAnchor.target = '_blank';
-        liveAnchor.rel = 'noreferrer';
-        liveAnchor.innerHTML = `<span>Open Live</span><span class="cta-circle" aria-hidden="true">${arrowSvg()}</span>`;
-        spotLinks.appendChild(liveAnchor);
-      }
-
-      const codeAnchor = document.createElement('a');
-      codeAnchor.className = proj.liveUrl ? 'ghost-pill' : 'cta-pill cta-pill-light';
-      codeAnchor.href = proj.codeUrl;
-      codeAnchor.target = '_blank';
-      codeAnchor.rel = 'noreferrer';
-      codeAnchor.innerHTML = proj.liveUrl
-        ? 'Inspect Code'
-        : `<span>Inspect Code</span><span class="cta-circle" aria-hidden="true">${arrowSvg()}</span>`;
-      spotLinks.appendChild(codeAnchor);
-    }
-
-    ledgerRows.forEach((row) => {
-      row.classList.toggle('is-focused', Number(row.dataset.index) === activeProjectIndex);
-    });
-
-    if (moveFocus && orbitTiles[activeProjectIndex]) {
-      orbitTiles[activeProjectIndex].focus({ preventScroll: true });
-    }
-
-    if (scrollTileOnMobile && window.innerWidth <= 820) {
-      const tile = orbitTiles[activeProjectIndex];
-      if (tile) tile.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+  function renderHeroSignal(now) {
+    if (!waveMain || !waveGhost) return;
+    waveMain.setAttribute('d', buildWavePath(now, activeHeroMode, false));
+    waveGhost.setAttribute('d', buildWavePath(now, activeHeroMode, true));
+    if (probe && probeRing) {
+      const px = 180;
+      const phase = now * 0.0018;
+      const py = activeHeroMode === 'research'
+        ? 114 + (Math.sin(px * 0.042 + phase) * 44 + Math.cos(px * 0.018 - phase * 0.7) * 20)
+        : 114 + Math.round(Math.sin(px * 0.032 + phase) * 3) * 14 + Math.sin(px * 0.09 - phase * 1.4) * 6;
+      probe.setAttribute('cy', py.toFixed(1));
+      probeRing.setAttribute('cy', py.toFixed(1));
     }
   }
 
-  orbitTiles.forEach((tile) => {
-    tile.addEventListener('click', () => {
-      selectProject(Number(tile.dataset.index), true, false);
-    });
-  });
+  renderHeroSignal(0);
 
-  if (orbitPrev) orbitPrev.addEventListener('click', () => selectProject(activeProjectIndex - 1, true, false));
-  if (orbitNext) orbitNext.addEventListener('click', () => selectProject(activeProjectIndex + 1, true, false));
+  // 6. Organic Wind-Tunnel / Topographic Contour Canvas (Lando off-white line art)
+  const topoCanvas = document.getElementById('topoCanvas');
+  const topoCtx = topoCanvas ? topoCanvas.getContext('2d') : null;
+  let topoW = 0;
+  let topoH = 0;
+  let mouseNX = 0.5;
+  let mouseNY = 0.5;
+  let animRaf = null;
 
-  const orbitalTheatre = document.querySelector('.orbital-theatre');
-  if (orbitalTheatre) {
-    orbitalTheatre.addEventListener('keydown', (e) => {
-      const focusInTablist = orbitalArc && orbitalArc.contains(document.activeElement);
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        selectProject(activeProjectIndex + 1, true, focusInTablist);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        selectProject(activeProjectIndex - 1, true, focusInTablist);
-      } else if (e.key === 'Home' && focusInTablist) {
-        e.preventDefault();
-        selectProject(0, true, true);
-      } else if (e.key === 'End' && focusInTablist) {
-        e.preventDefault();
-        selectProject(PROJECTS.length - 1, true, true);
-      }
-    });
-  }
-
-  document.querySelectorAll('.focus-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.focus);
-      selectProject(idx, true, false);
-      if (orbitalTheatre) {
-        orbitalTheatre.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
-      }
-    });
-  });
-
-  selectProject(0, false, false);
-  window.addEventListener('resize', renderOrbitalPositions, { passive: true });
-
-  // 6. Carbon Archive Domain Filter
-  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const group = btn.dataset.filter;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      ledgerRows.forEach((row) => {
-        const cats = (row.dataset.category || '').split(' ');
-        row.hidden = group !== 'all' && !cats.includes(group);
-      });
-    });
-  });
-
-  // 7. One-Click Email Copy with Resilient Fallback
-  const copyBtn = document.getElementById('copyEmail');
-  const copyStatus = document.getElementById('copyStatus');
-  if (copyBtn) {
-    const email = copyBtn.dataset.email;
-    const label = copyBtn.querySelector('.copy-label');
-    let resetTimer = null;
-
-    const legacyCopy = (text) => {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (_) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
-    };
-
-    copyBtn.addEventListener('click', async () => {
-      let copied = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(email);
-          copied = true;
-        }
-      } catch (_) {
-        copied = false;
-      }
-      if (!copied) copied = legacyCopy(email);
-
-      if (label) label.textContent = copied ? 'Copied email to clipboard' : `Copy unavailable: ${email}`;
-      if (copyStatus) {
-        copyStatus.textContent = copied
-          ? 'Email copied to clipboard.'
-          : `Clipboard access blocked. Email address is ${email}.`;
-      }
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        if (label) label.textContent = email;
-        if (copyStatus) copyStatus.textContent = '';
-      }, 2800);
-    });
-  }
-
-  // 8. Reference 1 + 2 Molten-Amber Fluted Solar Column & Horizon Arc Canvas
-  const canvas = document.getElementById('solarStage');
-  const heroStage = document.querySelector('.hero-stage');
-  if (!canvas || !heroStage) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  // Offscreen layer for mathematically smooth (zero-banding) masked vertical column
-  const colCanvas = document.createElement('canvas');
-  const colCtx = colCanvas.getContext('2d');
-
-  let w = 0;
-  let h = 0;
-  let pointerX = 0.56;
-  let targetPointerX = 0.56;
-  let rafId = null;
-  let heroVisible = true;
-
-  function resizeCanvas() {
-    const rect = heroStage.getBoundingClientRect();
+  function resizeTopo() {
+    if (!topoCanvas || !topoCtx) return;
+    const rect = topoCanvas.parentElement.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.max(1, rect.width);
-    h = Math.max(1, rect.height);
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    colCanvas.width = Math.max(1, Math.floor(w));
-    colCanvas.height = Math.max(1, Math.floor(h));
+    topoW = rect.width;
+    topoH = rect.height;
+    topoCanvas.width = Math.floor(topoW * dpr);
+    topoCanvas.height = Math.floor(topoH * dpr);
+    topoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function paintSolarFrame(now) {
-    const t = now * 0.001;
-    pointerX += (targetPointerX - pointerX) * 0.035;
-
-    // Deep warm obsidian base
-    ctx.fillStyle = '#080402';
-    ctx.fillRect(0, 0, w, h);
-
-    const isMobile = w <= 820;
-    const drift = reducedMotion ? 0 : Math.sin(t * 0.42) * 0.018;
-    const beamX = w * ((isMobile ? 0.54 : 0.53) + (pointerX - 0.5) * 0.07 + drift);
-    const horizonRatio = isMobile ? 0.44 : 0.67;
-    const horizonY = h * (horizonRatio + (reducedMotion ? 0 : Math.cos(t * 0.34) * 0.01));
-    const colHalfW = isMobile ? Math.min(w * 0.31, 140) : Math.min(w * 0.20, 268);
-
-    // Layer A: Broad radiant solar-vermilion ambient field (Ref 1 + Ref 2 warmth)
-    const wash = ctx.createRadialGradient(
-      beamX, horizonY * 0.88, 12,
-      beamX, horizonY * 0.82, Math.max(w * 0.72, h * 0.78)
-    );
-    wash.addColorStop(0, 'rgba(255, 146, 38, 0.58)');
-    wash.addColorStop(0.28, 'rgba(226, 72, 12, 0.36)');
-    wash.addColorStop(0.58, 'rgba(98, 22, 4, 0.16)');
-    wash.addColorStop(1, 'rgba(8, 4, 2, 0)');
-    ctx.fillStyle = wash;
-    ctx.fillRect(0, 0, w, h);
-
-    // Layer B: Lower solar eclipse bloom centered at horizon rim
-    const flareRadius = isMobile ? Math.min(w * 0.62, 260) : Math.min(w * 0.42, 470);
-    const flare = ctx.createRadialGradient(beamX, horizonY, 6, beamX, horizonY, flareRadius);
-    flare.addColorStop(0, isMobile ? 'rgba(255, 242, 198, 0.86)' : 'rgba(255, 246, 208, 0.94)');
-    flare.addColorStop(0.18, 'rgba(255, 178, 58, 0.72)');
-    flare.addColorStop(0.46, 'rgba(230, 82, 12, 0.36)');
-    flare.addColorStop(0.76, 'rgba(86, 18, 4, 0.12)');
-    flare.addColorStop(1, 'rgba(8, 4, 2, 0)');
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    ctx.fillStyle = flare;
-    ctx.fillRect(0, 0, w, h);
-
-    // Layer C: Continuous velvety vertical molten-amber column (Ref 1 silhouette, 0 slice seams)
-    if (colCtx) {
-      const colLeft = beamX - colHalfW * 1.18;
-      const colTotalW = colHalfW * 2.36;
-      colCtx.clearRect(0, 0, colCanvas.width, colCanvas.height);
-      colCtx.globalCompositeOperation = 'source-over';
-
-      const vGrad = colCtx.createLinearGradient(0, 0, 0, h);
-      const hStop = Math.max(0.25, Math.min(0.84, horizonRatio));
-      vGrad.addColorStop(0, 'rgba(255, 108, 20, 0)');
-      vGrad.addColorStop(Math.max(0.08, hStop * 0.32), 'rgba(182, 52, 8, 0.24)');
-      vGrad.addColorStop(Math.max(0.16, hStop * 0.76), 'rgba(255, 126, 24, 0.62)');
-      vGrad.addColorStop(hStop, 'rgba(255, 238, 176, 0.86)');
-      vGrad.addColorStop(Math.min(0.95, hStop + 0.08), 'rgba(138, 38, 6, 0.22)');
-      vGrad.addColorStop(1, 'rgba(12, 5, 2, 0)');
-      colCtx.fillStyle = vGrad;
-      colCtx.fillRect(colLeft, 0, colTotalW, h);
-
-      // Mask horizontally with one continuous smooth envelope (eliminates all vertical stripe artifacts)
-      colCtx.globalCompositeOperation = 'destination-in';
-      const hMask = colCtx.createLinearGradient(colLeft, 0, colLeft + colTotalW, 0);
-      hMask.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      hMask.addColorStop(0.14, 'rgba(0, 0, 0, 0.42)');
-      hMask.addColorStop(0.28, 'rgba(0, 0, 0, 0.92)');
-      hMask.addColorStop(0.5, 'rgba(0, 0, 0, 1)');
-      hMask.addColorStop(0.72, 'rgba(0, 0, 0, 0.92)');
-      hMask.addColorStop(0.86, 'rgba(0, 0, 0, 0.42)');
-      hMask.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      colCtx.fillStyle = hMask;
-      colCtx.fillRect(colLeft, 0, colTotalW, h);
-      colCtx.globalCompositeOperation = 'source-over';
-
-      ctx.drawImage(colCanvas, 0, 0, w, h);
+  function drawTopo(now) {
+    if (!topoCtx || !topoW || !topoH) return;
+    topoCtx.clearRect(0, 0, topoW, topoH);
+    const lines = 7;
+    const t = now * 0.00022;
+    for (let i = 0; i < lines; i++) {
+      topoCtx.beginPath();
+      const baseY = topoH * (0.14 + i * 0.13);
+      for (let x = -20; x <= topoW + 20; x += 24) {
+        const y =
+          baseY +
+          Math.sin(x * 0.0022 + t + i * 0.85) * (28 + i * 5) +
+          Math.cos(x * 0.0011 - t * 0.8 + mouseNX * 1.4) * 22 +
+          (mouseNY - 0.5) * (16 + i * 4);
+        if (x === -20) topoCtx.moveTo(x, y);
+        else topoCtx.lineTo(x, y);
+      }
+      topoCtx.strokeStyle = i === 3 ? 'rgba(17, 17, 18, 0.12)' : 'rgba(17, 17, 18, 0.065)';
+      topoCtx.lineWidth = i === 3 ? 1.3 : 1;
+      topoCtx.stroke();
     }
+  }
 
-    // Layer D: Smoothly tapered incandescent curved eclipse horizon rim (no abrupt stroke joint)
-    const arcRadius = isMobile ? Math.min(w * 0.56, 250) : Math.min(w * 0.44, 480);
-    const arcCenterY = horizonY - arcRadius * 0.86;
-    const arcSpanHalf = arcRadius * Math.sin(Math.PI * 0.31);
-
-    const rimOuterGrad = ctx.createLinearGradient(beamX - arcSpanHalf, 0, beamX + arcSpanHalf, 0);
-    rimOuterGrad.addColorStop(0, 'rgba(255, 130, 32, 0)');
-    rimOuterGrad.addColorStop(0.16, 'rgba(255, 152, 46, 0.52)');
-    rimOuterGrad.addColorStop(0.36, 'rgba(255, 206, 112, 0.86)');
-    rimOuterGrad.addColorStop(0.5, 'rgba(255, 250, 224, 0.98)');
-    rimOuterGrad.addColorStop(0.64, 'rgba(255, 206, 112, 0.86)');
-    rimOuterGrad.addColorStop(0.84, 'rgba(255, 152, 46, 0.52)');
-    rimOuterGrad.addColorStop(1, 'rgba(255, 130, 32, 0)');
-
-    ctx.beginPath();
-    ctx.arc(beamX, arcCenterY, arcRadius, Math.PI * 0.19, Math.PI * 0.81);
-    ctx.strokeStyle = rimOuterGrad;
-    ctx.lineWidth = 4.5;
-    ctx.lineCap = 'round';
-    ctx.shadowColor = '#ff8426';
-    ctx.shadowBlur = 32;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(beamX, arcCenterY, arcRadius, Math.PI * 0.24, Math.PI * 0.76);
-    ctx.strokeStyle = rimOuterGrad;
-    ctx.lineWidth = 2.2;
-    ctx.shadowColor = '#ffd58a';
-    ctx.shadowBlur = 16;
-    ctx.stroke();
-
-    // Layer E: Three deliberate optical prism glass seams (Ref 1 center & column edges)
-    const seams = [
-      { x: beamX, alpha: 0.86, width: 1.6 },
-      { x: beamX - colHalfW, alpha: 0.56, width: 1.3 },
-      { x: beamX + colHalfW, alpha: 0.56, width: 1.3 }
-    ];
-
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = '#ff9c33';
-    seams.forEach((seam) => {
-      const lineGrad = ctx.createLinearGradient(0, h * 0.04, 0, h);
-      const hStop = Math.max(0.25, Math.min(0.84, horizonRatio));
-      lineGrad.addColorStop(0, 'rgba(255, 180, 90, 0)');
-      lineGrad.addColorStop(Math.max(0.12, hStop * 0.52), `rgba(255, 194, 110, ${(seam.alpha * 0.55).toFixed(3)})`);
-      lineGrad.addColorStop(hStop, `rgba(255, 248, 222, ${seam.alpha})`);
-      lineGrad.addColorStop(Math.min(0.96, hStop + 0.2), `rgba(255, 128, 32, ${(seam.alpha * 0.22).toFixed(3)})`);
-      lineGrad.addColorStop(1, 'rgba(255, 128, 32, 0)');
-      ctx.fillStyle = lineGrad;
-      ctx.fillRect(seam.x - seam.width / 2, h * 0.04, seam.width, h * 0.96);
-    });
-    ctx.restore();
+  if (topoCanvas) {
+    resizeTopo();
+    drawTopo(0);
+    window.addEventListener('resize', () => {
+      resizeTopo();
+      if (reducedMotion) drawTopo(0);
+    }, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      mouseNX = window.innerWidth ? e.clientX / window.innerWidth : 0.5;
+      mouseNY = window.innerHeight ? e.clientY / window.innerHeight : 0.5;
+    }, { passive: true });
   }
 
   function loop(now) {
-    if (!heroVisible || document.hidden) {
-      rafId = null;
-      return;
+    if (window.scrollY < window.innerHeight * 1.2) {
+      drawTopo(now);
+      renderHeroSignal(now);
     }
-    paintSolarFrame(now);
-    rafId = requestAnimationFrame(loop);
+    animRaf = requestAnimationFrame(loop);
   }
 
-  resizeCanvas();
-  paintSolarFrame(0);
-
-  window.addEventListener('resize', () => {
-    resizeCanvas();
-    paintSolarFrame(performance.now());
-  }, { passive: true });
-
   if (!reducedMotion) {
-    window.addEventListener('pointermove', (e) => {
-      if (w > 0) targetPointerX = e.clientX / w;
-    }, { passive: true });
-
-    const heroObs = new IntersectionObserver((entries) => {
-      heroVisible = entries[0]?.isIntersecting ?? true;
-      if (heroVisible && !rafId && !document.hidden) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }, { threshold: 0.02 });
-    heroObs.observe(heroStage);
-
+    animRaf = requestAnimationFrame(loop);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && heroVisible && !rafId) {
-        rafId = requestAnimationFrame(loop);
+      if (document.hidden && animRaf) {
+        cancelAnimationFrame(animRaf);
+        animRaf = null;
+      } else if (!document.hidden && !animRaf) {
+        animRaf = requestAnimationFrame(loop);
       }
     });
+  }
 
-    rafId = requestAnimationFrame(loop);
+  // 7. Hall of Builds Filter & Interactive Project Detail Modal
+  const PROJECTS = {
+    emet: {
+      kicker: '01 / CyberShield Hackathon 2026 / 1st Place',
+      title: 'EMET',
+      desc: 'Vulnerability intelligence platform that merges Nmap, Nuclei, and Nikto findings into a unified model, ranks exposures by EPSS and CISA KEV risk, and generates evidence-grounded fixes via a LangChain RAG pipeline.',
+      tags: ['Python', 'LangChain', 'RAG', 'EPSS', 'CISA KEV'],
+      code: 'https://github.com/francisreubenr-rvu/Emet',
+      live: null,
+    },
+    shocktwin: {
+      kicker: '02 / SAP HackFest 2026',
+      title: 'ShockTwin',
+      desc: 'Supply-chain digital twin powered by a GraphSAGE link predictor that uncovers hidden tier-2 suppliers, simulates cascading disruption shocks, and ranks spare network capacity.',
+      tags: ['GraphSAGE', 'PyTorch', 'Python', 'Digital Twin'],
+      code: 'https://github.com/francisreubenr-rvu/ShockTwin',
+      live: null,
+    },
+    signbridge: {
+      kicker: '03 / Edge ML & Embedded Hardware',
+      title: 'SignBridge',
+      desc: 'Real-time ASL sign-language recognition achieving 94.8% held-out accuracy across 31 classes at under 50 ms inference from MediaPipe hand landmarks with sliding-window voting and a Raspberry Pi Pico + OLED output path.',
+      tags: ['MediaPipe', 'scikit-learn', 'RPi Pico', 'OLED', '<50 ms'],
+      code: 'https://github.com/francisreubenr-rvu/SignBridge',
+      live: null,
+    },
+    strings: {
+      kicker: '04 / Real-Time Audio + Vision',
+      title: 'Strings',
+      desc: 'Webcam guitar tutor combining live hand and finger tracking with FFT-chromagram chord recognition, running completely client-side inside the browser.',
+      tags: ['Next.js', 'MediaPipe', 'FFT Chromagram', 'Web Audio'],
+      code: 'https://github.com/francisreubenr-rvu/strings-guitar',
+      live: null,
+    },
+    verdict: {
+      kicker: '05 / LLM Research Agent / Live',
+      title: 'The Verdict Room',
+      desc: 'Purchase research assistant that turns a single product query into a sourced verdict: ranked options, verifiable evidence links, and a clear sponsored-versus-organic review split.',
+      tags: ['Next.js', 'Prisma', 'Groq', 'LLM Agent'],
+      code: 'https://github.com/francisreubenr-rvu/verdict-room',
+      live: 'https://verdict-room.vercel.app',
+    },
+    quorum: {
+      kicker: '06 / Multi-Agent LLM System',
+      title: 'Quorum',
+      desc: 'An advisory boardroom of AI agents that argue a decision from competing perspectives and tell you what you need to hear rather than agreeing with your prompt.',
+      tags: ['TypeScript', 'Multi-Agent', 'Decision Systems'],
+      code: 'https://github.com/francisreubenr-rvu/quorum',
+      live: null,
+    },
+    suzune: {
+      kicker: '07 / Local-First macOS Utility',
+      title: 'suzune',
+      desc: 'Local-first voice dictation for macOS. Press a key, speak, and drop clean text into any application without audio ever leaving the machine.',
+      tags: ['Rust', 'Tauri', 'macOS', 'Local-First'],
+      code: 'https://github.com/francisreubenr-rvu/suzune',
+      live: null,
+    },
+    pumps: {
+      kicker: '08 / Offline-First Full-Stack App',
+      title: 'PUMPS',
+      desc: 'Offline-first strength-training application with crash-safe workout logging, progression tracking, and a schema-validated AI coaching layer.',
+      tags: ['Next.js', 'Supabase', 'Offline-First'],
+      code: 'https://github.com/francisreubenr-rvu/pumps',
+      live: null,
+    },
+  };
+
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+  const buildCards = Array.from(document.querySelectorAll('.build-card'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      buildCards.forEach((card) => {
+        const cats = (card.dataset.category || '').split(' ');
+        card.hidden = f !== 'all' && !cats.includes(f);
+      });
+    });
+  });
+
+  const modal = document.getElementById('buildModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalKicker = document.getElementById('modalKicker');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalTags = document.getElementById('modalTags');
+  const modalActions = document.getElementById('modalActions');
+  let lastCardFocus = null;
+
+  function openProject(key, triggerEl) {
+    const p = PROJECTS[key];
+    if (!p || !modal) return;
+    lastCardFocus = triggerEl || document.activeElement;
+    modalKicker.textContent = p.kicker;
+    modalTitle.textContent = p.title;
+    modalDesc.textContent = p.desc;
+
+    modalTags.replaceChildren();
+    for (const t of p.tags) {
+      const s = document.createElement('span');
+      s.className = 'modal-tag';
+      s.textContent = t;
+      modalTags.appendChild(s);
+    }
+
+    modalActions.replaceChildren();
+    const codeLink = document.createElement('a');
+    codeLink.className = 'btn-lime';
+    codeLink.href = p.code;
+    codeLink.target = '_blank';
+    codeLink.rel = 'noreferrer';
+    codeLink.innerHTML = '<span>Inspect Code</span><span class="arrow" aria-hidden="true">-&gt;</span>';
+    modalActions.appendChild(codeLink);
+
+    if (p.live) {
+      const liveLink = document.createElement('a');
+      liveLink.className = 'btn-outline btn-outline-dark';
+      liveLink.href = p.live;
+      liveLink.target = '_blank';
+      liveLink.rel = 'noreferrer';
+      liveLink.textContent = 'Open Live Demo';
+      modalActions.appendChild(liveLink);
+    }
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeProject() {
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastCardFocus && typeof lastCardFocus.focus === 'function') {
+      lastCardFocus.focus();
+    }
+  }
+
+  buildCards.forEach((card) => {
+    card.addEventListener('click', () => openProject(card.dataset.project, card));
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeProject);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProject();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modal && modal.classList.contains('open')) closeProject();
+      else if (menuOverlay && menuOverlay.classList.contains('open')) setMenu(false);
+    }
+  });
+
+  // 8. One-click email copy with legacy fallback + SR announcement
+  const copyBtn = document.getElementById('copyEmail');
+  const copyLive = document.getElementById('copyLive');
+  if (copyBtn) {
+    const email = copyBtn.dataset.email;
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      const msg = ok ? 'Copied: ' + email : 'Email: ' + email;
+      copyBtn.textContent = ok ? 'Copied to clipboard' : email;
+      if (copyLive) copyLive.textContent = msg;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.textContent = email;
+      }, 2200);
+    });
+  }
+
+  // 9. Custom Lime Cursor Follower (desktop fine pointer only)
+  const cursorDot = document.getElementById('cursorDot');
+  if (cursorDot && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+    let cx = -100;
+    let cy = -100;
+    let tx = -100;
+    let ty = -100;
+
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      cursorDot.classList.add('visible');
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      cursorDot.classList.remove('visible');
+    });
+
+    document.querySelectorAll('[data-cursor]').forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        cursorDot.textContent = el.dataset.cursor || '';
+        cursorDot.classList.add('expanded');
+      });
+      el.addEventListener('pointerleave', () => {
+        cursorDot.textContent = '';
+        cursorDot.classList.remove('expanded');
+      });
+    });
+
+    function moveCursor() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      const offset = cursorDot.classList.contains('expanded') ? 32 : 6;
+      cursorDot.style.transform = `translate(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px)`;
+      requestAnimationFrame(moveCursor);
+    }
+    requestAnimationFrame(moveCursor);
   }
 })();
