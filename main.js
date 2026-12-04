@@ -544,6 +544,138 @@
     });
   }
 
+  // 7b. Magnetic dock: proximity magnification + active section tracking
+  const dock = document.getElementById('magneticDock');
+  if (dock) {
+    const dockShell = dock.querySelector('.dock-shell');
+    const dockItems = Array.from(dock.querySelectorAll('.dock-item'));
+    const dockSections = dockItems
+      .map((item) => document.querySelector(item.getAttribute('href')))
+      .filter(Boolean);
+    const DOCK_BASE = 46;
+    const DOCK_MAX = 1.55;
+    const DOCK_RANGE = 145;
+    const dockSprings = dockItems.map(() => ({ s: 1, v: 0 }));
+    let dockPointerX = null;
+    let dockFocusIndex = -1;
+    let dockRaf = null;
+
+    const resetDockSizes = () => {
+      dockItems.forEach((item, i) => {
+        item.style.width = '';
+        const icon = item.querySelector('.dock-icon');
+        if (icon) {
+          icon.style.width = '';
+          icon.style.height = '';
+        }
+        dockSprings[i].s = 1;
+        dockSprings[i].v = 0;
+      });
+      dockPointerX = null;
+      dockFocusIndex = -1;
+      if (dockRaf) {
+        cancelAnimationFrame(dockRaf);
+        dockRaf = null;
+      }
+    };
+
+    const dockTick = () => {
+      dockRaf = null;
+      if (window.innerWidth <= 980 || reducedMotion) {
+        resetDockSizes();
+        return;
+      }
+
+      const rects = dockItems.map((item) => item.getBoundingClientRect());
+      let moving = false;
+
+      dockItems.forEach((item, i) => {
+        const rect = rects[i];
+        const center = rect.left + rect.width / 2;
+        let target = 1;
+        if (dockPointerX !== null) {
+          const distance = Math.abs(dockPointerX - center);
+          target = 1 + (DOCK_MAX - 1) * Math.max(0, 1 - distance / DOCK_RANGE);
+        }
+        if (dockFocusIndex === i) target = DOCK_MAX;
+
+        const spring = dockSprings[i];
+        spring.v += (target - spring.s) * 0.32;
+        spring.v *= 0.62;
+        spring.s += spring.v;
+        if (Math.abs(target - spring.s) < 0.0015 && Math.abs(spring.v) < 0.0015) {
+          spring.s = target;
+          spring.v = 0;
+        } else {
+          moving = true;
+        }
+
+        const size = DOCK_BASE * spring.s;
+        item.style.width = `${size.toFixed(2)}px`;
+        const icon = item.querySelector('.dock-icon');
+        if (icon) {
+          icon.style.width = `${size.toFixed(2)}px`;
+          icon.style.height = `${size.toFixed(2)}px`;
+        }
+      });
+
+      if (moving) dockRaf = requestAnimationFrame(dockTick);
+    };
+
+    const queueDock = () => {
+      if (!dockRaf) dockRaf = requestAnimationFrame(dockTick);
+    };
+
+    if (!reducedMotion) {
+      dockShell.addEventListener('pointermove', (e) => {
+        dockPointerX = e.clientX;
+        queueDock();
+      }, { passive: true });
+      dockShell.addEventListener('pointerleave', () => {
+        dockPointerX = null;
+        queueDock();
+      }, { passive: true });
+      dockItems.forEach((item, i) => {
+        item.addEventListener('focus', () => {
+          dockFocusIndex = i;
+          queueDock();
+        });
+        item.addEventListener('blur', () => {
+          if (dockFocusIndex === i) {
+            dockFocusIndex = -1;
+            queueDock();
+          }
+        });
+      });
+      window.addEventListener('resize', resetDockSizes, { passive: true });
+    }
+
+    const syncDock = () => {
+      const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
+      const pastHero = window.scrollY > heroHeight - 160;
+      dock.classList.toggle('is-visible', pastHero);
+      if (!pastHero) return;
+
+      const probe = window.scrollY + window.innerHeight * 0.45;
+      let activeHref = '';
+      dockSections.forEach((section) => {
+        if (section.offsetTop <= probe) activeHref = `#${section.id}`;
+      });
+
+      dockItems.forEach((item) => {
+        const isActive = item.getAttribute('href') === activeHref;
+        item.classList.toggle('is-active', isActive);
+        if (isActive) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      });
+    };
+
+    window.addEventListener('scroll', syncDock, { passive: true });
+    window.addEventListener('resize', syncDock, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncDock);
+    syncDock();
+  }
+
   // 8. Subtle Magnetic Hover on Primary Lime CTAs (desktop fine pointer only)
   if (finePointer && !reducedMotion) {
     document.querySelectorAll('.btn-lime').forEach((btn) => {
