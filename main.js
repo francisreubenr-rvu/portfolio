@@ -145,6 +145,85 @@
     link.addEventListener('click', () => setMenu(false));
   });
 
+  // 5b. Kinetic typography: word-split reveals + rolling button labels
+  if (!reducedMotion) {
+    const splitTargets = document.querySelectorAll(
+      '.hero-title, .section-display, .hall-title, .footer-headline, .manifesto-statement'
+    );
+
+    const makeSplitWord = (text, index) => {
+      const word = document.createElement('span');
+      word.className = 'split-word';
+      word.style.setProperty('--w', Math.min(index, 14));
+      const inner = document.createElement('span');
+      inner.className = 'split-inner';
+      inner.textContent = text;
+      word.appendChild(inner);
+      return word;
+    };
+
+    const splitElement = (el) => {
+      if (el.dataset.splitDone) return;
+      const frag = document.createDocumentFragment();
+      let index = 0;
+
+      Array.from(el.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          node.textContent.split(/\s+/).forEach((word) => {
+            if (!word) return;
+            frag.appendChild(makeSplitWord(word, index++));
+            frag.appendChild(document.createTextNode(' '));
+          });
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === 'BR') {
+            frag.appendChild(document.createElement('br'));
+            return;
+          }
+          const word = document.createElement('span');
+          word.className = 'split-word';
+          word.style.setProperty('--w', Math.min(index++, 14));
+          const inner = document.createElement('span');
+          inner.className = 'split-inner';
+          inner.appendChild(node.cloneNode(true));
+          word.appendChild(inner);
+          frag.appendChild(word);
+          frag.appendChild(document.createTextNode(' '));
+        }
+      });
+
+      el.textContent = '';
+      el.appendChild(frag);
+      el.dataset.splitDone = 'true';
+    };
+
+    const splitObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-split-in');
+        splitObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    splitTargets.forEach(splitElement);
+    document.documentElement.classList.add('js-split');
+    splitTargets.forEach((el) => splitObserver.observe(el));
+  }
+
+  document.querySelectorAll('.btn-lime, .btn-outline, .btn-outline-dark').forEach((btn) => {
+    if (btn.dataset.rollReady) return;
+    const label = btn.querySelector('span:not(.arrow)');
+    if (!label || label.children.length) return;
+    const text = label.textContent.trim();
+    if (!text) return;
+    label.dataset.roll = text;
+    const inner = document.createElement('span');
+    inner.className = 'roll-in';
+    inner.textContent = text;
+    label.textContent = '';
+    label.appendChild(inner);
+    btn.dataset.rollReady = 'true';
+  });
+
   // 6. Orbital scene: planets carry the work capsules until scroll releases them
   const orbitButtons = Array.from(document.querySelectorAll('.mode-tab[data-orbit]'));
   const satNodes = Array.from(document.querySelectorAll('.orbit-node[data-sat]'));

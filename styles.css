@@ -722,7 +722,7 @@ button {
   font-weight: 800;
   font-size: clamp(4.8rem, 15vw, 13.5rem);
   letter-spacing: -0.05em;
-  color: rgba(245, 245, 240, 0.045);
+  color: rgba(245, 245, 240, 0.062);
   white-space: nowrap;
 }
 
@@ -1162,7 +1162,7 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  font-size: clamp(2.4rem, 4.7vw, 4.7rem);
   line-height: 0.96;
   letter-spacing: -0.035em;
   color: var(--dark-ink);
@@ -1374,10 +1374,10 @@ button {
 .manifesto-statement {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(1.85rem, 3.8vw, 3.35rem);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.2vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
   color: var(--ink);
 }
 
@@ -1437,7 +1437,7 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-size: clamp(2.8rem, 5.4vw, 5.4rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
 }
@@ -1727,16 +1727,10 @@ button {
   margin: 12px 0 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  font-size: clamp(3.4rem, 7.4vw, 7.4rem);
   line-height: 0.90;
   letter-spacing: -0.035em;
   color: var(--dark-ink);
-}
-
-.hall-title span {
-  display: block;
-  color: var(--lime);
-  font-style: italic;
 }
 
 .hall-intro {
@@ -1794,6 +1788,7 @@ button {
 
 .build-card {
   position: relative;
+  overflow: hidden;
   background: var(--dark-surface);
   border: 1px solid var(--dark-border);
   border-radius: var(--r-card);
@@ -1837,13 +1832,36 @@ button {
 }
 
 .build-art {
+  position: relative;
   flex: 1;
   display: grid;
   place-items: center;
   padding: 10px 0;
 }
 
+.build-art::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.55);
+  background: radial-gradient(circle, rgba(210, 255, 0, 0.16) 0%, rgba(210, 255, 0, 0.04) 46%, transparent 70%);
+  opacity: 0;
+  transition: opacity 520ms var(--ease-flow), transform 680ms var(--ease-flow);
+  pointer-events: none;
+}
+
+.build-card:hover .build-art::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 .build-art svg {
+  position: relative;
+  z-index: 1;
   width: 112px;
   height: 112px;
   transition: transform 640ms var(--ease-flow);
@@ -2229,7 +2247,7 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2.6rem, 5.2vw, 5.2rem);
   line-height: 0.92;
   letter-spacing: -0.035em;
   color: var(--dark-ink);
@@ -2434,6 +2452,200 @@ button {
 }
 
 /* ============================================================
+   KINETIC IMPACT TYPE + SPLIT REVEALS (OFF+BRAND / Lando DNA)
+   ============================================================ */
+.impact-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.impact-display em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  background: linear-gradient(transparent 72%, var(--lime) 72%, var(--lime) 96%, transparent 96%);
+  padding-inline: 0.05em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hall-section .impact-display em,
+.footer-panel .impact-display em {
+  color: var(--lime);
+  background: none;
+  padding-inline: 0;
+}
+
+.js-split .split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0 0.16em;
+  margin: -0.12em 0 -0.16em;
+}
+
+.js-split .split-inner {
+  display: inline-block;
+  transform: translateY(118%);
+  opacity: 0;
+  transition: transform 1050ms var(--ease-flow), opacity 760ms var(--ease-flow);
+  transition-delay: calc(min(var(--w, 0), 14) * 40ms);
+  will-change: transform, opacity;
+}
+
+.js-split .is-split-in .split-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Full-bleed lime statement strip */
+.impact-marquee {
+  background: var(--lime);
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+  padding: 16px 0 14px;
+}
+
+.impact-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: max-content;
+  animation: marqueeRoll 38s linear infinite;
+  will-change: transform;
+}
+
+.impact-marquee:hover .impact-marquee-track {
+  animation-play-state: paused;
+}
+
+.impact-marquee span {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 4.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.impact-marquee .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.impact-marquee .sep {
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+/* Rolling button labels */
+[data-roll] {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.15;
+  vertical-align: bottom;
+}
+
+[data-roll] .roll-in {
+  display: inline-block;
+  transition: transform 480ms var(--ease-flow);
+}
+
+[data-roll]::after {
+  content: attr(data-roll);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  white-space: nowrap;
+  transition: transform 480ms var(--ease-flow);
+}
+
+.btn-lime:hover [data-roll] .roll-in,
+.btn-outline:hover [data-roll] .roll-in,
+.btn-outline-dark:hover [data-roll] .roll-in {
+  transform: translateY(-130%);
+}
+
+.btn-lime:hover [data-roll]::after,
+.btn-outline:hover [data-roll]::after,
+.btn-outline-dark:hover [data-roll]::after {
+  transform: translateY(-100%);
+}
+
+/* Project cards: lime sweep across the top edge + thermal halo behind the art */
+.build-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--lime);
+  transition: width 680ms var(--ease-flow);
+}
+
+.build-card:hover::after,
+.build-card:focus-visible::after {
+  width: 100%;
+}
+
+/* Giant kinetic footer wordmark */
+.footer-wordmark {
+  border-top: 1px solid var(--dark-border);
+  padding: 18px 0 2px;
+  overflow: hidden;
+}
+
+.footer-wordmark-track {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: max-content;
+  animation: marqueeRoll 52s linear infinite;
+  will-change: transform;
+}
+
+.footer-wordmark:hover .footer-wordmark-track {
+  animation-play-state: paused;
+}
+
+.footer-wordmark span {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 6.6vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: var(--dark-ink);
+}
+
+.footer-wordmark .outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 245, 240, 0.38);
+}
+
+.footer-wordmark .sep {
+  font-family: var(--font-mono);
+  font-size: 0.34em;
+  font-weight: 500;
+  color: var(--lime);
+}
+
+/* ============================================================
    RESPONSIVE BREAKPOINTS
    ============================================================ */
 @media (max-width: 1120px) {
@@ -2565,6 +2777,9 @@ button {
   }
   .hero-title {
     font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+  .footer-headline {
+    font-size: clamp(2rem, 8.6vw, 3rem);
   }
   .btn-lime,
   .btn-outline {
