@@ -119,7 +119,7 @@
   window.addEventListener('resize', updateScrollState, { passive: true });
   updateScrollState();
 
-  // 5. Fullscreen Charcoal + Lime Menu Overlay
+  // 5. Fullscreen Navy + Cobalt Menu Overlay
   const menuOpen = document.getElementById('menuOpen');
   const menuClose = document.getElementById('menuClose');
   const menuOverlay = document.getElementById('menuOverlay');
@@ -201,6 +201,8 @@
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-split-in');
         splitObserver.unobserve(entry.target);
+        const words = entry.target.querySelectorAll('.split-word').length;
+        setTimeout(() => entry.target.classList.add('split-done'), 1200 + Math.min(words, 14) * 40);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
@@ -209,7 +211,7 @@
     splitTargets.forEach((el) => splitObserver.observe(el));
   }
 
-  document.querySelectorAll('.btn-lime, .btn-outline, .btn-outline-dark').forEach((btn) => {
+  document.querySelectorAll('.btn-accent, .btn-outline, .btn-outline-dark').forEach((btn) => {
     if (btn.dataset.rollReady) return;
     const label = btn.querySelector('span:not(.arrow)');
     if (!label || label.children.length) return;
@@ -476,7 +478,7 @@
         if (x === -20) topoCtx.moveTo(x, y);
         else topoCtx.lineTo(x, y);
       }
-      topoCtx.strokeStyle = i === 3 ? 'rgba(210, 255, 0, 0.13)' : 'rgba(245, 245, 240, 0.045)';
+      topoCtx.strokeStyle = i === 3 ? 'rgba(95, 134, 255, 0.13)' : 'rgba(238, 243, 252, 0.045)';
       topoCtx.lineWidth = i === 3 ? 1.2 : 1;
       topoCtx.stroke();
     }
@@ -676,9 +678,88 @@
     syncDock();
   }
 
-  // 8. Subtle Magnetic Hover on Primary Lime CTAs (desktop fine pointer only)
+  // 7c. Scroll-velocity marquee (Componentry scroll-based-velocity port)
+  const marquee = document.querySelector('.impact-marquee');
+  const marqueeTrack = marquee ? marquee.querySelector('.impact-marquee-track') : null;
+  if (marquee && marqueeTrack && !reducedMotion) {
+    marqueeTrack.style.animation = 'none';
+    let marqueeX = 0;
+    let marqueeHalf = 0;
+    let marqueeRaf = null;
+    let marqueeInView = false;
+    let marqueePaused = false;
+    let marqueeVelocity = 0;
+    let marqueeLastY = window.scrollY;
+    let marqueeLastT = performance.now();
+
+    const measureMarquee = () => {
+      marqueeHalf = marqueeTrack.scrollWidth / 2;
+    };
+
+    const marqueeTick = (now) => {
+      marqueeRaf = null;
+      if (!marqueeInView || document.hidden) return;
+
+      const dt = Math.min(0.05, Math.max(0.001, (now - marqueeLastT) / 1000));
+      const y = window.scrollY;
+      const rawVelocity = (y - marqueeLastY) / dt;
+      marqueeLastY = y;
+      marqueeLastT = now;
+      marqueeVelocity += (rawVelocity - marqueeVelocity) * 0.12;
+      if (Math.abs(marqueeVelocity) < 1) marqueeVelocity = 0;
+
+      const base = 70;
+      const boost = Math.max(-420, Math.min(680, marqueeVelocity * 0.38));
+      const speed = marqueePaused ? 0 : base + boost;
+      marqueeX -= speed * dt;
+
+      if (marqueeHalf > 0) {
+        while (marqueeX <= -marqueeHalf) marqueeX += marqueeHalf;
+        while (marqueeX > 0) marqueeX -= marqueeHalf;
+      }
+
+      marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(2)}px, 0, 0)`;
+      marqueeRaf = requestAnimationFrame(marqueeTick);
+    };
+
+    const startMarquee = () => {
+      if (!marqueeRaf && marqueeInView && !document.hidden) {
+        marqueeLastY = window.scrollY;
+        marqueeLastT = performance.now();
+        marqueeRaf = requestAnimationFrame(marqueeTick);
+      }
+    };
+
+    const marqueeObserver = new IntersectionObserver((entries) => {
+      marqueeInView = entries[0] ? entries[0].isIntersecting : false;
+      if (marqueeInView) startMarquee();
+      else if (marqueeRaf) {
+        cancelAnimationFrame(marqueeRaf);
+        marqueeRaf = null;
+      }
+    }, { threshold: 0 });
+    marqueeObserver.observe(marquee);
+
+    marquee.addEventListener('pointerenter', () => { marqueePaused = true; });
+    marquee.addEventListener('pointerleave', () => { marqueePaused = false; });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (marqueeRaf) {
+          cancelAnimationFrame(marqueeRaf);
+          marqueeRaf = null;
+        }
+      } else {
+        startMarquee();
+      }
+    });
+    window.addEventListener('resize', measureMarquee, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureMarquee);
+    measureMarquee();
+  }
+
+  // 8. Subtle Magnetic Hover on Primary Cobalt CTAs (desktop fine pointer only)
   if (finePointer && !reducedMotion) {
-    document.querySelectorAll('.btn-lime').forEach((btn) => {
+    document.querySelectorAll('.btn-accent').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
         const r = btn.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
@@ -842,7 +923,7 @@
 
     modalActions.replaceChildren();
     const codeLink = document.createElement('a');
-    codeLink.className = 'btn-lime';
+    codeLink.className = 'btn-accent';
     codeLink.href = p.code;
     codeLink.target = '_blank';
     codeLink.rel = 'noreferrer';
@@ -933,7 +1014,7 @@
     });
   }
 
-  // 13. Smooth Damped Lime Cursor Follower (desktop fine pointer only)
+  // 13. Smooth Damped Accent Cursor Follower (desktop fine pointer only)
   const cursorDot = document.getElementById('cursorDot');
   if (cursorDot && finePointer && !reducedMotion) {
     let cx = -100;
