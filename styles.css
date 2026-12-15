@@ -111,3 +111,16 @@ html[data-canvas-intro] :is(.rail,.hello,.nameplate,.hero-line,.sticker,.venom-w
 .build-info .card-ink.ink-1{color:#35417d;background:none;font-family:var(--mono);font-size:.94em;text-decoration:underline dotted #596ab0 1px;text-underline-offset:.21em;box-shadow:none;padding:0 .06em}
 .build-info .card-ink.ink-2{font-family:var(--hand);font-size:1.15em;font-weight:700;color:#7f3c24;background:none;box-shadow:none;text-decoration:underline wavy #a16143 1px;text-underline-offset:.19em;line-height:1}
 @media(max-width:420px){.field-proof{padding:6px 8px;min-height:50px}.field-proof dd{font-size:.88rem}.build[data-note="dialogue"] .field-proof dd,.build[data-note="split"] .field-proof dd{font-size:1.06rem}}
+
+/* Native silhouettes and on-contact feedback for the little design crew. */
+.crew-pointer{display:block;z-index:4;will-change:transform,opacity}
+.crew-pointer svg{display:block;width:23px;height:23px;filter:drop-shadow(0 1px 1px #11152a36)}
+.crew-pointer .crew-label{position:absolute;top:16px;left:15px;margin:0;padding:3px 6px 3px 11px;border-radius:4px;box-shadow:0 1px 4px #182b3c33;font-size:10px;letter-spacing:0}
+.crew-pointer .crew-label::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;position:absolute;top:7px;left:4px;opacity:.77}
+.crew-frame .canvas-guide,.crew-frame .canvas-handle{stroke:var(--guide)}
+.crew-media{border:1px dashed #9747ff80;background:repeating-linear-gradient(135deg,#9747ff16 0 1px,transparent 1px 8px),#eee8fc8c}
+.crew-cargo{position:absolute;top:0;left:0;will-change:transform,opacity}
+.crew-cargo .black-button{transform:none;display:flex;justify-content:space-between;width:100%;filter:drop-shadow(0 8px 8px #24233323)}
+.canvas-crew .canvas-click{width:18px;height:18px;box-shadow:0 0 0 3px #ffffff8a}
+.canvas-crew .canvas-frame{z-index:2}
+.canvas-crew .canvas-caret{z-index:3;width:1.5px;height:25px}

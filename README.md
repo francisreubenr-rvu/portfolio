@@ -20,6 +20,8 @@ Reduced-motion mode suppresses the gallery animation, CTA cursor latch, and smoo
 
 
 ## Live Figma Canvas Build
-A dependency-free, five-second first-visit intro in `intro.js`. UI Designer, Motion and Product cursors assemble the actual hero where viewport space permits. Motion populates the existing project cover when visible or the field-test sticker on shorter desktop displays; narrow screens omit the media beat if the cover is offscreen. No renders, images or simulated cursors are retained after handoff. Skip, Escape, starting to scroll, deep links and reduced motion take the reader directly to Field Notes. The intro does not repeat on reload within a tab session.
+A dependency-free, five-second first-visit intro in `intro.js`. UI Designer, Motion and Product cursors assemble the actual hero where viewport space permits. Motion populates the existing project cover when visible or the field-test sticker on shorter desktop displays; narrow screens place a visible hero sticker instead if the cover is offscreen. No renders, images or simulated cursors are retained after handoff. Skip, Escape, starting to scroll, deep links and reduced motion take the reader directly to Field Notes. The intro does not repeat on reload within a tab session.
 
 The build cards use color-coded evidence slips and a mix of pencil underlines, swatches, and small type treatments. The project copy and source links are unchanged.
+
+The design crew uses native-style pointer, grab, resize, and text cursors. Shared coordinates keep the navbar, resize handle, and temporary CTA attached to the worker carrying each layer.

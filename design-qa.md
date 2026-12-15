@@ -26,3 +26,6 @@ final result: passed
 
 ## Five-second cut and build-card evidence
 Reran the desktop/phone fixture against the new timeline: headline reveal, approximately five-second completed handoff, cleanup, matching settled geometry, reload guard, Skip, Escape, scroll, deep-link and reduced-motion guards passed. Inspected the updated build typography and color annotations in-browser; eight distinct proof notes rendered, Systems showed SignBridge and suzune, and the desktop page had no horizontal overflow.
+
+## Design crew revision
+Verified three task-sensitive pointers, the grab hotspot on the moving navbar, independent resize and text cursor states, and the button traveling with the Product hand. Inspected the 3.02-second desktop frame and checked the 390 px run keeps three workers and no overflow. Five-second natural completion, same settled layout, Skip/Escape, scroll, reduced-motion guard, reload and deep links still passed. Test fixtures are local only.
