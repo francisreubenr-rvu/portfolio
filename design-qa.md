@@ -23,3 +23,6 @@ Changed after inspection: widened carousel spacing and moved the selected card f
 Real-browser fixture tests passed: 840 px initial assembly, three named cursors and 12 handles when the cover is in view, mid-sequence headline reveal, natural cleanup, settled geometry equality with reload, one-play-per-tab repeat guard, Skip with focus restoration, Escape, scroll interruption, anchor navigation, and 390 px layout without overflow. A browser fixture supplied the reduced-motion preference to verify the no-intro branch. Inspected a time-frozen desktop midpoint in the browser. No fixture is shipped in the Pages artifact.
 
 final result: passed
+
+## Five-second cut and build-card evidence
+Reran the desktop/phone fixture against the new timeline: headline reveal, approximately five-second completed handoff, cleanup, matching settled geometry, reload guard, Skip, Escape, scroll, deep-link and reduced-motion guards passed. Inspected the updated build typography and color annotations in-browser; eight distinct proof notes rendered, Systems showed SignBridge and suzune, and the desktop page had no horizontal overflow.

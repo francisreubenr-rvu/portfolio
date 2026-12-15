@@ -25,6 +25,16 @@
   const frac=(t,a,b)=>clamp((t-a)/(b-a));
   const soft=(u)=>u*u*(3-2*u);
   const lerp=(a,b,u)=>a+(b-a)*u;
+  // Shared cue map: give placement, type, and artwork their own reading time.
+  const cues=[[0,0],[150,310],[650,1380],[1250,2670],[1900,4330],[2200,5000]];
+  const DUR=cues.at(-1)[1];
+  function remap(t,from,to){
+    for(let i=1;i<cues.length;i++){
+      if(t<=cues[i][from])return lerp(cues[i-1][to],cues[i][to],frac(t,cues[i-1][from],cues[i][from]));
+    }
+    return cues.at(-1)[to];
+  }
+  const clock=(cue)=>remap(cue,0,1), choreo=(elapsed)=>remap(elapsed,1,0);
   const point=(x,y)=>({x,y});
   const path=(a,b,u,arc=0)=>{u=soft(u);return point(lerp(a.x,b.x,u),lerp(a.y,b.y,u)-Math.sin(Math.PI*u)*arc)};
   const rect=(node)=>node.getBoundingClientRect();
@@ -58,7 +68,7 @@
   }
   function reveal(node,delay,duration,from,to,easing=ease){
     if(!node)return;
-    animations.push(node.animate([from,to],{duration,delay,easing,fill:'both'}));
+    animations.push(node.animate([from,to],{duration:clock(delay+duration)-clock(delay),delay:clock(delay),easing,fill:'both'}));
   }
   function run(){
     if(state.canvasIntro!=='pending'||mq.matches||location.hash||scrollY>4||document.hidden){finish();return;}
@@ -107,17 +117,18 @@
     const tap=(n,delay)=>{if(n)animations.push(n.animate([
       {opacity:0,translate:'0 20px',scale:'.92'},
       {opacity:1,translate:'0 -4px',scale:'1.018',offset:.67},
-      {opacity:1,translate:'0 0',scale:'1'}],{duration:440,delay,easing:'cubic-bezier(.28,.77,.32,1)',fill:'both'}));};
+      {opacity:1,translate:'0 0',scale:'1'}],{duration:clock(delay+440)-clock(delay),delay:clock(delay),easing:'cubic-bezier(.28,.77,.32,1)',fill:'both'}));};
     tap(button,1250);all('.sticker').forEach((n,i)=>tap(n,n===media?1250:1280+i*48));
     for(const n of [q('.hero-edge'),q('.gallery-heading'),q('.gallery-caption')])reveal(n,1440,410,{opacity:0},{opacity:1});
     all('.plate').forEach((n,i)=>reveal(n,n===plate?(coverInView?1250:1590):1480+(i%4)*30,350,{opacity:0},{opacity:n.style.getPropertyValue('--op')||1}));
     const t0=performance.now();
     try{sessionStorage.setItem(key,'1')}catch(_){}
-    deadline=setTimeout(finish,2350);
+    deadline=setTimeout(finish,DUR+160);
     function tick(now){
       if(completed)return;
-      const t=now-t0;
-      if(t>=2200){finish();return;}
+      const elapsed=now-t0;
+      if(elapsed>=DUR){finish();return;}
+      const t=choreo(elapsed);
       try{
         const end=colorVanish(t,1860,2200);
         let b=t<555?path(blueStart,point(navTip.x,navTip.y-55),frac(t,85,325),25):
