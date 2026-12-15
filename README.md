@@ -25,3 +25,5 @@ A dependency-free, five-second first-visit intro in `intro.js`. UI Designer, Mot
 The build cards use color-coded evidence slips and a mix of pencil underlines, swatches, and small type treatments. The project copy and source links are unchanged.
 
 The design crew uses native-style pointer, grab, resize, and text cursors. Shared coordinates keep the navbar, resize handle, and temporary CTA attached to the worker carrying each layer.
+
+Use **Replay intro** in the hero or open `?replay=1`. Explicit playback works after the intro has already been seen, waits for a hidden tab to become visible, and remains an opt-in for reduced-motion visitors. Automatic playback still respects the ordinary skip rules.

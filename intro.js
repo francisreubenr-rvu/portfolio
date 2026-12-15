@@ -1,6 +1,7 @@
 (() => {
   const root=document.documentElement, state=root.dataset;
-  if(state.canvasIntro!=='pending')return;
+  if(state.canvasIntro!=='pending'&&state.canvasIntro!=='armed')return;
+  const manual=Object.hasOwn(state,'canvasManual');
   const key='fieldNotesCanvasSeen', q=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll(s)];
   const mq=matchMedia('(prefers-reduced-motion: reduce)');
   let stage, skip, raf=0, watchdog=0, ended=false;
@@ -26,6 +27,7 @@
     ended=true;
     const focus=document.activeElement===skip||(e?.type==='click'&&e.currentTarget===skip);
     delete state.canvasIntro;
+    delete state.canvasManual;
     cancelAnimationFrame(raf);clearTimeout(watchdog);
     for(const [n,k,v,p] of altered){if(v)n.style.setProperty(k,v,p);else n.style.removeProperty(k);}
     for(const cleanup of remove)cleanup();
@@ -82,7 +84,14 @@
     dst.append(span);return {dst,span};
   }
   function start(){
-    if(state.canvasIntro!=='pending'||mq.matches||document.hidden||location.hash||scrollY>4){end();return;}
+    if((state.canvasIntro!=='pending'&&state.canvasIntro!=='armed')||document.hidden||(!manual&&(mq.matches||location.hash||scrollY>4))){end();return;}
+    if(manual){
+      const url=new URL(location.href);
+      url.searchParams.delete('replay');
+      if(url.hash)url.hash='';
+      try{history.replaceState(history.state,'',url)}catch(_){}
+      if(scrollY>4)window.scrollTo({top:0,behavior:'instant'});
+    }
     const nav=q('.rail'), name=q('.nameplate'), title=q('#name'), line=q('.hero-line'), button=q('.venom-wrap'), link=q('.venom-cta');
     if(!nav||!name||!title||!line||!button||!link){end();return;}
     state.canvasIntro='active';state.canvasDidRun='';
@@ -101,10 +110,11 @@
     listen(skip,'click',end);
     listen(window,'keydown',e=>{if(e.key==='Escape')end(e)});
     listen(window,'focusin',e=>{if(e.target!==skip)end(e)});
-    listen(window,'scroll',end,{passive:true,once:true});listen(window,'wheel',end,{passive:true,once:true});
+    const mountedScroll=window.scrollY;
+    listen(window,'scroll',()=>{if(Math.abs(window.scrollY-mountedScroll)>4)end()},{passive:true});listen(window,'wheel',end,{passive:true,once:true});
     listen(window,'touchmove',end,{passive:true,once:true});listen(window,'hashchange',end);
     listen(window,'pagehide',end);listen(window,'resize',end);listen(document,'visibilitychange',()=>{if(document.hidden)end();});
-    listen(mq,'change',e=>{if(e.matches)end()});
+    listen(mq,'change',e=>{if(e.matches&&!manual)end()});
     const f1=frame('#0d99ff'),f2=frame('#9747ff'),f3=frame('#14ae5c');
     const ghost=layer('canvas-ghost crew-media');
     const caret=layer('canvas-caret');
@@ -189,5 +199,9 @@
     }
     draw(begin);
   }
-  try{requestAnimationFrame(()=>{try{start()}catch(_){end()}})}catch(_){end()}
+  const queue=()=>{try{requestAnimationFrame(()=>{try{start()}catch(_){end()}})}catch(_){end()}};
+  if(manual&&document.hidden){
+    const onVisible=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',onVisible);queue();}};
+    listen(document,'visibilitychange',onVisible);
+  }else queue();
 })();

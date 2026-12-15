@@ -29,3 +29,6 @@ Reran the desktop/phone fixture against the new timeline: headline reveal, appro
 
 ## Design crew revision
 Verified three task-sensitive pointers, the grab hotspot on the moving navbar, independent resize and text cursor states, and the button traveling with the Product hand. Inspected the 3.02-second desktop frame and checked the 390 px run keeps three workers and no overflow. Five-second natural completion, same settled layout, Skip/Escape, scroll, reduced-motion guard, reload and deep links still passed. Test fixtures are local only.
+
+## Replay access
+Verified a returning tab can click Replay intro despite the once-per-tab flag, the query is consumed, and Skip still works. Tested 390 px, ordinary reduced-motion bypass, and explicit playback with reduced motion simulated. Test fixtures remain excluded from deployment.

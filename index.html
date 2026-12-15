@@ -9,20 +9,25 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script>
 (() => {
-  try {
-    if (location.hash || !matchMedia('(prefers-reduced-motion: no-preference)').matches ||
-        typeof Element.prototype.animate !== 'function' || document.visibilityState !== 'visible' ||
-        performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
-        sessionStorage.getItem('fieldNotesCanvasSeen')) return;
-    document.documentElement.dataset.canvasIntro = 'pending';
-    setTimeout(() => {
-      if (document.documentElement.dataset.canvasIntro === 'pending') delete document.documentElement.dataset.canvasIntro;
-    }, 1600);
-  } catch (_) {}
+  const settings=document.documentElement.dataset;
+  const explicit=new URLSearchParams(location.search).get('replay')==='1';
+  if(typeof Element.prototype.animate!=='function')return;
+  if(!explicit){
+    try {
+      if(location.hash||!matchMedia('(prefers-reduced-motion: no-preference)').matches||
+          document.visibilityState!=='visible'||
+          performance.getEntriesByType('navigation')[0]?.type==='back_forward'||
+          sessionStorage.getItem('fieldNotesCanvasSeen'))return;
+    } catch (_) {return;}
+  } else settings.canvasManual='';
+  settings.canvasIntro=explicit?'armed':'pending';
+  if(!explicit)setTimeout(()=>{
+    if(settings.canvasIntro==='pending')delete settings.canvasIntro;
+  },1600);
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700;800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=field-notes-crew" rel="stylesheet"/><script defer="" src="main.js"></script><script defer="" src="intro.js?v=field-notes-crew"></script>
+<link href="styles.css?v=field-notes-replay" rel="stylesheet"/><script defer="" src="main.js"></script><script defer="" src="intro.js?v=field-notes-replay"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a><span aria-hidden="true" class="progress"></span>
@@ -39,7 +44,7 @@
 <p class="hero-line">I build <strong class="ink-systems">systems</strong> and test where they <em class="ink-break">break</em>.</p>
 <span class="venom-wrap"><svg aria-hidden="true" class="venom-thread" focusable="false" xmlns="http://www.w3.org/2000/svg"><path></path><path></path><path></path></svg><a class="black-button venom-cta" href="#work">Explore the work <span aria-hidden="true">↓</span></a></span>
 </div>
-<div class="hero-edge mono"><span>BANGALORE, INDIA</span><span>SCROLL TO OPEN THE FILES ↓</span></div>
+<div class="hero-edge mono"><span>BANGALORE, INDIA</span><a class="replay-intro" href="?replay=1">Replay intro <span aria-hidden="true">↻</span></a><span class="hero-scroll-note">SCROLL TO OPEN THE FILES ↓</span></div>
 </section>
 <section aria-describedby="gallery-description" aria-labelledby="gallery-title" class="gallery" id="work">
 <div class="gallery-pin"><div class="gallery-heading"><p class="mono badge">01 / THE WORK INDEX</p><h2 id="gallery-title">Work in motion<span>.</span></h2><p id="gallery-description">From noisy networks to software that runs on your own device.</p></div><div aria-label="Selected work" class="gallery-stage">
