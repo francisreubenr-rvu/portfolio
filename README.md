@@ -20,10 +20,11 @@ Reduced-motion mode suppresses the gallery animation, CTA cursor latch, and smoo
 
 
 ## Live Figma Canvas Build
-A dependency-free, five-second first-visit intro in `intro.js`. UI Designer, Motion and Product cursors assemble the actual hero where viewport space permits. Motion populates the existing project cover when visible or the field-test sticker on shorter desktop displays; narrow screens place a visible hero sticker instead if the cover is offscreen. No renders, images or simulated cursors are retained after handoff. Skip, Escape, starting to scroll, deep links and reduced motion take the reader directly to Field Notes. The intro does not repeat on reload within a tab session.
+A dependency-free, five-second page-load intro in `intro.js`. UI Designer, Motion and Product cursors assemble the actual hero where viewport space permits. Motion populates the existing project cover when visible or the field-test sticker on shorter desktop displays; narrow screens place a visible hero sticker instead if the cover is offscreen. No renders, images or simulated cursors are retained after handoff. Skip, Escape, starting to scroll, deep links and reduced motion take the reader directly to Field Notes. The intro plays again on each refresh of the home page.
 
 The build cards use color-coded evidence slips and a mix of pencil underlines, swatches, and small type treatments. The project copy and source links are unchanged.
 
 The design crew uses native-style pointer, grab, resize, and text cursors. Shared coordinates keep the navbar, resize handle, and temporary CTA attached to the worker carrying each layer.
 
-Use **Replay intro** in the hero or open `?replay=1`. Explicit playback works after the intro has already been seen, waits for a hidden tab to become visible, and remains an opt-in for reduced-motion visitors. Automatic playback still respects the ordinary skip rules.
+
+The home page runs the five-second intro on each refresh, with Skip, deep links and reduced-motion safeguards. The Explore CTA draws out a glossy liquid neck and fine strands, coats the nearby pointer with ink, then snaps and drips after a hold and release. See the [Aleksei Budilov reference](https://in.pinterest.com/pin/581316264460232807/). Touch and reduced motion keep a normal stable click target.

@@ -32,3 +32,6 @@ Verified three task-sensitive pointers, the grab hotspot on the moving navbar, i
 
 ## Replay access
 Verified a returning tab can click Replay intro despite the once-per-tab flag, the query is consumed, and Skip still works. Tested 390 px, ordinary reduced-motion bypass, and explicit playback with reduced motion simulated. Test fixtures remain excluded from deployment.
+
+## Reference-matched Venom and refresh playback
+The final hover is based on Aleksei Budilov’s supplied “Black Liquid Tendrils on Hover” video. Kept the effect local to the hero button: glossy black, directional neck and fine strands, capture that coats the cursor, contraction on hold, and a short snap with drips on release. Local browser checks covered reach, distinct strands, capture, hold, release, return of the native cursor, page width, and functioning CTA. The homepage now restarts the five-second intro on actual refresh in the same tab. Verified absence of Replay, plus Skip, Escape and deep-link behavior. No local test fixture is included in the deploy.
