@@ -1,566 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Francis Reuben R | Researcher and Systems Builder</title>
-<meta name="description" content="Francis Reuben R: undergraduate researcher in learned communication, edge ML, IoT digital twins, and tabular generative models at RV University, Bengaluru.">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23111111'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-style='italic' font-weight='900' font-size='26' fill='%23FF4B1F'%3EFR%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/francis-hero.webp" type="image/webp">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Francis Reuben R · Field Notes</title>
+<meta content="Francis Reuben R, undergraduate researcher and systems builder at RV University, Bengaluru. Research, selected builds, and field notes." name="description"/>
+<meta content="#edeae1" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<script>
+(() => {
+  try {
+    if (location.hash || !matchMedia('(prefers-reduced-motion: no-preference)').matches ||
+        typeof Element.prototype.animate !== 'function' || document.visibilityState !== 'visible' ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
+        sessionStorage.getItem('fieldNotesCanvasSeen')) return;
+    document.documentElement.dataset.canvasIntro = 'pending';
+    setTimeout(() => {
+      if (document.documentElement.dataset.canvasIntro === 'pending') delete document.documentElement.dataset.canvasIntro;
+    }, 1600);
+  } catch (_) {}
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700;800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><script defer="" src="main.js"></script><script defer="" src="intro.js"></script>
 </head>
 <body>
-<div>
-<div class="loader" aria-hidden="true"><span class="fm"><img src="assets/francis-hero.webp" alt=""></span></div>
-<div class="rail" aria-hidden="true"></div>
-
-<header class="top">
-  <a class="brand" href="#top" aria-label="Francis Reuben R, home">
-    <span class="fm" aria-hidden="true"><img src="assets/francis-hero.webp" alt=""></span>
-    <span><b>Francis Reuben R</b><small>RV University / Bengaluru</small></span>
-  </a>
-  <nav class="nav" aria-label="Primary">
-    
-      <a class="hv" href="#manifesto" aria-label="Manifesto"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">M</span><span class="e" style="--i:0">M</span></span><span class="l"><span class="f" style="--i:1">a</span><span class="e" style="--i:1">a</span></span><span class="l"><span class="f" style="--i:2">n</span><span class="e" style="--i:2">n</span></span><span class="l"><span class="f" style="--i:3">i</span><span class="e" style="--i:3">i</span></span><span class="l"><span class="f" style="--i:4">f</span><span class="e" style="--i:4">f</span></span><span class="l"><span class="f" style="--i:5">e</span><span class="e" style="--i:5">e</span></span><span class="l"><span class="f" style="--i:6">s</span><span class="e" style="--i:6">s</span></span><span class="l"><span class="f" style="--i:7">t</span><span class="e" style="--i:7">t</span></span><span class="l"><span class="f" style="--i:8">o</span><span class="e" style="--i:8">o</span></span></span></a>
-    
-      <a class="hv" href="#research" aria-label="Research"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">R</span><span class="e" style="--i:0">R</span></span><span class="l"><span class="f" style="--i:1">e</span><span class="e" style="--i:1">e</span></span><span class="l"><span class="f" style="--i:2">s</span><span class="e" style="--i:2">s</span></span><span class="l"><span class="f" style="--i:3">e</span><span class="e" style="--i:3">e</span></span><span class="l"><span class="f" style="--i:4">a</span><span class="e" style="--i:4">a</span></span><span class="l"><span class="f" style="--i:5">r</span><span class="e" style="--i:5">r</span></span><span class="l"><span class="f" style="--i:6">c</span><span class="e" style="--i:6">c</span></span><span class="l"><span class="f" style="--i:7">h</span><span class="e" style="--i:7">h</span></span></span></a>
-    
-      <a class="hv" href="#builds" aria-label="Builds"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">B</span><span class="e" style="--i:0">B</span></span><span class="l"><span class="f" style="--i:1">u</span><span class="e" style="--i:1">u</span></span><span class="l"><span class="f" style="--i:2">i</span><span class="e" style="--i:2">i</span></span><span class="l"><span class="f" style="--i:3">l</span><span class="e" style="--i:3">l</span></span><span class="l"><span class="f" style="--i:4">d</span><span class="e" style="--i:4">d</span></span><span class="l"><span class="f" style="--i:5">s</span><span class="e" style="--i:5">s</span></span></span></a>
-    
-      <a class="hv" href="#credentials" aria-label="Credentials"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">C</span><span class="e" style="--i:0">C</span></span><span class="l"><span class="f" style="--i:1">r</span><span class="e" style="--i:1">r</span></span><span class="l"><span class="f" style="--i:2">e</span><span class="e" style="--i:2">e</span></span><span class="l"><span class="f" style="--i:3">d</span><span class="e" style="--i:3">d</span></span><span class="l"><span class="f" style="--i:4">e</span><span class="e" style="--i:4">e</span></span><span class="l"><span class="f" style="--i:5">n</span><span class="e" style="--i:5">n</span></span><span class="l"><span class="f" style="--i:6">t</span><span class="e" style="--i:6">t</span></span><span class="l"><span class="f" style="--i:7">i</span><span class="e" style="--i:7">i</span></span><span class="l"><span class="f" style="--i:8">a</span><span class="e" style="--i:8">a</span></span><span class="l"><span class="f" style="--i:9">l</span><span class="e" style="--i:9">l</span></span><span class="l"><span class="f" style="--i:10">s</span><span class="e" style="--i:10">s</span></span></span></a>
-    
-      <a class="hv" href="#contact" aria-label="Contact"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">C</span><span class="e" style="--i:0">C</span></span><span class="l"><span class="f" style="--i:1">o</span><span class="e" style="--i:1">o</span></span><span class="l"><span class="f" style="--i:2">n</span><span class="e" style="--i:2">n</span></span><span class="l"><span class="f" style="--i:3">t</span><span class="e" style="--i:3">t</span></span><span class="l"><span class="f" style="--i:4">a</span><span class="e" style="--i:4">a</span></span><span class="l"><span class="f" style="--i:5">c</span><span class="e" style="--i:5">c</span></span><span class="l"><span class="f" style="--i:6">t</span><span class="e" style="--i:6">t</span></span></span></a>
-    
-  </nav>
-  <a class="btn hv" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer" aria-label="Get in touch"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">G</span><span class="e" style="--i:0">G</span></span><span class="l"><span class="f" style="--i:1">e</span><span class="e" style="--i:1">e</span></span><span class="l"><span class="f" style="--i:2">t</span><span class="e" style="--i:2">t</span></span><span class="l"><span class="f" style="--i:3"> </span><span class="e" style="--i:3"> </span></span><span class="l"><span class="f" style="--i:4">i</span><span class="e" style="--i:4">i</span></span><span class="l"><span class="f" style="--i:5">n</span><span class="e" style="--i:5">n</span></span><span class="l"><span class="f" style="--i:6"> </span><span class="e" style="--i:6"> </span></span><span class="l"><span class="f" style="--i:7">t</span><span class="e" style="--i:7">t</span></span><span class="l"><span class="f" style="--i:8">o</span><span class="e" style="--i:8">o</span></span><span class="l"><span class="f" style="--i:9">u</span><span class="e" style="--i:9">u</span></span><span class="l"><span class="f" style="--i:10">c</span><span class="e" style="--i:10">c</span></span><span class="l"><span class="f" style="--i:11">h</span><span class="e" style="--i:11">h</span></span></span></a>
-</header>
-
-<nav class="dock" aria-label="Quick section navigation">
-  <a class="dk" href="#top" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><em>Home</em></a>
-  <a class="dk" href="#manifesto" aria-label="Manifesto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><em>Manifesto</em></a>
-  <a class="dk" href="#research" aria-label="Research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg><em>Research</em></a>
-  <a class="dk" href="#builds" aria-label="Hall of Builds, 8 projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><b>8</b><em>Builds</em></a>
-  <a class="dk" href="#credentials" aria-label="Credentials"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg><em>Credentials</em></a>
-  <a class="dk" href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><em>Contact</em></a>
-</nav>
-
-<a class="skip" href="#manifesto">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a><span aria-hidden="true" class="progress"></span>
+<div class="notebook" id="top">
+<header class="rail"><a class="brand" href="#top">FR<span>.</span><small>FIELD NOTES</small></a>
+<nav aria-label="Main navigation"><a href="#top">Home</a><a href="#research">Research</a><a href="#builds">Builds</a><a href="#manifesto">About</a></nav>
+<a class="rail-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a></header>
 <main>
-<!-- HERO: pinned scroll story -->
-<section id="top" class="hs">
-  <div class="stick">
-    <figure class="portrait"><div class="zoom"><img src="assets/francis-hero.webp" alt="Francis Reuben R speaking at the podium at RV University" width="1572" height="1920"></div></figure>
-    <p class="eb"><span class="dot" aria-hidden="true"></span><span>Undergraduate researcher / RV University</span></p>
-    <div class="chap">
-      
-        <article class="ch on">
-          <div class="tag">01 / 04 / Learned communication</div>
-          <div class="met">+2.3 dB</div>
-          <h2>R-PAST Deep JSCC</h2>
-          <p>24.53 dB at 50% symbol loss over a routed UDP network.</p>
-          <a class="go" href="#research-rpast">Read the work</a>
-        </article>
-      
-        <article class="ch ">
-          <div class="tag">02 / 04 / IEEE-format paper</div>
-          <div class="met">+20.7% AP</div>
-          <h2>Tabular Diffusion</h2>
-          <p>Over direct VAE sampling on 29,965 UCI credit-card records.</p>
-          <a class="go" href="#research-diffusion">Read the work</a>
-        </article>
-      
-        <article class="ch ">
-          <div class="tag">03 / 04 / IoT digital twin</div>
-          <div class="met">ESP32 RC</div>
-          <h2>Battery Anomaly Chamber</h2>
-          <p>Thevenin twin with live MQTT cell telemetry.</p>
-          <a class="go" href="#research-battery">Read the work</a>
-        </article>
-      
-        <article class="ch ">
-          <div class="tag">04 / 04 / ISRO SIH26171</div>
-          <div class="met">On-device</div>
-          <h2>DRISHTI Browser Vision</h2>
-          <p>Local perception so page contents never leave the machine.</p>
-          <a class="go" href="#research-drishti">Read the work</a>
-        </article>
-      
-      <div class="segs" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
-    </div>
-    <h1 class="name o" aria-label="Francis Reuben R"><span class="ln"><span aria-hidden="true">Francis</span></span><span class="ln"><span aria-hidden="true">Reuben R.</span></span></h1>
-    <p class="name f" aria-hidden="true"><span class="ln"><span>Francis</span></span><span class="ln"><span>Reuben R.</span></span></p>
-    <div class="hint" aria-hidden="true"><span>Scroll</span><i></i></div>
-  </div>
-</section>
+<section aria-labelledby="name" class="hero">
 
-<!-- VELOCITY STRIPE -->
-<div class="stripe" aria-hidden="true">
-  <div class="vwrap"><div class="vel" data-base="6"><span class="m ">Learned communication</span><span class="m o">Edge ML</span><span class="m ">Physics digital twins</span><span class="m o">Tabular synthesis</span><span class="m ">Honest benchmarks</span><span class="m o">On-device vision</span><span class="m ">Learned communication</span><span class="m o">Edge ML</span><span class="m ">Physics digital twins</span><span class="m o">Tabular synthesis</span><span class="m ">Honest benchmarks</span><span class="m o">On-device vision</span></div></div>
+<div class="hero-lockup">
+<p class="scribble hello">Hey, I’m</p>
+<div class="nameplate"><h1 aria-label="Francis Reuben R" id="name"><span>FRANCIS</span><span>REUBEN R.</span></h1><span class="name-foot mono">UNDERGRADUATE RESEARCHER / SYSTEMS BUILDER</span></div>
+<span aria-hidden="true" class="sticker sticker-a">FIELD TESTED?</span><span aria-hidden="true" class="sticker sticker-b">EDGE ML</span><span aria-hidden="true" class="sticker sticker-c">RESEARCH</span><span aria-hidden="true" class="sticker sticker-d">BUILD LOG 01</span>
+<p class="hero-line">I build <strong class="ink-systems">systems</strong> and test where they <em class="ink-break">break</em>.</p>
+<span class="venom-wrap"><svg aria-hidden="true" class="venom-thread" focusable="false" xmlns="http://www.w3.org/2000/svg"><path></path><path></path><path></path></svg><a class="black-button venom-cta" href="#work">Explore the work <span aria-hidden="true">↓</span></a></span>
 </div>
-
-<!-- MANIFESTO -->
-<section id="manifesto" class="man">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--sigd)"><i></i><span>01 / Message from Francis</span></div>
-    <p class="big">
-      
-        <span class="kw" style="--i:0">
-          Start
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:1">
-          from
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:2">
-          a
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:3">
-          problem
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:4">
-          someone
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:5">
-          actually
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:6">
-          has.
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:7">
-          Ship
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:8">
-          an
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:9">
-          early
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:10">
-          build
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:11">
-          over
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:12">
-          
-          <span class="ann">noisy channels<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 40 C 10 10, 120 2, 200 6 C 290 10, 296 60, 200 72 C 110 82, 6 66, 24 30"/></svg></span>
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:13">
-          ,
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:14">
-          stress
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:15">
-          it
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:16">
-          on
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:17">
-          
-          
-          <span class="ann u">small hardware<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 60 4, 140 16, 220 8 S 290 10 296 8"/></svg></span>
-          
-        </span>
-      
-        <span class="kw" style="--i:18">
-          ,
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:19">
-          evaluate
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:20">
-          every
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:21">
-          generator
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:22">
-          
-          
-          
-          <span class="ann u">honestly<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 10 Q 28 2 52 10 T 100 10 T 148 10 T 196 10 T 244 10 T 296 10"/></svg></span>
-        </span>
-      
-        <span class="kw" style="--i:23">
-          ,
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:24">
-          and
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:25">
-          rebuild
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:26">
-          until
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:27">
-          it
-          
-          
-          
-        </span>
-      
-        <span class="kw" style="--i:28">
-          holds.
-          
-          
-          
-        </span>
-      
-    </p>
-    <div class="about rv">
-      <p>Undergraduate researcher in Semester 3 of B.Tech CSE (Data Science) at RV University, Bengaluru (2025-2029; ISC XII 97.0%, ICSE X 96.4%). Currently Technical Lead at ChipTech and active across learned communication, physics-based IoT digital twins, and tabular synthesis.</p>
-      <div class="chips"><span class="chip">Deep JSCC</span><span class="chip">Semantic Communication</span><span class="chip">Edge ML</span><span class="chip">Diffusion Models</span><span class="chip">Tabular Synthesis</span><span class="chip">Physics Digital Twins</span></div>
-    </div>
-  </div>
+<div class="hero-edge mono"><span>BANGALORE, INDIA</span><span>SCROLL TO OPEN THE FILES ↓</span></div>
 </section>
+<section aria-describedby="gallery-description" aria-labelledby="gallery-title" class="gallery" id="work">
 
-<!-- RESEARCH -->
-<section id="research" class="res sec-in">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--sig)"><i></i><span>02 / Research experience</span></div>
-    <h2 class="h2" aria-label="Signals, noise and honest benchmarks."><span class="wd " style="--i:0" aria-hidden="true"><span class="rl">S</span><span class="rl">i</span><span class="rl">g</span><span class="rl">n</span><span class="rl">a</span><span class="rl">l</span><span class="rl">s</span><span class="rl">,</span></span><span class="wd " style="--i:1" aria-hidden="true"><span class="rl">n</span><span class="rl">o</span><span class="rl">i</span><span class="rl">s</span><span class="rl">e</span></span><span class="wd " style="--i:2" aria-hidden="true"><span class="rl">a</span><span class="rl">n</span><span class="rl">d</span></span><span class="wd em" style="--i:3" aria-hidden="true"><span class="rl">h</span><span class="rl">o</span><span class="rl">n</span><span class="rl">e</span><span class="rl">s</span><span class="rl">t</span></span><span class="wd " style="--i:4" aria-hidden="true"><span class="rl">b</span><span class="rl">e</span><span class="rl">n</span><span class="rl">c</span><span class="rl">h</span><span class="rl">m</span><span class="rl">a</span><span class="rl">r</span><span class="rl">k</span><span class="rl">s</span><span class="rl">.</span></span></h2>
 
-    
-      <article class="paper" id="research-rpast">
-        <div class="bench rv">
-          <div class="t"><span>Channel stress benchmarks</span><span>CIFAR-10 / KODAK / UDP</span></div>
-          
-            <div class="bar hl"><div class="l"><span>R-PAST Deep JSCC at 50% symbols dropped</span><b>24.53 dB</b></div><div class="tk"><div class="fl" style="--w:94%"></div></div></div>
-          
-            <div class="bar "><div class="l"><span>MSE baseline at 50% symbols dropped</span><b>15.06 dB</b></div><div class="tk"><div class="fl" style="--w:58%"></div></div></div>
-          
-            <div class="bar hl"><div class="l"><span>R-PAST at 20% UDP packet loss</span><b>25.96 dB</b></div><div class="tk"><div class="fl" style="--w:99%"></div></div></div>
-          
-            <div class="bar "><div class="l"><span>JPEG with ideal channel code at 20% loss</span><b>14.20 dB</b></div><div class="tk"><div class="fl" style="--w:54%"></div></div></div>
-          
-            <div class="bar hl"><div class="l"><span>R-PAST at -5 dB SNR</span><b>19.33 dB</b></div><div class="tk"><div class="fl" style="--w:74%"></div></div></div>
-          
-            <div class="bar "><div class="l"><span>JPEG at -5 dB SNR</span><b>14.36 dB</b></div><div class="tk"><div class="fl" style="--w:55%"></div></div></div>
-          
-        </div>
-        <div class="rv">
-          <div class="meta"><span>Computer Networks / 2026</span><span>Advisor: Prof. Lokesh J K</span><span>Team of 4</span></div>
-          <h3>R-PAST: Region-Priority Adaptive Semantic Transmission for Images</h3>
-          <p>Designed a region-priority channel-symbol allocator inside a Deep JSCC codec (1,024 symbols per image) and deployed it as a live UDP service across a routed two-subnet network.</p>
-          <p>Improved region-of-interest quality by +2.3 dB PSNR (25.37 to 27.66 dB) at equal bandwidth by concentrating a fixed symbol budget on user-selected regions.</p><p>Kept 24.53 dB with half the symbols dropped, where the MSE baseline collapsed to 15.06 dB, by training with random budgets, allocation modes, and AWGN SNR (0 to 20 dB).</p><p>Eliminated the digital cliff effect: outperformed JPEG with an ideal channel code at -5 dB SNR (19.33 vs 14.36 dB) and 20% UDP packet loss (25.96 vs 14.20 dB).</p><p>Generalised zero-shot to full-resolution Kodak images (26.95 to 32.79 dB, 0 to 20 dB SNR) via a fully convolutional encoder-decoder.</p>
-        </div>
-      </article>
-    
-      <article class="paper" id="research-diffusion">
-        <div class="bench rv">
-          <div class="t"><span>Frozen leak-free protocol</span><span>29,965 UCI records</span></div>
-          
-            <div class="bar "><div class="l"><span>Gaussian copula, TSTR average precision</span><b>0.491</b></div><div class="tk"><div class="fl" style="--w:98%"></div></div></div>
-          
-            <div class="bar hl"><div class="l"><span>Latent diffusion (60-step), TSTR AP</span><b>0.430</b></div><div class="tk"><div class="fl" style="--w:86%"></div></div></div>
-          
-            <div class="bar "><div class="l"><span>Direct VAE sampling, TSTR AP</span><b>0.356</b></div><div class="tk"><div class="fl" style="--w:71%"></div></div></div>
-          
-            <div class="bar hl"><div class="l"><span>Latent diffusion, Spearman MAE (lower is better)</span><b>0.032</b></div><div class="tk"><div class="fl" style="--w:64%"></div></div></div>
-          
-            <div class="bar "><div class="l"><span>Gaussian copula, Spearman MAE</span><b>0.042</b></div><div class="tk"><div class="fl" style="--w:84%"></div></div></div>
-          
-        </div>
-        <div class="rv">
-          <div class="meta"><span>IEEE-format paper / 2026</span><span>Advisor: Dr. Karthikeyan Periyasami</span><span>Team of 4</span></div>
-          <h3>Latent Diffusion for Synthetic Credit-Card Client Data</h3>
-          <p>Evaluated mixed-type tabular generation on 29,965 deduplicated UCI credit-card client records under a strict leak-free, frozen evaluation protocol.</p>
-          <p>Raised train-on-synthetic, test-on-real Average Precision by 20.7% (0.356 to 0.430) over direct VAE sampling by adding a 60-step cosine-schedule denoiser in a 12-D latent space.</p><p>Achieved the lowest correlation error of four generators (Spearman MAE 0.032 vs 0.042 for a Gaussian copula).</p><p>Documented trade-offs transparently without cherry-picking metrics: the copula still wins on AP (0.491).</p>
-        </div>
-      </article>
-    
 
-    <div class="ongoing">
-      
-        <article class="og rv" id="research-battery">
-          <div class="meta"><span>IoT research / paper in prep</span><span>2026 - present</span><span>Advisor: Dr. Sheela S</span></div>
-          <h4>Battery Anomaly Simulator: IoT Environmental Test Chamber</h4>
-          <p>Building a low-cost chamber that stresses Li-ion cells under adjustable temperature, humidity, and gas exposure with ESP32 control and live cell telemetry over MQTT. A temperature-dependent Thevenin (RC) digital twin flags anomalies through the gap between predicted and measured voltage.</p>
-        </article>
-      
-        <article class="og rv" id="research-drishti">
-          <div class="meta"><span>Smart India Hackathon 2026</span><span>ISRO SIH26171</span><span>Team of 6</span></div>
-          <h4>DRISHTI: On-Device Perception for Browser Agents</h4>
-          <p>Building on-device visual perception that lets lightweight browser agents read and navigate web pages locally without sensitive page contents ever leaving the user’s machine.</p>
-        </article>
-      
-    </div>
-    <div class="note rv"><small>Note / Engineering voice</small>"The debate habit is the reason my READMEs argue a position and my pull requests come with reasons."</div>
-  </div>
+
+<div class="gallery-pin"><div class="gallery-heading"><p class="mono badge">01 / THE WORK INDEX</p><h2 id="gallery-title">Work in motion<span>.</span></h2><p id="gallery-description">From noisy networks to software that runs on your own device.</p></div><div aria-label="Selected work" class="gallery-stage">
+<div class="gallery-planes"><a aria-label="Open R-PAST" class="plate" data-card="0" href="#research-rpast"><div aria-hidden="true" class="poster ultra"><span class="poster-index">FR / R01</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>R-PAST</strong><span class="poster-foot">SEMANTIC IMAGE TRANSMISSION</span></div></a><a aria-label="Open DIFFUSION" class="plate" data-card="1" href="#research-diffusion"><div aria-hidden="true" class="poster sun"><span class="poster-index">FR / R02</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>DIFFUSION</strong><span class="poster-foot">TABULAR SYNTHESIS</span></div></a><a aria-label="Open BATTERY LAB" class="plate" data-card="2" href="#research-battery"><div aria-hidden="true" class="poster mint"><span class="poster-index">FR / R03</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>BATTERY LAB</strong><span class="poster-foot">PHYSICS DIGITAL TWIN</span></div></a><a aria-label="Open DRISHTI" class="plate" data-card="3" href="#research-drishti"><div aria-hidden="true" class="poster rose"><span class="poster-index">FR / R04</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>DRISHTI</strong><span class="poster-foot">LOCAL BROWSER PERCEPTION</span></div></a><a aria-label="Open EMET" class="plate" data-card="4" href="#build-emet"><div aria-hidden="true" class="poster night"><span class="poster-index">FR / B01</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>EMET</strong><span class="poster-foot">SECURITY INTELLIGENCE</span></div></a><a aria-label="Open SHOCKTWIN" class="plate" data-card="5" href="#build-shocktwin"><div aria-hidden="true" class="poster violet"><span class="poster-index">FR / B02</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>SHOCKTWIN</strong><span class="poster-foot">SUPPLY CHAIN SIMULATION</span></div></a><a aria-label="Open STRINGS" class="plate" data-card="6" href="#build-strings"><div aria-hidden="true" class="poster sun"><span class="poster-index">FR / B04</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>STRINGS</strong><span class="poster-foot">INTERACTIVE GUITAR LEARNING</span></div></a><a aria-label="Open SUZUNE" class="plate" data-card="7" href="#build-suzune"><div aria-hidden="true" class="poster mint"><span class="poster-index">FR / B07</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>SUZUNE</strong><span class="poster-foot">LOCAL-FIRST DICTATION</span></div></a><a aria-label="Open VERDICT" class="plate" data-card="8" href="#build-verdict"><div aria-hidden="true" class="poster rose"><span class="poster-index">FR / B05</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>VERDICT</strong><span class="poster-foot">PURCHASE RESEARCH</span></div></a></div>
+</div><div class="gallery-caption"><span class="mono" data-gallery-count="">01 / 09</span><a data-gallery-link="" href="#research-rpast">R-PAST <span aria-hidden="true">↗</span></a><span class="mono drag-hint">SCROLL TO BROWSE ↓</span></div></div></section>
+<section aria-labelledby="about-title" class="about paperpad" data-reveal="" id="manifesto">
+<p class="mono badge">02 / ABOUT ME</p>
+<div class="about-grid">
+<figure class="polaroid"><span aria-hidden="true" class="tape"></span><img alt="Francis speaking at a podium at RV University" height="1920" loading="lazy" src="assets/francis-hero.webp" width="1572"/><figcaption class="scribble">RVU, Bengaluru</figcaption></figure>
+<div class="about-copy"><span class="scribble">A note from my desk</span><h2 id="about-title">Hi. I’m Francis.</h2><p>I’m a CSE (Data Science) undergraduate at RV University and Technical Lead at ChipTech. My research spans learned communication, edge ML, and physics-based digital twins.</p><p>I like building prototypes early and testing them under the conditions they’ll actually face: a noisy network, a small device, or a baseline that turns out to beat my approach.</p><div class="pills skill-pills"><span>Learned communication</span><span>Edge ML</span><span>Digital twins</span><span>Tabular synthesis</span></div></div>
+<aside class="sticky-note"><span class="mono">MARGIN NOTE / 01</span><p class="scribble">My READMEs argue a position. My pull requests come with reasons.</p></aside>
+</div>
 </section>
-
-<!-- BUILDS -->
-<section id="builds" class="builds sec-in">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--sigd)"><i></i><span>03 / Selected projects</span></div>
-    <h2 class="h2" aria-label="Hall of builds."><span class="wd " style="--i:0" aria-hidden="true"><span class="rl">H</span><span class="rl">a</span><span class="rl">l</span><span class="rl">l</span></span><span class="wd " style="--i:1" aria-hidden="true"><span class="rl">o</span><span class="rl">f</span></span><span class="wd em" style="--i:2" aria-hidden="true"><span class="rl">b</span><span class="rl">u</span><span class="rl">i</span><span class="rl">l</span><span class="rl">d</span><span class="rl">s</span><span class="rl">.</span></span></h2>
-    <p class="rv" style="margin:22px 0 0;max-width:620px;font-size:17px;line-height:1.6;color:#3A3A38">Eight shipped systems selected from 28 public repositories. Hover or focus a card to inspect the stack and links.</p>
-
-    <div class="filters" role="group" aria-label="Filter projects">
-      
-        <button type="button" class="pill on" aria-pressed="true" data-filter="all">All (8)</button>
-      
-        <button type="button" class="pill " aria-pressed="false" data-filter="ml">ML and AI</button>
-      
-        <button type="button" class="pill " aria-pressed="false" data-filter="sys">Systems</button>
-      
-        <button type="button" class="pill " aria-pressed="false" data-filter="web">Web</button>
-      
-    </div>
-
-    <div class="cards">
-      
-        <article class="card" tabindex="0" data-cat="ml">
-          <div class="face front">
-            <div><div class="k">01 / CyberShield 2026</div></div>
-            <div><div class="m">1st Place</div><h3>EMET</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">01 / CyberShield 2026</div><p>Vulnerability intelligence platform that merges Nmap, Nuclei, and Nikto findings into a unified model, ranks exposures by EPSS and CISA KEV risk, and generates evidence-grounded fixes via a LangChain RAG pipeline.</p><div class="tags"><span>Python</span><span>LangChain</span><span>RAG</span><span>EPSS</span><span>CISA KEV</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/Emet" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="ml">
-          <div class="face front">
-            <div><div class="k">02 / SAP HackFest 2026</div></div>
-            <div><div class="m">GraphSAGE</div><h3>ShockTwin</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">02 / SAP HackFest 2026</div><p>Supply-chain digital twin powered by a GraphSAGE link predictor that uncovers hidden tier-2 suppliers, simulates cascading disruption shocks, and ranks spare network capacity.</p><div class="tags"><span>GraphSAGE</span><span>PyTorch</span><span>Python</span><span>Digital Twin</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/ShockTwin" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="ml sys">
-          <div class="face front">
-            <div><div class="k">03 / Edge ML</div></div>
-            <div><div class="m">94.8%</div><h3>SignBridge</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">03 / Edge ML</div><p>Real-time ASL sign-language recognition at 94.8% held-out accuracy across 31 classes, under 50 ms inference from MediaPipe hand landmarks, with sliding-window voting and a Raspberry Pi Pico + OLED output path.</p><div class="tags"><span>MediaPipe</span><span>scikit-learn</span><span>RPi Pico</span><span>OLED</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/SignBridge" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="ml web">
-          <div class="face front">
-            <div><div class="k">04 / Audio + Vision</div></div>
-            <div><div class="m">FFT</div><h3>Strings</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">04 / Audio + Vision</div><p>Webcam guitar tutor combining live hand and finger tracking with FFT-chromagram chord recognition, running completely client-side inside the browser.</p><div class="tags"><span>Next.js</span><span>MediaPipe</span><span>FFT Chromagram</span><span>Web Audio</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/strings-guitar" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="ml web">
-          <div class="face front">
-            <div><div class="k">05 / LLM Agent</div></div>
-            <div><div class="m">Live</div><h3>The Verdict Room</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">05 / LLM Agent</div><p>Purchase research assistant that turns a single product query into a sourced verdict: ranked options, verifiable evidence links, and a clear sponsored-versus-organic review split.</p><div class="tags"><span>Next.js</span><span>Prisma</span><span>Groq</span><span>LLM Agent</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/verdict-room" target="_blank" rel="noreferrer">Inspect code</a><a class="o" href="https://verdict-room.vercel.app" target="_blank" rel="noreferrer">Live demo</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="ml">
-          <div class="face front">
-            <div><div class="k">06 / Multi-Agent</div></div>
-            <div><div class="m">TS</div><h3>Quorum</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">06 / Multi-Agent</div><p>An advisory boardroom of AI agents that argue a decision from competing perspectives and tell you what you need to hear rather than agreeing with your prompt.</p><div class="tags"><span>TypeScript</span><span>Multi-Agent</span><span>Decision Systems</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/quorum" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="sys">
-          <div class="face front">
-            <div><div class="k">07 / Local-First</div></div>
-            <div><div class="m">Rust</div><h3>suzune</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">07 / Local-First</div><p>Local-first voice dictation for macOS. Press a key, speak, and drop clean text into any application without audio ever leaving the machine.</p><div class="tags"><span>Rust</span><span>Tauri</span><span>macOS</span><span>Local-First</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/suzune" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-        <article class="card" tabindex="0" data-cat="web">
-          <div class="face front">
-            <div><div class="k">08 / Full-Stack</div></div>
-            <div><div class="m">Offline</div><h3>PUMPS</h3></div>
-          </div>
-          <div class="face back">
-            <div><div class="k">08 / Full-Stack</div><p>Offline-first strength-training application with crash-safe workout logging, progression tracking, and a schema-validated AI coaching layer.</p><div class="tags"><span>Next.js</span><span>Supabase</span><span>Offline-First</span></div></div>
-            <div class="links"><a href="https://github.com/francisreubenr-rvu/pumps" target="_blank" rel="noreferrer">Inspect code</a></div>
-          </div>
-        </article>
-      
-    </div>
-
-    <div class="more rv">
-      <p>Also on GitHub: Resonance, MoodSense, Handshakes, Ledger, GrowIt, Bridge Needs, marque, stonks, and the ChipTech site.</p>
-      <a class="btn lt hv" href="https://github.com/francisreubenr-rvu?tab=repositories" target="_blank" rel="noreferrer" aria-label="All 28 repos"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">A</span><span class="e" style="--i:0">A</span></span><span class="l"><span class="f" style="--i:1">l</span><span class="e" style="--i:1">l</span></span><span class="l"><span class="f" style="--i:2">l</span><span class="e" style="--i:2">l</span></span><span class="l"><span class="f" style="--i:3"> </span><span class="e" style="--i:3"> </span></span><span class="l"><span class="f" style="--i:4">2</span><span class="e" style="--i:4">2</span></span><span class="l"><span class="f" style="--i:5">8</span><span class="e" style="--i:5">8</span></span><span class="l"><span class="f" style="--i:6"> </span><span class="e" style="--i:6"> </span></span><span class="l"><span class="f" style="--i:7">r</span><span class="e" style="--i:7">r</span></span><span class="l"><span class="f" style="--i:8">e</span><span class="e" style="--i:8">e</span></span><span class="l"><span class="f" style="--i:9">p</span><span class="e" style="--i:9">p</span></span><span class="l"><span class="f" style="--i:10">o</span><span class="e" style="--i:10">o</span></span><span class="l"><span class="f" style="--i:11">s</span><span class="e" style="--i:11">s</span></span></span></a>
-    </div>
-  </div>
+<section aria-labelledby="research-title" class="paperpad section-block" id="research">
+<div class="section-heading" data-reveal=""><div><p class="mono badge">03 / RESEARCH FILES</p><h2 id="research-title">Selected research<span>.</span></h2></div><p>Four projects, with the conditions and baselines beside the results.</p></div>
+<div class="case-stack"><div class="case ultra" data-reveal="" id="research-rpast"><div class="case-visual"><div aria-hidden="true" class="poster ultra"><span class="poster-index">FR / R01</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>R-PAST</strong><span class="poster-foot">SEMANTIC IMAGE TRANSMISSION</span></div><div class="case-result"><strong>+2.3 dB</strong><span>Region-of-interest PSNR at equal bandwidth</span></div></div><article class="case-copy">
+<div class="rv">
+<div class="meta"><span>Computer Networks / 2026</span><span>Advisor: Prof. Lokesh J K</span><span>Team of 4</span></div>
+<h3>R-PAST: Region-Priority Adaptive Semantic Transmission for Images</h3>
+<p>Designed a region-priority channel-symbol allocator inside a Deep JSCC codec (1,024 symbols per image) and deployed it as a live UDP service across a routed two-subnet network.</p>
+<p>Improved region-of-interest quality by +2.3 dB PSNR (25.37 to 27.66 dB) at equal bandwidth by concentrating a fixed symbol budget on user-selected regions.</p><p>Kept 24.53 dB with half the symbols dropped, where the MSE baseline collapsed to 15.06 dB, by training with random budgets, allocation modes, and AWGN SNR (0 to 20 dB).</p><p>Eliminated the digital cliff effect: outperformed JPEG with an ideal channel code at -5 dB SNR (19.33 vs 14.36 dB) and 20% UDP packet loss (25.96 vs 14.20 dB).</p><p>Generalised zero-shot to full-resolution Kodak images (26.95 to 32.79 dB, 0 to 20 dB SNR) via a fully convolutional encoder-decoder.</p>
+</div>
+<details class="benchmark"><summary>View benchmark measurements</summary><table><caption>Channel stress benchmarks · CIFAR-10 / KODAK / UDP</caption><tbody><tr><th scope="row">R-PAST Deep JSCC at 50% symbols dropped</th><td>24.53 dB</td></tr><tr><th scope="row">MSE baseline at 50% symbols dropped</th><td>15.06 dB</td></tr><tr><th scope="row">R-PAST at 20% UDP packet loss</th><td>25.96 dB</td></tr><tr><th scope="row">JPEG with ideal channel code at 20% loss</th><td>14.20 dB</td></tr><tr><th scope="row">R-PAST at -5 dB SNR</th><td>19.33 dB</td></tr><tr><th scope="row">JPEG at -5 dB SNR</th><td>14.36 dB</td></tr></tbody></table></details></article></div><div class="case sun" data-reveal="" id="research-diffusion"><div class="case-visual"><div aria-hidden="true" class="poster sun"><span class="poster-index">FR / R02</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>DIFFUSION</strong><span class="poster-foot">TABULAR SYNTHESIS</span></div><div class="case-result"><strong>+20.7%</strong><span>Average precision vs direct VAE sampling</span></div></div><article class="case-copy">
+<div class="rv">
+<div class="meta"><span>IEEE-format paper / 2026</span><span>Advisor: Dr. Karthikeyan Periyasami</span><span>Team of 4</span></div>
+<h3>Latent Diffusion for Synthetic Credit-Card Client Data</h3>
+<p>Evaluated mixed-type tabular generation on 29,965 deduplicated UCI credit-card client records under a strict leak-free, frozen evaluation protocol.</p>
+<p>Raised train-on-synthetic, test-on-real Average Precision by 20.7% (0.356 to 0.430) over direct VAE sampling by adding a 60-step cosine-schedule denoiser in a 12-D latent space.</p><p>Achieved the lowest correlation error of four generators (Spearman MAE 0.032 vs 0.042 for a Gaussian copula).</p><p>Documented trade-offs transparently without cherry-picking metrics: the copula still wins on AP (0.491).</p>
+</div>
+<details class="benchmark"><summary>View benchmark measurements</summary><table><caption>Frozen leak-free protocol · 29,965 UCI records</caption><tbody><tr><th scope="row">Gaussian copula, TSTR average precision</th><td>0.491</td></tr><tr><th scope="row">Latent diffusion (60-step), TSTR AP</th><td>0.430</td></tr><tr><th scope="row">Direct VAE sampling, TSTR AP</th><td>0.356</td></tr><tr><th scope="row">Latent diffusion, Spearman MAE (lower is better)</th><td>0.032</td></tr><tr><th scope="row">Gaussian copula, Spearman MAE</th><td>0.042</td></tr></tbody></table></details></article></div><div class="case mint" data-reveal="" id="research-battery"><div class="case-visual"><div aria-hidden="true" class="poster mint"><span class="poster-index">FR / R03</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>BATTERY LAB</strong><span class="poster-foot">PHYSICS DIGITAL TWIN</span></div><div class="case-result"><strong>RC twin</strong><span>Thevenin model and MQTT telemetry</span></div></div><article class="case-copy">
+<div class="meta"><span>IoT research / paper in prep</span><span>2026 - present</span><span>Advisor: Dr. Sheela S</span></div>
+<h3>Battery Anomaly Simulator: IoT Environmental Test Chamber</h3>
+<p>Building a low-cost chamber that stresses Li-ion cells under adjustable temperature, humidity, and gas exposure with ESP32 control and live cell telemetry over MQTT. A temperature-dependent Thevenin (RC) digital twin flags anomalies through the gap between predicted and measured voltage.</p>
+</article></div><div class="case rose" data-reveal="" id="research-drishti"><div class="case-visual"><div aria-hidden="true" class="poster rose"><span class="poster-index">FR / R04</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>DRISHTI</strong><span class="poster-foot">LOCAL BROWSER PERCEPTION</span></div><div class="case-result"><strong>On device</strong><span>Smart India Hackathon · ISRO brief</span></div></div><article class="case-copy">
+<div class="meta"><span>Smart India Hackathon 2026</span><span>ISRO SIH26171</span><span>Team of 6</span></div>
+<h3>DRISHTI: On-Device Perception for Browser Agents</h3>
+<p>Building on-device visual perception that lets lightweight browser agents read and navigate web pages locally without sensitive page contents ever leaving the user’s machine.</p>
+</article></div></div>
 </section>
-
-<!-- CREDENTIALS -->
-<section id="credentials" class="cred sec-in">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--sig)"><i></i><span>04 / Toolkit and record</span></div>
-    <h2 class="h2" aria-label="Systems to podium."><span class="wd " style="--i:0" aria-hidden="true"><span class="rl">S</span><span class="rl">y</span><span class="rl">s</span><span class="rl">t</span><span class="rl">e</span><span class="rl">m</span><span class="rl">s</span></span><span class="wd " style="--i:1" aria-hidden="true"><span class="rl">t</span><span class="rl">o</span></span><span class="wd em" style="--i:2" aria-hidden="true"><span class="rl">p</span><span class="rl">o</span><span class="rl">d</span><span class="rl">i</span><span class="rl">u</span><span class="rl">m</span><span class="rl">.</span></span></h2>
-
-    <div class="kit">
-      <div class="kb rv"><div class="k">Languages</div><p>Python, C, C++, TypeScript, SQL, Rust</p></div><div class="kb rv"><div class="k">ML and data</div><p>PyTorch, scikit-learn, pandas, NumPy, SciPy, MediaPipe, LangChain</p></div><div class="kb rv"><div class="k">Systems</div><p>ESP32, RPi Pico, FreeRTOS, MQTT, UDP sockets, Packet Tracer</p></div><div class="kb rv"><div class="k">Tools</div><p>Git, Docker, Linux, Colab, LaTeX, PostgreSQL, Streamlit</p></div>
-    </div>
-    <div class="edu">
-      <div class="kb rv"><div class="k">RV University, Bengaluru / 2025 - 2029</div><h3>B.Tech, CSE (Data Science)</h3><div class="big">9.38 / 10</div><p>CGPA (Sem 1: 9.70, Sem 2: 9.06). ISC XII 97.0%, ICSE X 96.4%.</p></div>
-      <div class="kb rv"><div class="k">Coursework</div><p>Data Science, Computer Networks, Internet of Things, Linear Algebra, Calculus, Data Structures, DBMS, Operating Systems.</p></div>
-    </div>
-
-    <div class="hon" role="list" aria-label="Leadership and honors">
-      
-        <div class="hrow rv" role="listitem"><span class="y">2026 - NOW</span><h4>Technical Lead, ChipTech</h4><p>RV University’s electronics, embedded systems, and IoT community.</p></div>
-      
-        <div class="hrow rv" role="listitem"><span class="y">2026</span><h4>1st Place, CyberShield Hackathon</h4><p>Won with the EMET v2.0 vulnerability intelligence platform.</p></div>
-      
-        <div class="hrow rv" role="listitem"><span class="y">2026</span><h4>Trainer and Executive Board, Diplomathon Global</h4><p>Debate training, crisis moderation, and executive leadership.</p></div>
-      
-        <div class="hrow rv" role="listitem"><span class="y">2024</span><h4>ASISC National Debate Winner</h4><p>National first-place distinction in competitive debate.</p></div>
-      
-        <div class="hrow rv" role="listitem"><span class="y">2023, 2024</span><h4>2x Karnataka State KISA Debate Champion</h4><p>Consecutive state championships across two seasons.</p></div>
-      
-    </div>
-  </div>
+<section aria-labelledby="build-title" class="paperpad section-block builds" id="builds">
+<div class="section-heading" data-reveal=""><div><p class="mono badge">04 / THE PLAYGROUND</p><h2 id="build-title">Hall of builds<span>.</span></h2></div><p>Software, small devices, and experiments.</p></div>
+<div aria-label="Filter projects" class="filters" role="group"><button aria-pressed="true" data-filter="all" type="button">All 08</button><button aria-pressed="false" data-filter="ml" type="button">ML &amp; AI</button><button aria-pressed="false" data-filter="sys" type="button">Systems</button><button aria-pressed="false" data-filter="web" type="button">Web</button><span class="sr" data-filter-status="" role="status"></span></div>
+<div class="build-grid"><article class="build" data-cat="ml" id="build-emet"><div aria-hidden="true" class="poster night"><span class="poster-index">FR / B01</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>EMET</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">CYBERSHIELD / 1ST PLACE</span><h3>EMET</h3><p>Vulnerability intelligence platform that merges Nmap, Nuclei, and Nikto findings into a <mark class="card-ink ink-0">unified model</mark>, ranks exposures by <mark class="card-ink ink-1">EPSS and CISA KEV risk</mark>, and generates <mark class="card-ink ink-2">evidence-grounded fixes</mark> via a LangChain RAG pipeline.</p><div class="pills"><span>Python</span><span>LangChain</span><span>RAG</span><span>EPSS</span><span>CISA KEV</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/Emet" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="ml" id="build-shocktwin"><div aria-hidden="true" class="poster violet"><span class="poster-index">FR / B02</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>SHOCKTWIN</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">SAP HACKFEST / GRAPHSAGE</span><h3>ShockTwin</h3><p>Supply-chain digital twin powered by a <mark class="card-ink ink-0">GraphSAGE link predictor</mark> that uncovers hidden tier-2 suppliers, simulates <mark class="card-ink ink-1">cascading disruption shocks</mark>, and ranks <mark class="card-ink ink-2">spare network capacity</mark>.</p><div class="pills"><span>GraphSAGE</span><span>PyTorch</span><span>Python</span><span>Digital Twin</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/ShockTwin" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="ml sys" id="build-3"><div aria-hidden="true" class="poster mint"><span class="poster-index">FR / B03</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>SIGNBRIDGE</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">EDGE ML / 94.8%</span><h3>SignBridge</h3><p>Real-time ASL sign-language recognition at <mark class="card-ink ink-0">94.8% held-out accuracy</mark> across <mark class="card-ink ink-2">31 classes</mark>, <mark class="card-ink ink-1">under 50 ms</mark> inference from MediaPipe hand landmarks, with sliding-window voting and a Raspberry Pi Pico + OLED output path.</p><div class="pills"><span>MediaPipe</span><span>scikit-learn</span><span>RPi Pico</span><span>OLED</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/SignBridge" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="ml web" id="build-strings"><div aria-hidden="true" class="poster sun"><span class="poster-index">FR / B04</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>STRINGS</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">AUDIO DSP / FFT</span><h3>Strings</h3><p>Webcam guitar tutor combining <mark class="card-ink ink-0">live hand and finger tracking</mark> with <mark class="card-ink ink-1">FFT-chromagram chord recognition</mark>, running completely <mark class="card-ink ink-2">client-side</mark> inside the browser.</p><div class="pills"><span>Next.js</span><span>MediaPipe</span><span>FFT Chromagram</span><span>Web Audio</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/strings-guitar" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="ml web" id="build-verdict"><div aria-hidden="true" class="poster rose"><span class="poster-index">FR / B05</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>VERDICT ROOM</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">PURCHASE RESEARCH / LIVE</span><h3>The Verdict Room</h3><p>Purchase research assistant that turns a single product query into a <mark class="card-ink ink-0">sourced verdict</mark>: ranked options, <mark class="card-ink ink-1">verifiable evidence links</mark>, and a clear <mark class="card-ink ink-2">sponsored-versus-organic</mark> review split.</p><div class="pills"><span>Next.js</span><span>Prisma</span><span>Groq</span><span>LLM Agent</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/verdict-room" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a><a href="https://verdict-room.vercel.app" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="ml" id="build-6"><div aria-hidden="true" class="poster night"><span class="poster-index">FR / B06</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>QUORUM</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">MULTI-AGENT / TYPESCRIPT</span><h3>Quorum</h3><p>An advisory boardroom of <mark class="card-ink ink-1">AI agents</mark> that argue a decision from <mark class="card-ink ink-0">competing perspectives</mark> and tell you what you need to hear rather than agreeing with your prompt.</p><div class="pills"><span>TypeScript</span><span>Multi-Agent</span><span>Decision Systems</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/quorum" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="sys" id="build-suzune"><div aria-hidden="true" class="poster mint"><span class="poster-index">FR / B07</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>SUZUNE</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">LOCAL FIRST / RUST</span><h3>suzune</h3><p><mark class="card-ink ink-0">Local-first voice dictation</mark> for macOS. Press a key, speak, and drop clean text into any application <mark class="card-ink ink-1">without audio ever leaving the machine</mark>.</p><div class="pills"><span>Rust</span><span>Tauri</span><span>macOS</span><span>Local-First</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/suzune" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article><article class="build" data-cat="web" id="build-8"><div aria-hidden="true" class="poster sun"><span class="poster-index">FR / B08</span><div class="motif"><i></i><i></i><i></i><i></i><i></i></div><strong>PUMPS</strong><span class="poster-foot">SELECTED BUILD</span></div><div class="build-info"><span class="mono">TRAINING LOG / OFFLINE</span><h3>PUMPS</h3><p><mark class="card-ink ink-0">Offline-first</mark> strength-training application with <mark class="card-ink ink-1">crash-safe workout logging</mark>, progression tracking, and a <mark class="card-ink ink-2">schema-validated AI coaching</mark> layer.</p><div class="pills"><span>Next.js</span><span>Supabase</span><span>Offline-First</span></div><div class="build-links"><a href="https://github.com/francisreubenr-rvu/pumps" rel="noreferrer">Inspect code <span aria-hidden="true">↗</span></a></div></div></article></div>
+<div class="archive-link"><a href="https://github.com/francisreubenr-rvu?tab=repositories">Browse all repositories <span aria-hidden="true">↗</span></a></div>
 </section>
-
-<!-- CONTACT -->
-<footer id="contact" class="foot sec-in">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--sig)"><i></i><span>05 / Contact</span></div>
-    <h2 class="h2" aria-label="Always building what holds."><span class="wd " style="--i:0" aria-hidden="true"><span class="rl">A</span><span class="rl">l</span><span class="rl">w</span><span class="rl">a</span><span class="rl">y</span><span class="rl">s</span></span><span class="wd " style="--i:1" aria-hidden="true"><span class="rl">b</span><span class="rl">u</span><span class="rl">i</span><span class="rl">l</span><span class="rl">d</span><span class="rl">i</span><span class="rl">n</span><span class="rl">g</span></span><span class="wd em" style="--i:2" aria-hidden="true"><span class="rl">w</span><span class="rl">h</span><span class="rl">a</span><span class="rl">t</span></span><span class="wd " style="--i:3" aria-hidden="true"><span class="rl">h</span><span class="rl">o</span><span class="rl">l</span><span class="rl">d</span><span class="rl">s</span><span class="rl">.</span></span></h2>
-    <p class="rv" style="margin:28px 0 0;max-width:640px;font-size:18px;line-height:1.6;color:#C9C9C4">Open to research collaborations and internships in software, security, ML, and embedded systems. If you need someone who ships and can defend the design afterwards, message me.</p>
-    <div class="rv" style="margin-top:32px"><a class="btn hv" href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer" aria-label="Get in touch"><span class="lc" aria-hidden="true"><span class="l"><span class="f" style="--i:0">G</span><span class="e" style="--i:0">G</span></span><span class="l"><span class="f" style="--i:1">e</span><span class="e" style="--i:1">e</span></span><span class="l"><span class="f" style="--i:2">t</span><span class="e" style="--i:2">t</span></span><span class="l"><span class="f" style="--i:3"> </span><span class="e" style="--i:3"> </span></span><span class="l"><span class="f" style="--i:4">i</span><span class="e" style="--i:4">i</span></span><span class="l"><span class="f" style="--i:5">n</span><span class="e" style="--i:5">n</span></span><span class="l"><span class="f" style="--i:6"> </span><span class="e" style="--i:6"> </span></span><span class="l"><span class="f" style="--i:7">t</span><span class="e" style="--i:7">t</span></span><span class="l"><span class="f" style="--i:8">o</span><span class="e" style="--i:8">o</span></span><span class="l"><span class="f" style="--i:9">u</span><span class="e" style="--i:9">u</span></span><span class="l"><span class="f" style="--i:10">c</span><span class="e" style="--i:10">c</span></span><span class="l"><span class="f" style="--i:11">h</span><span class="e" style="--i:11">h</span></span></span></a></div>
-
-    <div class="grid2">
-      <div><span class="k">Francis Reuben R</span><p>RV University, Bengaluru</p></div>
-      <div><span class="k">Direct</span><a href="mailto:francisreubenrbtech25@rvu.edu.in">francisreubenrbtech25@rvu.edu.in</a><a href="tel:+916363775040">+91 63637 75040</a></div>
-      <div><span class="k">Follow</span><a href="https://www.linkedin.com/in/francis-reuben-r/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/francisreubenr-rvu" target="_blank" rel="noreferrer">GitHub</a><a href="https://verdict-room.vercel.app" target="_blank" rel="noreferrer">The Verdict Room</a></div>
-    </div>
-
-    <div class="wmk" aria-hidden="true">Francis Reuben</div>
-  </div>
-</footer>
+<section aria-labelledby="credentials-title" class="paperpad section-block credentials" id="credentials">
+<div class="section-heading" data-reveal=""><div><p class="mono badge">05 / CREDENTIALS</p><h2 id="credentials-title">Systems to podium<span>.</span></h2></div></div>
+<div class="credentials-grid"><div class="folder sun"><p class="mono">RV UNIVERSITY / 2025–2029</p><h3>B.Tech, CSE<br/>(Data Science)</h3><p class="grade">9.38 <small>/ 10</small></p><p>CGPA: Sem 1 9.70, Sem 2 9.06.<br/>ISC XII 97.0%, ICSE X 96.4%.</p></div><ul class="timeline"><li><span class="mono">2026 - NOW</span><div><strong>Technical Lead, ChipTech</strong><p>RV University’s electronics, embedded systems, and IoT community.</p></div></li><li><span class="mono">2026</span><div><strong>1st Place, CyberShield Hackathon</strong><p>Won with the EMET v2.0 vulnerability intelligence platform.</p></div></li><li><span class="mono">2026</span><div><strong>Trainer and Executive Board, Diplomathon Global</strong><p>Debate training, crisis moderation, and executive leadership.</p></div></li><li><span class="mono">2024</span><div><strong>ASISC National Debate Winner</strong><p>National first-place distinction in competitive debate.</p></div></li><li><span class="mono">2023, 2024</span><div><strong>2x Karnataka State KISA Debate Champion</strong><p>Consecutive state championships across two seasons.</p></div></li></ul></div>
+</section>
 </main>
-</div>
-<script src="main.js" defer></script>
-</body>
-</html>
+<footer class="paperpad contact" id="contact">
+<div class="contact-grid"><div><p class="mono badge">06 / GET IN TOUCH</p><h2>Let’s talk<span>.</span></h2><p>Open to research collaborations and internships in software, ML, security, and embedded systems.</p><div class="contact-links"><a class="black-button" href="mailto:francisreubenrbtech25@rvu.edu.in">Email me <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/francis-reuben-r/">LinkedIn ↗</a><a href="https://github.com/francisreubenr-rvu">GitHub ↗</a></div></div><aside class="postcard"><span class="mono">AIR MAIL / FROM BENGALURU</span><p class="scribble">Have a hard problem?<br/>Tell me about it.</p><div class="postmark mono">FR<br/>560</div></aside></div>
+<div class="imprint mono"><span>FRANCIS REUBEN R / BENGALURU</span><a href="#top">BACK TO TOP ↑</a></div>
+</footer></div></body></html>

@@ -1,0 +1,25 @@
+# Design QA: Field Notes
+
+Reference review: all five supplied Pinterest pins opened in the same browser used for verification. Compared the notebook nameplate and section layouts, collage portrait, fanning motion, and perspective gallery against the running redesign. The exact reference-to-implementation decisions are in README.md. The picture tunnel uses CSS perspective rather than WebGL.
+
+Verified in the ChatGPT in-app browser:
+- Desktop visual inspection at 1280 px and phone visual inspection at 390 px. Checked document widths at 320, 390 and 768 px; no horizontal overflow.
+- Explore the work anchor, button-driven carousel, pointer drag, keyboard arrows and focus transfer, slide index and selected-card links.
+- Battery case deep link, expandable benchmark measurements, Systems filter output (SignBridge and suzune), and restoration of all eight projects.
+- No browser warning/error entries during tested flows; source links retained, but not all external destinations were opened.
+- Reduced-motion behavior is defined in the CSS and JS; the operating-system preference was not toggled during this browser pass.
+
+Changed after inspection: widened carousel spacing and moved the selected card forward; converted densely laid out benchmark labels into semantic details/tables; verified the compact mobile heading and contact postcard.
+
+## Annotated revision
+
+- At 840 px, verified the kraft border, cleaner name spacing, Bangalore label, contrasting type on “systems” and “break,” desktop cursor latch and tendril path, and the 262 × 168 px tilted photo crop.
+- Confirmed native page scroll moved the sticky gallery from 01/09 to 06/09 without the control bar. The selected project remains a direct link.
+- At 390 px, verified no document-width overflow and tested Systems → All with styled phrases intact. Every build has deliberate highlights; no browser warning or error entries in the verified flows.
+- Reduced-motion fallback is present in source; the OS preference was not toggled during this pass.
+
+## Live canvas intro
+
+Real-browser fixture tests passed: 840 px initial assembly, three named cursors and 12 handles when the cover is in view, mid-sequence headline reveal, natural cleanup, settled geometry equality with reload, one-play-per-tab repeat guard, Skip with focus restoration, Escape, scroll interruption, anchor navigation, and 390 px layout without overflow. A browser fixture supplied the reduced-motion preference to verify the no-intro branch. Inspected a time-frozen desktop midpoint in the browser. No fixture is shipped in the Pages artifact.
+
+final result: passed

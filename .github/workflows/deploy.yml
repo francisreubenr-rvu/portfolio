@@ -26,7 +26,7 @@ jobs:
       - name: Stage static portfolio files
         run: |
           mkdir -p dist/assets
-          cp index.html styles.css main.js dist/
+          cp index.html styles.css main.js intro.js dist/
           cp -r assets/* dist/assets/
 
       - uses: actions/configure-pages@v6

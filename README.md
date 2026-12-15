@@ -1,25 +1,23 @@
-# Francis Reuben R | Personal Portfolio
+# Field Notes · Francis Reuben R
+Francis’s static research and software portfolio, deployed through the GitHub Pages workflow.
 
-Live deployment: https://francisreubenr-rvu.github.io/portfolio/
+## Preview
+Run `python3 -m http.server 4187 --bind 127.0.0.1` from the site root and open http://127.0.0.1:4187/. There is no JS build step, and all paths work under the GitHub Pages project subdirectory. The existing workflow can publish it after review and merge. The layout falls back to system fonts if Google Fonts is unavailable.
 
-Graphite and signal-orange portfolio. The hero is flat `#111111`, the same value as the portrait's own background, so the photo blends into the page. Type is wide, heavy Mona Sans with italic emphasis and JetBrains Mono for data.
+## Reference → implementation
+| Reference | Implementation |
+|---|---|
+| [Product designer template](https://in.pinterest.com/pin/1103944927437130085/) | Ruled notebook, slim tabbed nav, skewed oversized nameplate, handwritten accents and four paper stickers. |
+| [Portfolio section system](https://in.pinterest.com/pin/1046312925949753467/) | Recurring section stamps, alternating color-tabbed research files, skills tags, filterable playground and closing contact sheet. |
+| [Creative Studio motion](https://in.pinterest.com/pin/471892867229731360/) | Scroll-linked fan of covers, staggered arrival and smooth card-to-card changes; original project covers instead of embedded reference footage. |
+| [HorizonX / Yohaku](https://in.pinterest.com/pin/1148488342520988192/) | Wide curved perspective strip; implemented in CSS 3D rather than WebGL. Ordinary vertical scrolling advances the strip. The reduced-motion fallback shows all cards in a static grid. |
+| [Creator portfolio](https://in.pinterest.com/pin/1127729562978385241/) | Taped portrait, printed labels, scrapbook margin quote and airmail contact postcard. |
 
-## Motion
+## Content and access
+Keeps all four research entries, their published benchmark figures, eight project entries, credential timeline, and source links from the original checkout. Reference media aren’t redistributed; the portrait comes from the original repo and covers are coded here. The source remains a static page, with no tracking, accounts or forms. The local public-contact page uses the original university email and profile links; personal phone number is not required for the redesign.
 
-Text and interaction patterns are ports of [Componentry](https://componentry.dev) components, rewritten as dependency-free CSS and JavaScript:
+Reduced-motion mode suppresses the gallery animation, CTA cursor latch, and smooth scrolling. Keyboard focus, intentional links and native scrolling remain. No autoplay, no scroll lock.
 
-- Letter Cascade: 3D letter flip on nav links and buttons
-- Text Repel: section heading letters spring away from the cursor
-- Kinetic Text Reveal: scroll-scrubbed blur-in, word by word
-- Scroll Based Velocity: marquee that speeds up and reverses with scroll
-- Magnetic Dock: proximity magnification on the section dock
-- Annotated Text: hand-drawn marks that draw on scroll in the manifesto
 
-The hero is a pinned scroll story: progress fills the outlined name, zooms the portrait, and steps through four research chapters. Touch and narrow screens fall back to a static layout. `prefers-reduced-motion` disables animation.
-
-## Files
-
-- `index.html`: Pinned hero, manifesto, research benchmarks, filterable Hall of Builds, credentials, contact footer
-- `styles.css`: Tokens, hero scroll story, Componentry-style text motion, native CSS scroll-driven animations, responsive rules
-- `main.js`: Hero scroll progress, velocity marquee, magnetic dock, text repel, project filter
-- `.github/workflows/deploy.yml`: GitHub Pages deployment on push to `main`
+## Live Figma Canvas Build
+A dependency-free, approximately 2.2-second first-visit intro in `intro.js`. UI Designer, Motion and Product cursors assemble the actual hero where viewport space permits. Motion populates the existing project cover when visible or the field-test sticker on shorter desktop displays; narrow screens omit the media beat if the cover is offscreen. No renders, images or simulated cursors are retained after handoff. Skip, Escape, starting to scroll, deep links and reduced motion take the reader directly to Field Notes. The intro does not repeat on reload within a tab session.
