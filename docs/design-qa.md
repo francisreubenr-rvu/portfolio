@@ -1,6 +1,6 @@
 # Design QA: Field Notes
 
-Reference review: all five supplied Pinterest pins opened in the same browser used for verification. Compared the notebook nameplate and section layouts, collage portrait, fanning motion, and perspective gallery against the running redesign. The exact reference-to-implementation decisions are in README.md. The picture tunnel uses CSS perspective rather than WebGL.
+Reference review: all five supplied Pinterest pins opened in the same browser used for verification. Compared the notebook nameplate and section layouts, collage portrait, fanning motion, and perspective gallery against the running redesign. The exact reference-to-implementation decisions are in [design-notes.md](design-notes.md). The picture tunnel uses CSS perspective rather than WebGL.
 
 Verified in the ChatGPT in-app browser:
 - Desktop visual inspection at 1280 px and phone visual inspection at 390 px. Checked document widths at 320, 390 and 768 px; no horizontal overflow.
